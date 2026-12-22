@@ -1,0 +1,37 @@
+= aerospace-zoom-sibling(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-zoom-sibling
+// tag::purpose[]
+:manpurpose: Move the camera to the next or previous sibling
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace zoom-sibling [-h|--help] (--next|--prev)
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+The camera moves to the next or previous node beside the one it shows now, wrapping around at the ends.
+A Desktop with no windows is skipped.
+When the camera shows everything, nothing happens.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--next:: The next sibling
+--prev:: The previous sibling
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

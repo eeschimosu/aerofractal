@@ -1,0 +1,361 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+@import "./display.css";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* Light is the default. Dark applies only when the visitor picks it (see the head script in BaseLayout). */
+:root {
+  color-scheme: light;
+
+  --ground: #eaf0f7;
+  --surface: #ffffff;
+  --surface-2: #f3f6fa;
+  --line: #cfdae6;
+  --line-2: #8d9fb5;
+  --text: #0f1b2d;
+  --text-2: #42526a;
+  --text-3: #54647b;
+
+  --action: #214ce0;
+  --action-hover: #1839b3;
+  --action-ink: #ffffff;
+  --action-wash: #e3eafd;
+
+  /* Amber is the camera: the focus ring and the space you are in. Nothing else uses it. */
+  --camera: #e0720a;
+  --camera-text: #964500;
+  --camera-wash: #fdeeda;
+
+  /* Green is the ⌘⇧ framing rectangle and a passing check, as in the app. */
+  --frame: #1f9d4d;
+  --frame-text: #14713a;
+  --frame-wash: rgba(31, 157, 77, 0.14);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #111a2b;
+  --surface: #19243a;
+  --surface-2: #202d47;
+  --line: #2f3f5e;
+  --line-2: #61759a;
+  --text: #eef3fb;
+  --text-2: #b6c3d9;
+  --text-3: #9aaac5;
+
+  --action: #a3b8ff;
+  --action-hover: #c0cfff;
+  --action-ink: #101a2e;
+  --action-wash: #26365d;
+
+  --camera: #ffb020;
+  --camera-text: #ffc04d;
+  --camera-wash: #3a2f1c;
+
+  --frame: #4fd07d;
+  --frame-text: #6fdc96;
+  --frame-wash: rgba(79, 208, 125, 0.16);
+}
+
+/* Set for one frame while the theme flips, so nothing cross-fades at its own speed */
+:root[data-theme-switching] * {
+  transition: none !important;
+}
+
+@layer base {
+  html {
+    background-color: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.58;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :is(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.45rem, 5.4vw, 4.75rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--text);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1360px;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background-color: var(--action);
+    color: var(--action-ink);
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease;
+  }
+
+  .btn:hover {
+    background-color: var(--action-hover);
+  }
+
+  .link {
+    color: var(--action);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .panel {
+    border-radius: 14px;
+    background-color: var(--surface);
+  }
+
+  .code-block {
+    margin: 0;
+    overflow-x: auto;
+    border-radius: 14px;
+    background-color: var(--term);
+    color: var(--term-text);
+    padding: 1.25rem 1.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  .code-block code {
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .kbd-key {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line-2);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 0.34rem 0.55rem;
+    font-family: var(--font-mac);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .kbd-key[data-active="true"] {
+    border-color: var(--camera);
+    background-color: var(--camera-wash);
+    color: var(--camera-text);
+  }
+
+  .control {
+    min-height: 36px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 1px solid var(--line-2);
+    border-radius: 9px;
+    background-color: var(--surface);
+    color: var(--text);
+    padding: 0.25rem 0.8rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .control:hover:not(:disabled) {
+    border-color: var(--action);
+    color: var(--action);
+  }
+
+  .control:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
+  .control:is([aria-pressed="true"], [aria-expanded="true"], [data-on="true"]) {
+    border-color: var(--action);
+    background-color: var(--action-wash);
+    color: var(--action);
+  }
+
+  .seg {
+    display: flex;
+    max-width: 100%;
+    gap: 2px;
+    border-radius: 12px;
+    background-color: var(--surface);
+    padding: 4px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .seg button {
+    min-height: 36px;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 0.3rem 0.9rem;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .seg button:hover {
+    color: var(--text);
+  }
+
+  .seg button[aria-selected="true"] {
+    background-color: var(--text);
+    color: var(--ground);
+  }
+
+  @media (pointer: coarse) {
+    .control,
+    .seg button {
+      min-height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .control,
+    .seg button {
+      transition: none;
+    }
+  }
+
+  /* Phones: each command becomes a stacked row instead of a sideways scroll */
+  @media (max-width: 639px) {
+    .cmd-table thead {
+      display: none;
+    }
+
+    .cmd-table tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.625rem 1rem;
+      padding: 1.125rem 1.25rem;
+    }
+
+    .cmd-table td {
+      padding: 0;
+      text-align: left;
+    }
+
+    .cmd-table td:nth-child(2) {
+      grid-row: 3;
+    }
+
+    .cmd-table td:nth-child(3) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .cmd-table td:nth-child(4) {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .cmd-table td[colspan] {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+
+  /* The app icon is dark, so a hairline keeps its edge on the dark ground */
+  [data-theme="dark"] .app-mark {
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px var(--line-2);
+  }
+}

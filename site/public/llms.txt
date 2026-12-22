@@ -1,0 +1,41 @@
+# aerofractal
+
+> Native Swift 6 spatial window manager for macOS 14+ forked from AeroSpace (MIT). Windows float on a living Desktop tile until you dock them by dragging, and a 460 ms picture-layer camera zooms smoothly through nested space.
+
+Availability: version 0.5.0 is built, signed and notarized, but there is no public download yet.
+
+## Canonical URLs
+
+- Homepage & Interactive Workbench: https://aerofractal.ichim.me/
+- Setup & First-Run Guide: https://aerofractal.ichim.me/guide
+- Commands & URL Scheme Reference: https://aerofractal.ichim.me/commands
+- OpenAPI 3.1 Specification: https://aerofractal.ichim.me/openapi.json
+- MCP Discovery Document: https://aerofractal.ichim.me/.well-known/mcp.json
+- Streamable HTTP MCP Endpoint: https://aerofractal.ichim.me/mcp
+
+## Core Architecture
+
+- **Launch moves nothing:** Existing and new windows stay floating on the Desktop tile.
+- **The Desktop stays between:** Floating windows store fractional coordinates relative to the Desktop tile and scale proportionally as the Desktop resizes. Docking left then right yields equal thirds with the Desktop centered.
+- **460 ms picture-layer stage:** All layout transitions animate snapshots on a per-display stage; Accessibility frames apply once at rest.
+- **Tab groups & dominant-colour icon collapse:** Holding a dragged window over another window's center for 400 ms creates a tab group. Tiny docked tiles collapse behind dominant-colour app icons; clicking an icon or focusing via Cmd-Tab zooms straight in.
+- **Gestures & framing:** Continuous pinch/pan (with IoU best-fit snap), Cmd-Shift rectangle framing (Esc cancels), and green-button float/dock toggle share one Accessibility-only session event tap (`gestures.enabled = false` escape hatch).
+- **Privacy & security:** Layout restore (`~/Library/Application Support/be.ichim.aerofractal/state.json`) uses mode `0600` and title hashes only (zero plain-text window titles). The `aerofractal://` URL handler enforces a strict 9-action allowlist and never runs shell commands.
+
+## Primary Shortcuts (Control-Option Layer)
+
+- `Ctrl+Opt+Space` (`zoom-reset`): Show Everything
+- `Ctrl+Opt+Down` / `Ctrl+Opt+Up` (`zoom-in` / `zoom-out`): Step camera in or out
+- `Ctrl+Opt+[` / `Ctrl+Opt+]` (`zoom-back` / `zoom-forward`): Camera history
+- `Ctrl+Opt+Return` (`zoom-in --window`): Frame focused window (again steps back)
+- `Ctrl+Opt+Shift+1..9` / `Ctrl+Opt+1..9` (`save-view` / `goto-view`): 9 saved views per display
+- `Ctrl+Opt+D` (`desktop toggle`): Hide or show the Desktop
+- `Ctrl+Opt+N` (`split-finder`): Open Finder docked beside the focused window
+
+## Allowlisted URL Scheme
+
+`aerofractal://everything`, `aerofractal://back`, `aerofractal://forward`, `aerofractal://zoom-in`, `aerofractal://zoom-out`, `aerofractal://desktop`, `aerofractal://arrange`, `aerofractal://float-all`, `aerofractal://view/1` through `aerofractal://view/9`.
+
+## Agent & MCP Capabilities
+
+This site exposes public read-only API routes and a Streamable HTTP MCP server at `POST https://aerofractal.ichim.me/mcp` with tools `list_commands`, `simulate_layout`, `build_url_scheme`, and `get_macos_preflight`. The interactive web playground also registers WebMCP browser tools via `navigator.modelContext.registerTool` when supported.

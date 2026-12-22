@@ -1,0 +1,32 @@
+{
+  "name": "aerofractal-site",
+  "private": true,
+  "version": "0.5.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "test": "vitest run",
+    "lint": "oxlint src/components/*.tsx src/engine src/data src/content.ts worker"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "oxlint": "^0.16.12",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

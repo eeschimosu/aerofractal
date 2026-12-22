@@ -1,0 +1,35 @@
+= aerospace-split-finder(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-split-finder
+// tag::purpose[]
+:manpurpose: Open a Finder window docked beside the focused window
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace split-finder [-h|--help]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Opens a Finder window on the home folder.
+The next Finder window that appears within 3 seconds docks on the right of the focused docked window, halving it.
+When a floating window has focus, it docks beside the most recently focused docked window.
+When nothing is docked, it docks at the right edge of the screen.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

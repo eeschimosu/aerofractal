@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>Shows window pictures while windows move.</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>be.ichim.aerofractal</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>aerofractal</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

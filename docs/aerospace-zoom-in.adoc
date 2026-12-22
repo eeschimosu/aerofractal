@@ -1,0 +1,53 @@
+= aerospace-zoom-in(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-zoom-in
+// tag::purpose[]
+:manpurpose: Zoom the camera one level down toward the focused window
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace zoom-in [-h|--help] [--window-id <window-id>]
+aerospace zoom-in [-h|--help] (--window|--desktop) [--window-id <window-id>]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+The camera is a node of the workspace tree that fills the whole monitor.
+Windows outside of the camera are hidden in the corner of the monitor; floating windows stay visible.
+
+Without zoom, the camera is the whole workspace.
+If a container is selected (see `focus parent`), `zoom-in` moves the camera to it and clears the selection.
+Otherwise `zoom-in` moves the camera one level down toward the focused window, but never below the focused window's parent.
+If the focused window is outside of the camera, the camera is first widened to include it.
+The command fails if the camera can't go deeper.
+Every camera change is recorded in the workspace's history (see `zoom-back`).
+
+With `--window` the camera goes straight to the focused window, which fills the monitor.
+With `--desktop` it goes to the Desktop.
+If the camera is already there, either flag steps back instead, as `zoom-back` does.
+A double-click on a window's title bar runs `zoom-in --window` on it, and a double-click on the Desktop runs `zoom-in --desktop`.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--window:: Camera to the focused window. Again: back
+
+--desktop:: Camera to the Desktop. Again: back
+
+--window-id <window-id>::
+include::./util/window-id-flag-desc.adoc[]
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

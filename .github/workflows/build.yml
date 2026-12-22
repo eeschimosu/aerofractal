@@ -1,0 +1,44 @@
+name: build
+
+# Runs on same-repo PRs (excluding lane/* branches) and manual workflow_dispatch.
+# Fork PRs are excluded from the self-hosted macOS runner for security.
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  mac:
+    # Same-repo PRs and manual runs only: code from a fork must never run on the Mac.
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event.pull_request.head.repo.full_name == github.repository
+      && !startsWith(github.head_ref, 'lane/'))
+    name: mac (self-hosted)
+    runs-on: [self-hosted, macOS]
+    defaults:
+      run:
+        shell: /bin/zsh -l -e {0}
+    # The Mac has Xcode's Swift 6.4, not swiftly's 6.3.2, so this is test.sh without
+    # -warnings-as-errors (DEVELOPMENT.md: NWConnectionEx warns on 6.4) and with a plain
+    # `swift test` so a failing test fails the job.
+    steps:
+      - uses: actions/checkout@v6
+      - run: swift --version
+      - run: ./build-debug.sh
+      - run: swift test
+      - run: ./.debug/aerofractal --version | grep -q "0.0.0-SNAPSHOT SNAPSHOT"
+      - run: ./lint.sh
+      - run: ./generate.sh && ./script/check-uncommitted-files.sh
+      - name: validate site (Astro 5 + React 19 + Vitest + oxlint)
+        run: cd site && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test && pnpm build
+      # ruby 3 + bundler (docs), fish (completion check) and xcbeautify are not in the Mac's Nix profile yet
+      - run: nix shell nixpkgs#ruby nixpkgs#fish nixpkgs#xcbeautify -c ./build-release.sh --codesign-identity -
+      - name: tail ./.release/xcodebuild.log
+        if: ${{ failure() }}
+        run: 'if test -f ./.release/xcodebuild.log; then tail -80 ./.release/xcodebuild.log; fi'

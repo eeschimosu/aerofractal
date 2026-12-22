@@ -1,0 +1,220 @@
+---
+import { FILM_STEPS } from '../content';
+import { computeLayout, createFilmNestedStates, type AppWindow, type Rect } from '../engine/fractalLayout';
+import { filmStates } from '../engine/scrollFilmController';
+import { AppContent, AppIcon } from './AppWindow';
+import Wallpaper from './Wallpaper';
+
+// The first frame is in the HTML, so the display is never empty while scripts load
+const STAGE = { x: 0, y: 0, w: 1000, h: 700 };
+const first = computeLayout(filmStates()[FILM_STEPS[0].to], STAGE);
+const percent = (r: Rect) =>
+  `left:${(r.x / STAGE.w) * 100}%;top:${(r.y / STAGE.h) * 100}%;width:${(r.w / STAGE.w) * 100}%;height:${(r.h / STAGE.h) * 100}%`;
+
+const windows: AppWindow[] = computeLayout(createFilmNestedStates().nested, STAGE).windows.map((w) => w.window);
+const firstOf = (id: string) => first.windows.find((w) => w.window.id === id);
+const finder = windows.find((w) => w.id === 'finder')!;
+const notes = windows.find((w) => w.id === 'notes')!;
+---
+
+<section id="film" class="film" aria-labelledby="film-heading">
+  <div class="film-pin">
+    <div class="film-text">
+      <h2 id="film-heading">A layout you can zoom into</h2>
+
+      <div class="film-live" aria-hidden="true">
+        <p id="film-title" class="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] !text-[var(--text)]">{FILM_STEPS[0].title}</p>
+        <p id="film-body" class="mt-2">{FILM_STEPS[0].body}</p>
+        <p class="mt-4"><span id="film-chord" class="kbd-key">{FILM_STEPS[0].chord}</span></p>
+      </div>
+
+      <ol class="film-list">
+        {FILM_STEPS.map((step) => (
+          <li><strong>{step.title}</strong> {step.body}</li>
+        ))}
+      </ol>
+
+      <pre id="film-tree" class="film-tree" aria-hidden="true"></pre>
+    </div>
+
+    <div class="display film-display" aria-hidden="true">
+      <Wallpaper />
+      <div class="mac-menubar">
+        <span class="font-bold">aerofractal</span>
+        <span class="flex items-center gap-1.5">
+          <span class="h-2.5 w-3.5 rounded-[3px] border-2 border-[var(--camera)]"></span>
+          <span id="film-cam">In: Everything</span>
+        </span>
+      </div>
+
+      <div id="film-screen" class="relative min-h-0 flex-1 overflow-hidden">
+        <div id="film-desktop" class="desktop-tile" style={first.desktopRect ? percent(first.desktopRect) : 'opacity:0'}>
+          <span>Desktop</span>
+        </div>
+
+        <div id="film-tabstrip" class="tabstrip" style="opacity:0">
+          {[finder, notes].map((w) => (
+            <span class="tab" data-active={String(w === notes)}>
+              <span class="h-2 w-2 shrink-0 rounded-[3px]" style={`background-color:${w.accent}`}></span>
+              <span class="truncate">{w.app}</span>
+            </span>
+          ))}
+        </div>
+
+        {windows.map((w) => {
+          const at = firstOf(w.id);
+          return (
+            <div
+              id={`film-win-${w.id}`}
+              class="win film-win"
+              data-float={String(at?.isFloat ?? false)}
+              data-focused="false"
+              style={at ? `${percent(at.rect)};z-index:${at.isFloat ? 20 : 10}` : 'opacity:0'}
+            >
+              <div class="win-icon" style={`background-color:${w.accent}`}>
+                <AppIcon id={w.id} color={w.accent} size={44} />
+              </div>
+              <div class="win-frame">
+                <div class="win-bar">
+                  <span class="win-lights"><i></i><i></i><i></i></span>
+                  <span class="win-title">{w.app} <span>{w.title}</span></span>
+                </div>
+                <div class="win-body"><AppContent id={w.id} /></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .film {
+    height: 430svh;
+  }
+
+  .film-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow: hidden;
+    padding-top: 84px;
+    padding-bottom: 1.25rem;
+  }
+
+  .film-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-inline: 1rem;
+  }
+
+  .film-live {
+    min-height: 9.5rem;
+  }
+
+  .film-tree {
+    display: none;
+  }
+
+  .film-list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .film-display {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .film-win .win-icon,
+  .film-win[data-collapsed='true'] .win-frame {
+    display: none;
+  }
+
+  .film-win[data-collapsed='true'] .win-icon {
+    display: flex;
+  }
+
+  /* The display runs off the right edge of the page; the words stay on the page margin */
+  @media (min-width: 1024px) {
+    .film-pin {
+      display: grid;
+      grid-template-columns: minmax(300px, 25rem) minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-block: 84px 28px;
+      padding-left: max(2rem, calc((100vw - 1360px) / 2 + 2rem));
+    }
+
+    .film-text {
+      gap: 2.25rem;
+      min-height: 0;
+      padding: 1.25rem 0 0;
+    }
+
+    .film-tree {
+      display: block;
+      min-height: 0;
+      margin: auto 0 0;
+      overflow: hidden;
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .film-display {
+      border-radius: 18px 0 0 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film,
+    .film-pin {
+      height: auto;
+    }
+
+    .film-pin {
+      position: static;
+      padding-top: 3rem;
+    }
+
+    .film-live,
+    .film-tree {
+      display: none;
+    }
+
+    .film-list {
+      position: static;
+      display: grid;
+      width: auto;
+      height: auto;
+      gap: 0.9rem;
+      clip-path: none;
+      color: var(--text-2);
+    }
+
+    .film-list strong {
+      color: var(--text);
+    }
+
+    .film-display {
+      flex: none;
+      height: 70svh;
+    }
+  }
+</style>
+
+<script>
+  import { initScrollFilm } from '../engine/scrollFilmController';
+  initScrollFilm();
+</script>

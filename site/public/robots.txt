@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aerofractal.ichim.me/sitemap.xml
+# Agent & API discovery:
+# https://aerofractal.ichim.me/llms.txt
+# https://aerofractal.ichim.me/openapi.json
+# https://aerofractal.ichim.me/.well-known/mcp.json

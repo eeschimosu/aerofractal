@@ -1,0 +1,51 @@
+= aerospace-list-tree(1)
+include::util/man-attributes.adoc[]
+// tag::purpose[]
+:manpurpose: Print the tree of a workspace
+// end::purpose[]
+:manname: aerospace-list-tree
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace list-tree [-h|--help] [--workspace <workspace>]
+aerospace list-tree [-h|--help] --all
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Prints the focused workspace by default: one line per container or window, indented by depth.
+Containers print their layout (e.g. `h_tiles`), windows print `window <window-id> <app-name>`.
+Markers follow the label, in this order: `C` the camera root (see `zoom-in`), `S` the selected container (see `focus parent`),
+`*` the focused window, `~` a window parked in the corner because it is outside the camera.
+
+----
+workspace 1
+└ h_tiles
+  ├ window 11 Ghostty
+  └ v_tiles S
+    ├ window 12 Chrome *
+    └ h_tiles
+      ├ window 13 Obsidian
+      └ window 14 Missive
+----
+
+// =========================================================== Options
+include::util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--workspace <workspace>:: Print the tree of the specified workspace
+
+--all:: Print the trees of all workspaces
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

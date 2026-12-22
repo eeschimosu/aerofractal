@@ -1,0 +1,297 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath?: string;
+  noindex?: boolean;
+}
+
+const { title, description, currentPath = '/', noindex = false } = Astro.props;
+
+const siteOrigin = (Astro.site?.origin ?? import.meta.env.SITE_URL ?? 'https://aerofractal.ichim.me').replace(/\/$/, '');
+const canonicalUrl = new URL(currentPath, siteOrigin).toString();
+const ogImage = new URL('/og-image.png', siteOrigin).toString();
+
+const NAV = [
+  { href: '/#workbench', label: 'Playground', path: '/' },
+  { href: '/guide', label: 'Guide', path: '/guide' },
+  { href: '/commands', label: 'Commands', path: '/commands' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      name: 'aerofractal',
+      url: `${siteOrigin}/`,
+      description:
+        'A native Swift 6 macOS spatial window manager where windows float on a Desktop until you dock them, and a 460 ms camera zooms through nested space.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${siteOrigin}/#app`,
+      name: 'aerofractal',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'macOS 14+',
+      softwareVersion: '0.5.0',
+      url: `${siteOrigin}/`,
+      image: ogImage,
+      license: 'https://opensource.org/licenses/MIT',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description,
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eaf0f7" />
+    {/* Runs before first paint. Light unless this visitor chose dark, whatever the system setting is */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        window.applyTheme = function (theme) {
+          var dark = theme === 'dark';
+          if (dark) root.setAttribute('data-theme', 'dark');
+          else root.removeAttribute('data-theme');
+          meta.setAttribute('content', dark ? '#111a2b' : '#eaf0f7');
+        };
+        try {
+          window.applyTheme(localStorage.getItem('theme'));
+        } catch (e) {}
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="aerofractal" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI 3.1 Specification" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--ground)]">
+      <div class="wrap flex h-16 items-center justify-between gap-3">
+        <a href="/" class="flex shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline">
+          <img src="/favicon.svg" alt="" width="28" height="28" class="app-mark" />
+          aerofractal
+        </a>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Primary" class="flex items-center">
+            {NAV.map((item) => (
+              <a
+                href={item.href}
+                aria-current={currentPath === item.path && item.path !== '/' ? 'page' : undefined}
+                class:list={['nav-link', item.path === '/' && 'nav-play']}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <button id="theme-toggle" type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark theme" title="Switch between light and dark">
+            <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"></path>
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--line)]">
+      <div class="wrap flex flex-col gap-4 py-9 text-[0.9375rem] text-[var(--text-2)] sm:flex-row sm:items-center sm:justify-between">
+        <span>aerofractal, for macOS 14 and later. MIT license.</span>
+        <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/guide">Guide</a>
+          <a href="/commands">Commands</a>
+          <a href="/openapi.json">OpenAPI</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/nikitabobko/AeroSpace">Built on AeroSpace</a>
+        </nav>
+      </div>
+    </footer>
+
+    <style>
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 1rem;
+        z-index: 60;
+        border-radius: 9px;
+        background-color: var(--action);
+        color: var(--action-ink);
+        padding: 0.6rem 1rem;
+      }
+
+      .skip:focus {
+        top: 0.75rem;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        padding-inline: 0.7rem;
+        color: var(--text-2);
+        font-size: 1rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      /* On a phone the playground is already the first screen */
+      @media (max-width: 639px) {
+        .nav-play {
+          display: none;
+        }
+      }
+
+      .nav-link:hover,
+      .nav-link[aria-current] {
+        color: var(--text);
+      }
+
+      .nav-link[aria-current] {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.4em;
+      }
+
+      .theme-toggle {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+        place-items: center;
+        border-radius: 11px;
+        color: var(--text);
+      }
+
+      .theme-toggle:hover {
+        background-color: var(--surface);
+      }
+
+      :global([data-theme='dark']) .moon,
+      :global(:root:not([data-theme='dark'])) .sun {
+        display: none;
+      }
+
+      footer a {
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 0.22em;
+      }
+    </style>
+
+    <script>
+      declare global {
+        interface Window {
+          applyTheme: (theme: string | null) => void;
+        }
+      }
+
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle')!;
+      const isDark = () => root.dataset.theme === 'dark';
+
+      const setTheme = (theme: string | null) => {
+        root.toggleAttribute('data-theme-switching', true);
+        window.applyTheme(theme);
+        toggle.setAttribute('aria-pressed', String(isDark()));
+        requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')));
+      };
+
+      toggle.setAttribute('aria-pressed', String(isDark()));
+      toggle.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        setTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // Private windows can refuse storage; the choice then lasts for this page
+        }
+      });
+      // Follow a change made in another tab
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'theme') setTheme(e.newValue);
+      });
+
+      const copyWithFeedback = (btn: HTMLButtonElement, text: string) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copied';
+          } catch {
+            btn.textContent = 'Couldn’t copy';
+          }
+          window.setTimeout(() => {
+            btn.textContent = 'Copy';
+          }, 1600);
+        });
+      };
+
+      document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+        copyWithFeedback(btn, btn.dataset.copyText ?? '');
+      });
+
+      // The button sits beside the block, not in it, so a long line can scroll without passing under the button
+      document.querySelectorAll<HTMLPreElement>('main pre.code-block:not(#workbench pre)').forEach((pre) => {
+        const row = document.createElement('div');
+        row.className = 'mt-2 flex justify-end';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'control';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy this code');
+        copyWithFeedback(btn, (pre.textContent ?? '').trim());
+        row.append(btn);
+        pre.after(row);
+      });
+    </script>
+  </body>
+</html>

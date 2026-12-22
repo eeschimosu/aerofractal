@@ -1,0 +1,37 @@
+= aerospace-save-view(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-save-view
+// tag::purpose[]
+:manpurpose: Save the camera and the focused window as a view
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace save-view [-h|--help] <slot>
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Each display has 9 views, slots 1 to 9.
+A view remembers what the camera shows and which window has focus.
+Saving to a slot that holds a view replaces it.
+Views are kept across restarts, in `~/Library/Application Support/be.ichim.aerofractal/state.json`; window titles are stored only as hashes.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+<slot>:: A view slot from 1 to 9
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

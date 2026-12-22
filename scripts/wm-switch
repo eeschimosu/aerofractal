@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# Switch the window manager between AeroSpace (Home Manager launchd agent) and aerofractal.
+# Only one of them may manage windows at a time.
+#
+#   wm-switch fractal   stop the AeroSpace agent, start aerofractal
+#   wm-switch aero      quit aerofractal (windows are restored), start the AeroSpace agent again
+#   wm-switch status    show what is running
+#
+# Env:
+#   AEROFRACTAL_APP   path to AeroFractal.app (default /Applications/AeroFractal.app).
+#                     If it doesn't exist, the debug build ~/code/aerofractal/.debug/AeroFractalApp is used.
+#   AEROFRACTAL_DEBUG path to the debug binary (default ~/code/aerofractal/.debug/AeroFractalApp)
+set -euo pipefail
+
+# Home Manager's programs.aerospace.launchd.enable creates launchd.agents.aerospace,
+# whose label is org.nix-community.home.<name>. KeepAlive is on, so quitting AeroSpace alone
+# would only get it restarted: the agent has to be booted out.
+AERO_LABEL="org.nix-community.home.aerospace"
+AERO_PLIST="$HOME/Library/LaunchAgents/$AERO_LABEL.plist"
+AERO_BUNDLE_ID="bobko.aerospace"
+
+FRACTAL_BUNDLE_ID="be.ichim.aerofractal"
+FRACTAL_APP="${AEROFRACTAL_APP:-/Applications/AeroFractal.app}"
+FRACTAL_DEBUG="${AEROFRACTAL_DEBUG:-$HOME/code/aerofractal/.debug/AeroFractalApp}"
+FRACTAL_DEBUG_PID="${TMPDIR:-/tmp}/aerofractal-debug.pid"
+DOMAIN="gui/$(id -u)"
+
+die() { echo "wm-switch: $*" >&2; exit 1; }
+
+aero_agent_loaded() { launchctl print "$DOMAIN/$AERO_LABEL" > /dev/null 2>&1; }
+app_running() { [ "$(osascript -e "application id \"$1\" is running" 2> /dev/null)" = "true" ]; }
+debug_pid() {
+    [ -f "$FRACTAL_DEBUG_PID" ] || return 1
+    local pid; pid="$(cat "$FRACTAL_DEBUG_PID")"
+    [ "$(ps -p "$pid" -o comm= 2> /dev/null | xargs basename 2> /dev/null)" = "AeroFractalApp" ] && echo "$pid"
+}
+wait_until() { # <seconds> <cmd...>
+    local n=$(($1 * 10)); shift
+    while [ $n -gt 0 ]; do "$@" && return 0; sleep 0.1; n=$((n - 1)); done
+    return 1
+}
+
+stop_aero() {
+    if aero_agent_loaded; then
+        echo "Stopping AeroSpace agent ($AERO_LABEL)"
+        launchctl bootout "$DOMAIN/$AERO_LABEL"
+    fi
+    if app_running "$AERO_BUNDLE_ID"; then
+        echo "Quitting AeroSpace (started outside launchd)"
+        osascript -e "tell application id \"$AERO_BUNDLE_ID\" to quit"
+    fi
+    wait_until 10 bash -c "! osascript -e 'application id \"$AERO_BUNDLE_ID\" is running' | grep -q true" \
+        || die "AeroSpace is still running"
+}
+
+start_fractal() {
+    if [ -d "$FRACTAL_APP" ]; then
+        echo "Starting $FRACTAL_APP"
+        open "$FRACTAL_APP"
+    elif [ -x "$FRACTAL_DEBUG" ]; then
+        echo "Starting debug build $FRACTAL_DEBUG"
+        nohup "$FRACTAL_DEBUG" > "${TMPDIR:-/tmp}/aerofractal-debug.log" 2>&1 &
+        echo $! > "$FRACTAL_DEBUG_PID"
+    else
+        die "no AeroFractal.app at $FRACTAL_APP and no debug build at $FRACTAL_DEBUG (see DEVELOPMENT.md)"
+    fi
+}
+
+stop_fractal() {
+    local pid
+    if app_running "$FRACTAL_BUNDLE_ID"; then
+        echo "Quitting AeroFractal"
+        osascript -e "tell application id \"$FRACTAL_BUNDLE_ID\" to quit"
+        wait_until 10 bash -c "! osascript -e 'application id \"$FRACTAL_BUNDLE_ID\" is running' | grep -q true" \
+            || die "AeroFractal is still running"
+    fi
+    if pid="$(debug_pid)"; then
+        # SIGTERM is intercepted: the app restores all windows before exiting.
+        echo "Stopping debug build (pid $pid)"
+        kill -TERM "$pid"
+        wait_until 10 bash -c "! kill -0 $pid 2> /dev/null" || die "debug build (pid $pid) is still running"
+        rm -f "$FRACTAL_DEBUG_PID"
+    fi
+}
+
+start_aero() {
+    [ -f "$AERO_PLIST" ] || die "$AERO_PLIST not found (is programs.aerospace.launchd.enable enabled in Home Manager?)"
+    if ! aero_agent_loaded; then
+        echo "Starting AeroSpace agent ($AERO_LABEL)"
+        launchctl bootstrap "$DOMAIN" "$AERO_PLIST"
+    fi
+}
+
+status() {
+    echo "AeroSpace agent loaded: $(aero_agent_loaded && echo yes || echo no)"
+    echo "AeroSpace running:      $(app_running "$AERO_BUNDLE_ID" && echo yes || echo no)"
+    echo "AeroFractal.app running: $(app_running "$FRACTAL_BUNDLE_ID" && echo yes || echo no)"
+    echo "AeroFractal debug pid:  $(debug_pid || echo none)"
+}
+
+[ "$(uname)" = "Darwin" ] || die "macOS only"
+case "${1:-}" in
+    fractal) stop_aero; start_fractal ;;
+    aero) stop_fractal; start_aero ;;
+    status) status ;;
+    *) echo "usage: wm-switch fractal|aero|status" >&2; exit 2 ;;
+esac

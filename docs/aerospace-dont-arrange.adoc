@@ -1,0 +1,38 @@
+= aerospace-dont-arrange(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-dont-arrange
+// tag::purpose[]
+:manpurpose: Keep an app's windows out of the layout
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace dont-arrange [-h|--help] [--app <bundle-id>] [--off]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Adds the focused app to the don't-arrange list.
+Its windows leave the layout and stay where they are, and its new windows are never arranged.
+The list is kept in `~/Library/Application Support/be.ichim.aerofractal/state.json`.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--app <bundle-id>:: The app to add or remove instead of the focused app
+
+--off:: Remove the app from the list. Its windows float on the Desktop again
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

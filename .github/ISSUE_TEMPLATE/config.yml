@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Interactive Playground & Docs
+    url: https://aerofractal.ichim.me
+    about: Try docking, seams, tabs, and camera zoom directly in your browser.
+  - name: GitHub Discussions (Q&A & Ideas)
+    url: https://github.com/eeschimosu/aerofractal/discussions
+    about: Ask questions, share TOML configs, or discuss workflow ideas.

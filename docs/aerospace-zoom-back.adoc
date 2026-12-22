@@ -1,0 +1,43 @@
+= aerospace-zoom-back(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-zoom-back
+// tag::purpose[]
+:manpurpose: Go back to the previous camera of the workspace
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace zoom-back [-h|--help] [--workspace <workspace>]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Moves the camera to the previous entry in the workspace's camera history.
+`zoom-in`, `zoom-out` and `zoom-reset` record every camera change; the camera widening on its own to include a newly focused window does not.
+If the camera widened since the last recorded change, the widened camera is recorded first, so `zoom-back` returns to where you zoomed.
+The history keeps the last 32 cameras per workspace.
+
+Entries are anchored on the IDs of the windows under the camera and resolve to their lowest common ancestor,
+so an entry survives containers being flattened or windows closing.
+If the focused window ends up outside the restored camera, the most recently used window inside it is focused.
+The command fails if there is no earlier entry.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--workspace <workspace>::
+include::./util/workspace-flag-desc.adoc[]
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

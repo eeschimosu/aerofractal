@@ -1,0 +1,144 @@
+# aerofractal default config: the Trellis preset
+# Place a copy of this config to ~/.aerofractal.toml and edit it to your liking
+
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+# Fallback value (if you omit the key): config-version = 1
+config-version = 2
+
+# You can use it to add commands that run after startup.
+# Available commands : https://nikitabobko.github.io/AeroSpace/commands
+after-startup-command = []
+
+# Start at login
+start-at-login = false
+
+# Automatically reload the config when the config file is saved
+# After setting this to true, reload once manually to start the auto-reloading
+auto-reload-config = false
+
+# Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+# Mouse follows focus when focused monitor changes
+# Drop it from your config, if you don't like this behavior
+# See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
+# See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
+# Fallback value (if you omit the key): on-focused-monitor-changed = []
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
+# Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
+# Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
+automatically-unhide-macos-hidden-apps = false
+
+# A callback that runs every time binding mode changes
+# See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
+# See: https://nikitabobko.github.io/AeroSpace/commands#mode
+on-mode-changed = []
+
+focus-follows-mouse.enabled = false
+
+# Every layout change moves the windows as pictures on a stage, then resizes them once
+# See https://nikitabobko.github.io/AeroSpace/guide#stage
+stage.enabled = true
+stage.duration-ms = 460
+
+# Drag a window by its title bar onto a drop zone to dock it (false: drag swaps windows, as in AeroSpace)
+# See https://nikitabobko.github.io/AeroSpace/guide#mouse-docking
+dock.enabled = true
+
+# A docked window smaller than this [width, height] in points shows only its app's icon: click it to go in.
+# A group whose windows all show icons becomes one tile lined with its splits: double-click it to go in.
+# An app that refuses a smaller frame collapses below its own minimum size too. [0, 0] keeps only that rule
+collapse.below = [240, 160]
+
+# One event tap for the trackpad and mouse gestures: pinch on bare Desktop (or hold alt and pinch anywhere) and a
+# two-finger pan on bare Desktop move the camera, cmd-shift-drag frames a rectangle of spaces, and the green button
+# docks a floating window or floats a docked one (alt-click: the usual zoom).
+# false: no event tap at all, if some app's own drags misbehave with it
+gestures.enabled = true
+
+# Possible values: (qwerty|dvorak|colemak)
+# See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
+key-mapping.preset = 'qwerty'
+
+# Gaps between windows (inner-*) and between monitor edges (outer-*).
+# The gap between two docked windows is the seam you drag to resize both, so keep it wide enough to grab.
+# Possible values:
+# - Constant:     gaps.outer.top = 8
+# - Per monitor:  gaps.outer.top = [{ monitor.main = 16 }, { monitor."some-pattern" = 32 }, 24]
+#                 In this example, 24 is a default value when there is no match.
+#                 Monitor patterns: main, secondary, <number> (1-based, left to right), <regex>
+gaps.inner.horizontal = 10
+gaps.inner.vertical =   10
+gaps.outer.left =       5
+gaps.outer.bottom =     5
+gaps.outer.top =        5
+gaps.outer.right =      5
+
+# 'main' binding mode declaration
+# See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
+# 'main' binding mode must be always presented
+# Fallback value (if you omit the key): mode.main.binding = {}
+[mode.main.binding]
+
+    # All possible keys:
+    # - Letters.        a, b, c, ..., z
+    # - Numbers.        0, 1, 2, ..., 9
+    # - Keypad numbers. keypad0, keypad1, keypad2, ..., keypad9
+    # - F-keys.         f1, f2, ..., f20
+    # - Special keys.   minus, equal, period, comma, slash, backslash, quote, semicolon,
+    #                   backtick, leftSquareBracket, rightSquareBracket, space, enter, esc,
+    #                   backspace, tab, pageUp, pageDown, home, end, forwardDelete,
+    #                   sectionSign (ISO keyboards only, european keyboards only)
+    # - Keypad special. keypadClear, keypadDecimalMark, keypadDivide, keypadEnter, keypadEqual,
+    #                   keypadMinus, keypadMultiply, keypadPlus
+    # - Arrows.         left, down, up, right
+
+    # All possible modifiers: cmd, alt, ctrl, shift
+
+    # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
+    # Tiling commands (focus, move, join-with, split, resize, balance-sizes) work on the docked
+    # windows from the CLI and are unbound here.
+
+    # Camera: windows outside the camera are hidden in the corner
+    alt-ctrl-space = 'zoom-reset'
+    alt-ctrl-up = 'zoom-out'
+    alt-ctrl-down = 'zoom-in'
+    alt-ctrl-leftSquareBracket = 'zoom-back'
+    alt-ctrl-rightSquareBracket = 'zoom-forward'
+    alt-ctrl-enter = 'zoom-in --window' # the focused window fills the screen; again: back
+    alt-ctrl-shift-down = 'zoom-sibling --next'
+    alt-ctrl-shift-up = 'zoom-sibling --prev'
+
+    # Saved views, 9 per display: the camera and the focused window
+    alt-ctrl-shift-1 = 'save-view 1'
+    alt-ctrl-shift-2 = 'save-view 2'
+    alt-ctrl-shift-3 = 'save-view 3'
+    alt-ctrl-shift-4 = 'save-view 4'
+    alt-ctrl-shift-5 = 'save-view 5'
+    alt-ctrl-shift-6 = 'save-view 6'
+    alt-ctrl-shift-7 = 'save-view 7'
+    alt-ctrl-shift-8 = 'save-view 8'
+    alt-ctrl-shift-9 = 'save-view 9'
+    alt-ctrl-1 = 'goto-view 1'
+    alt-ctrl-2 = 'goto-view 2'
+    alt-ctrl-3 = 'goto-view 3'
+    alt-ctrl-4 = 'goto-view 4'
+    alt-ctrl-5 = 'goto-view 5'
+    alt-ctrl-6 = 'goto-view 6'
+    alt-ctrl-7 = 'goto-view 7'
+    alt-ctrl-8 = 'goto-view 8'
+    alt-ctrl-9 = 'goto-view 9'
+
+    # A new Finder window docked on the right of the focused docked window
+    alt-ctrl-n = 'split-finder'
+
+    # The Desktop: where windows float. Hidden, its windows leave and the docked windows take its space
+    alt-ctrl-d = 'desktop toggle'
+
+# While a cmd-shift rectangle is drawn: esc cancels it
+[mode.frame.binding]
+    esc = 'mode main'

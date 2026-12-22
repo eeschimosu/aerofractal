@@ -1,0 +1,36 @@
+= aerospace-desktop(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-desktop
+// tag::purpose[]
+:manpurpose: Hide or show the Desktop
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace desktop [-h|--help] (hide|show|toggle)
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+The Desktop is the region of the layout where windows float.
+`hide` takes it out of the layout: its floating windows are hidden in the corner of the monitor and the docked windows take its space.
+`show` puts it back at the slot it had, beside the same windows.
+Hiding fails when the Desktop is the only thing on the monitor.
+A new window while the Desktop is hidden shows it again.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

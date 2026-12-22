@@ -1,0 +1,36 @@
+= aerospace-goto-view(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-goto-view
+// tag::purpose[]
+:manpurpose: Move the camera to a saved view
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace goto-view [-h|--help] <slot>
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+The camera moves to the view saved in the slot on the focused window's display, and the window that had focus gets it back if it is still open.
+When the node the view showed is gone, the camera goes to its nearest surviving ancestor.
+An empty slot, or a view whose windows are all gone, beeps and moves nothing.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+<slot>:: A view slot from 1 to 9
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

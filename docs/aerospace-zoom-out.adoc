@@ -1,0 +1,37 @@
+= aerospace-zoom-out(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-zoom-out
+// tag::purpose[]
+:manpurpose: Zoom the camera one level up
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace zoom-out [-h|--help] [--workspace <workspace>]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Moves the camera to the parent of the current camera node.
+Zooming out of a direct child of the root container shows the whole workspace again.
+The command fails if the camera already shows the whole workspace.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--workspace <workspace>::
+include::./util/workspace-flag-desc.adoc[]
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

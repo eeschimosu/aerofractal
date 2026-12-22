@@ -1,0 +1,33 @@
+= aerospace-float-all(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-float-all
+// tag::purpose[]
+:manpurpose: Float every docked window on the Desktop where it is
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace float-all [-h|--help]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Every docked window, on every monitor, becomes a floating window at its current docked frame.
+The layout is back to the Desktop alone and the camera shows everything.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommandExplorer from '../components/CommandExplorer.tsx';
+---
+
+<BaseLayout
+  title="Commands & URL Scheme | aerofractal"
+  description="Searchable CLI commands, default keyboard shortcuts, and allowlisted aerofractal:// automation URLs."
+  currentPath="/commands"
+>
+  <section class="wrap pt-12 pb-24 sm:pt-16">
+    <div class="max-w-[62ch]">
+      <h1 class="text-[clamp(2.25rem,4.6vw,3.75rem)]">
+        Commands and automation URLs
+      </h1>
+      <p class="mt-4">
+        Run the camera and the layout from the keyboard, the menu bar, the terminal, or an <code>aerofractal://</code> link.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <CommandExplorer client:load />
+    </div>
+
+    <div class="mt-16 border-t border-[var(--line)] pt-10">
+      <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Allowlisted URL scheme</h2>
+      <p class="mt-3 max-w-[64ch]">
+        Trigger camera and layout commands from Raycast, Stream Deck, Shortcuts, or shell scripts. Unknown URLs are logged and dropped, and arbitrary shell execution is never permitted via URL.
+      </p>
+      <pre class="code-block mt-5"><code>open aerofractal://everything
+open aerofractal://back
+open aerofractal://forward
+open aerofractal://zoom-in
+open aerofractal://zoom-out
+open aerofractal://desktop
+open aerofractal://arrange
+open aerofractal://float-all
+open aerofractal://view/1    # slots 1 through 9</code></pre>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,181 @@
+import { describe, expect, it } from 'vitest';
+import { handleRequest } from './index';
+
+describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
+  it('serves /robots.txt directly with User-agent, Allow, and Sitemap directives', async () => {
+    const res = await handleRequest(new Request('https://aerofractal.ichim.me/robots.txt'));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/plain');
+    expect(res.headers.get('strict-transport-security')).toContain('max-age=');
+    const body = await res.text();
+    expect(body).toContain('User-agent: *');
+    expect(body).toContain('Allow: /');
+    expect(body).toContain('Sitemap: https://aerofractal.ichim.me/sitemap.xml');
+  });
+
+  it('serves valid OpenAPI 3.1 JSON with all security headers', async () => {
+    const res = await handleRequest(new Request('https://aerofractal.ichim.me/openapi.json'));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('strict-transport-security')).toContain('max-age=');
+    expect(res.headers.get('x-frame-options')).toBe('DENY');
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(res.headers.get('content-security-policy')).toContain("default-src 'self'");
+    const body = (await res.json()) as { openapi: string; paths: Record<string, unknown> };
+    expect(body.openapi).toBe('3.1.0');
+    expect(body.paths['/mcp']).toBeDefined();
+    expect(body.paths['/api/commands']).toBeDefined();
+  });
+
+  it('serves /.well-known/mcp.json discovery metadata', async () => {
+    const res = await handleRequest(new Request('https://aerofractal.ichim.me/.well-known/mcp.json'));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { endpoint: string; transport: string; tools: unknown[] };
+    expect(body.endpoint).toBe('https://aerofractal.ichim.me/mcp');
+    expect(body.transport).toBe('streamable-http');
+    expect(body.tools.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('returns clean JSON 404 on GET /api/__nonexistent__ and fail-closed 401 on mutating /api/* writes', async () => {
+    const notFound = await handleRequest(new Request('https://aerofractal.ichim.me/api/__nonexistent__'));
+    expect(notFound.status).toBe(404);
+    expect(notFound.headers.get('content-type')).toContain('application/json');
+    const nfBody = (await notFound.json()) as { error: string; path: string };
+    expect(nfBody.error).toBe('not_found');
+    expect(nfBody.path).toBe('/api/__nonexistent__');
+
+    const unauth = await handleRequest(
+      new Request('https://aerofractal.ichim.me/api/presets', { method: 'POST', body: '{}' }),
+    );
+    expect(unauth.status).toBe(401);
+  });
+
+  it('handles Streamable HTTP MCP initialize, tools/list, and tools/call', async () => {
+    const initRes = await handleRequest(
+      new Request('https://aerofractal.ichim.me/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }),
+      }),
+    );
+    expect(initRes.status).toBe(200);
+    const initBody = (await initRes.json()) as { result: { serverInfo: { name: string } } };
+    expect(initBody.result.serverInfo.name).toBe('aerofractal');
+
+    const listRes = await handleRequest(
+      new Request('https://aerofractal.ichim.me/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
+      }),
+    );
+    const listBody = (await listRes.json()) as { result: { tools: { name: string }[] } };
+    expect(listBody.result.tools.map((t) => t.name)).toContain('simulate_layout');
+
+    const callRes = await handleRequest(
+      new Request('https://aerofractal.ichim.me/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 3,
+          method: 'tools/call',
+          params: { name: 'build_url_scheme', arguments: { action: 'view', slot: 3 } },
+        }),
+      }),
+    );
+    const callBody = (await callRes.json()) as { result: { structuredContent: { url: string; command: string } } };
+    expect(callBody.result.structuredContent.url).toBe('aerofractal://view/3');
+    expect(callBody.result.structuredContent.command).toBe('open aerofractal://view/3');
+
+    const simRes = await handleRequest(
+      new Request('https://aerofractal.ichim.me/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 4,
+          method: 'tools/call',
+          params: { name: 'simulate_layout', arguments: { preset: 'thirds', dropWindowId: 'notes', dropKind: 'tab', dropTargetId: 'finder' } },
+        }),
+      }),
+    );
+    const simBody = (await simRes.json()) as { result: { structuredContent: { listTree: string } } };
+    expect(simBody.result.structuredContent.listTree).toContain('tabs');
+
+    const notifyRes = await handleRequest(
+      new Request('https://aerofractal.ichim.me/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
+      }),
+    );
+    expect(notifyRes.status).toBe(202);
+
+    const pingRes = await handleRequest(
+      new Request('https://aerofractal.ichim.me/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 5, method: 'ping' }),
+      }),
+    );
+    expect(pingRes.status).toBe(200);
+
+    const badGet = await handleRequest(new Request('https://aerofractal.ichim.me/mcp', { method: 'GET' }));
+    expect(badGet.status).toBe(405);
+  });
+
+  it('serves /api/commands, /api/preflight-defaults, and validates /api/layout/simulate', async () => {
+    const cmdRes = await handleRequest(new Request('https://aerofractal.ichim.me/api/commands?q=zoom'));
+    expect(cmdRes.status).toBe(200);
+    const cmdBody = (await cmdRes.json()) as { count: number; commands: { name: string }[] };
+    expect(cmdBody.count).toBeGreaterThanOrEqual(4);
+
+    const pfRes = await handleRequest(new Request('https://aerofractal.ichim.me/api/preflight-defaults'));
+    expect(pfRes.status).toBe(200);
+    const pfBody = (await pfRes.json()) as { conflicts: unknown[]; shellFixSnippet: string };
+    expect(pfBody.conflicts.length).toBeGreaterThanOrEqual(5);
+    expect(pfBody.shellFixSnippet).toContain('AppleActionOnDoubleClick');
+
+    const okSim = await handleRequest(
+      new Request('https://aerofractal.ichim.me/api/layout/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preset: 'nested-tabs', viewport: { width: 1280, height: 800 } }),
+      }),
+    );
+    expect(okSim.status).toBe(200);
+    const okSimBody = (await okSim.json()) as { listTree: string };
+    expect(okSimBody.listTree).toContain('tabs');
+
+    const badSim = await handleRequest(
+      new Request('https://aerofractal.ichim.me/api/layout/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preset: 'does-not-exist' }),
+      }),
+    );
+    expect(badSim.status).toBe(400);
+  });
+
+  it('supports env-driven SITE_URL override for upcoming aerofractal.app cutover', async () => {
+    const mockEnv = {
+      SITE_URL: 'https://aerofractal.app',
+      ASSETS: { fetch: async () => new Response('ok') },
+    };
+    const robotsRes = await handleRequest(new Request('https://aerofractal.app/robots.txt'), mockEnv);
+    expect(await robotsRes.text()).toContain('Sitemap: https://aerofractal.app/sitemap.xml');
+
+    const sitemapRes = await handleRequest(new Request('https://aerofractal.app/sitemap.xml'), mockEnv);
+    expect(sitemapRes.status).toBe(200);
+    expect(await sitemapRes.text()).toContain('<loc>https://aerofractal.app/guide</loc>');
+
+    const llmsRes = await handleRequest(new Request('https://aerofractal.app/llms.txt'), mockEnv);
+    expect(llmsRes.status).toBe(200);
+    expect(await llmsRes.text()).toContain('https://aerofractal.app/mcp');
+
+    const mcpRes = await handleRequest(new Request('https://aerofractal.app/.well-known/mcp.json'), mockEnv);
+    const mcpBody = (await mcpRes.json()) as { endpoint: string; openapi: string };
+    expect(mcpBody.endpoint).toBe('https://aerofractal.app/mcp');
+    expect(mcpBody.openapi).toBe('https://aerofractal.app/openapi.json');
+  });
+});

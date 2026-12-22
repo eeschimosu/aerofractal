@@ -1,0 +1,497 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FractalWorkbench from '../components/FractalWorkbench.tsx';
+import LayoutFigure from '../components/LayoutFigure.astro';
+import ScrollFilm from '../components/ScrollFilm.astro';
+import Wallpaper from '../components/Wallpaper';
+import { COMPARISON, RELEASE, SHORTCUTS } from '../content';
+import { createInitialWindows } from '../engine/fractalLayout';
+
+const [arc, ghostty, finder, notes] = createInitialWindows().map((w) => w.accent);
+
+const MENU_CAMERA = [
+  ['Show Everything', '⌃⌥Space'],
+  ['Step Out', '⌃⌥↑'],
+  ['Step In Toward Focused Window', '⌃⌥↓'],
+  ['Go Back', '⌃⌥['],
+  ['Go Forward', '⌃⌥]'],
+  ['Saved Views', '▸'],
+] as const;
+
+const CHECKS = [
+  { ok: true, title: 'Accessibility permission', detail: 'Granted. Window positioning, docking, seams, and gestures are ready.' },
+  { ok: true, title: 'Screen Recording permission', detail: 'Granted. Windows glide as live snapshots during 460 ms camera motions.' },
+  { ok: false, title: 'macOS edge tiling', detail: 'macOS edge tiling is active and can compete with screen-edge docking.' },
+  { ok: true, title: 'Stage Manager', detail: 'Off. aerofractal has sole ownership of window placement.' },
+];
+---
+
+<BaseLayout
+  title="aerofractal | Spatial window manager for macOS"
+  description="A native Swift 6 macOS window manager. Windows float on a Desktop until you dock them, and a 460 ms camera zooms through nested space."
+  currentPath="/"
+>
+  <section class="wrap pt-7 pb-20 sm:pt-9 sm:pb-28">
+    <h1>Windows float until you dock them.</h1>
+    <div class="mt-4 mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <p class="max-w-[66ch]">
+        aerofractal is a window manager for the Mac that moves nothing when it starts. Drag a window to an edge to dock it. The rest keep floating on the Desktop in between.
+      </p>
+      <div class="flex shrink-0 items-center gap-4">
+        <a href="#install" class="btn">How to get it</a>
+        <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later.<br />Not public yet.</span>
+      </div>
+    </div>
+    <FractalWorkbench client:load />
+  </section>
+
+  <ScrollFilm />
+
+  <section class="wrap pt-20 sm:pt-28">
+    <h2>What you can do with a window</h2>
+
+    {/* Laid out the way the app lays out windows: halve, then halve again, with its 10 px gap */}
+    <div class="tiles mt-10">
+      <article class="panel tile-a">
+        <div class="tile-figure">
+          <LayoutFigure
+            label="A window being dragged to the left edge, with a dashed outline where it will land"
+            tiles={[
+              { x: 108, y: 4, w: 48, h: 92, color: finder },
+              { x: 60, y: 14, w: 40, h: 32, color: ghostty, float: true },
+              { x: 62, y: 54, w: 38, h: 34, color: notes, float: true },
+            ]}
+          >
+            <rect x="4.5" y="4.5" width="47" height="91" rx="3" fill="var(--action-wash)" fill-opacity="0.75" stroke="var(--action)" stroke-dasharray="3 2.5" />
+            <g class="dragged">
+              <rect x="22" y="38" width="38" height="28" rx="3" fill="var(--win)" />
+              <path d="M22 45v-4a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v4z" fill={arc} />
+              <path d="M41 41l0 11 3-2.7 2 4.2 2-1-2-4 4-.3z" fill="#0f1b2d" stroke="#fff" stroke-width="0.9" />
+            </g>
+          </LayoutFigure>
+        </div>
+        <div class="tile-text">
+          <h3>See where it lands before you let go</h3>
+          <p>
+            The window shrinks under your pointer and its neighbours open a slot. Screen edges share the display equally. A window’s edge splits only that window. The middle of the Desktop sets it floating again.
+          </p>
+        </div>
+      </article>
+
+      <article class="panel tile-b">
+        <div class="tile-figure">
+          <LayoutFigure
+            label="Two windows with a white handle in the gap between them"
+            tiles={[
+              { x: 4, y: 4, w: 58, h: 92, color: arc },
+              { x: 70, y: 4, w: 40, h: 92, color: ghostty },
+              { x: 114, y: 4, w: 42, h: 92, color: finder },
+            ]}
+          >
+            <rect x="64.5" y="38" width="3" height="24" rx="1.5" fill="#fff" stroke="rgba(15,35,70,.35)" stroke-width="0.5" />
+            <path d="M58 50h-9m3-3-3 3 3 3M74 50h9m-3-3 3 3-3 3" fill="none" stroke="var(--action)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </LayoutFigure>
+        </div>
+        <div class="tile-text">
+          <h3>Drag a gap, move two tiles</h3>
+          <p>Every gap is a handle. Only the windows on either side of it change size.</p>
+        </div>
+      </article>
+
+      <article class="panel tile-c">
+        <div class="tile-figure">
+          <LayoutFigure label="One window with three tabs along the top" tiles={[{ x: 12, y: 18, w: 136, h: 78, color: 'transparent' }]}>
+            <path d="M12 26V11a3 3 0 0 1 3-3h130a3 3 0 0 1 3 3v15z" fill="var(--win-bar)" />
+            <rect x="15" y="11" width="38" height="12" rx="2.5" fill="var(--win)" stroke="var(--win-line)" stroke-width="0.6" />
+            {[notes, finder, arc].map((color, i) => (
+              <g>
+                <rect x={19 + i * 40} y="14.5" width="5" height="5" rx="1.5" fill={color} />
+                <rect x={27 + i * 40} y="16" width="18" height="2" rx="1" fill="var(--text-3)" />
+              </g>
+            ))}
+          </LayoutFigure>
+        </div>
+        <div class="tile-text">
+          <h3>Tabs across apps</h3>
+          <p>Hold one window over another to join them. Drag a tab out to part them.</p>
+        </div>
+      </article>
+
+      <article class="panel tile-d">
+        <div class="tile-figure">
+          <LayoutFigure
+            label="A large window beside four small tiles that show only an app icon"
+            tiles={[
+              { x: 4, y: 4, w: 96, h: 92, color: arc },
+              { x: 104, y: 4, w: 24, h: 44, color: ghostty, icon: true },
+              { x: 132, y: 4, w: 24, h: 44, color: finder, icon: true },
+              { x: 104, y: 52, w: 24, h: 44, color: notes, icon: true },
+              { x: 132, y: 52, w: 24, h: 44, color: arc, icon: true },
+            ]}
+          />
+        </div>
+        <div class="tile-text">
+          <h3>Icons when it’s tight</h3>
+          <p>A tile too small to read shows its app icon. Click it to zoom in.</p>
+        </div>
+      </article>
+
+      <article class="panel tile-e">
+        <div class="tile-figure">
+          <LayoutFigure
+            label="A green rectangle drawn around two of four windows"
+            tiles={[
+              { x: 4, y: 4, w: 48, h: 44, color: arc },
+              { x: 4, y: 52, w: 48, h: 44, color: ghostty },
+              { x: 56, y: 4, w: 48, h: 92, color: notes },
+              { x: 108, y: 4, w: 48, h: 92, color: finder },
+            ]}
+          >
+            <rect x="54" y="2" width="104" height="96" rx="5" fill="var(--frame-wash)" stroke="var(--frame)" stroke-width="2" />
+          </LayoutFigure>
+        </div>
+        <div class="tile-text">
+          <h3>Frame any group of windows</h3>
+          <p>Draw a rectangle with ⌘⇧ and the camera fits it. Or hold ⌥ and pinch to zoom freely; it settles on the closest space.</p>
+        </div>
+      </article>
+
+      <article class="panel tile-f">
+        <div class="tile-text">
+          <h3>Come back to the same place</h3>
+          <p>
+            Save nine views per display with <span class="kbd-key">⌃⌥⇧1–9</span>. Quit and every window stays visible; open it again and your layout returns. The saved file holds window IDs and hashed titles, never the titles themselves.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap pt-24 sm:pt-32">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <h2 class="max-w-[18ch]">It checks your Mac before you trip over it</h2>
+      <p class="max-w-[52ch]">
+        macOS has its own edge tiling, Stage Manager and a shortcut on ⌃⌥Space. Setup &amp; Diagnostics finds the settings that would get in the way and copies the command that fixes each one.
+      </p>
+    </div>
+
+    {/* The app's menu and Setup window, drawn from MenuBar.swift and PreflightWindow.swift */}
+    <div class="display native mt-10 rounded-[18px]" role="img" aria-label="Drawing of the aerofractal menu and its Setup and Diagnostics window. The window lists two permissions, macOS edge tiling with a Copy Fix button, and Stage Manager.">
+      <Wallpaper />
+      <div class="mac-menubar" aria-hidden="true">
+        <span class="font-bold">aerofractal</span>
+        <span class="rounded-[5px] bg-[var(--action)] px-2 py-0.5 text-[var(--action-ink)]">Arc + 1</span>
+      </div>
+      <div class="native-stage" aria-hidden="true">
+        <div class="win native-setup" data-float="true">
+          <div class="win-bar">
+            <span class="win-lights native-lights"><i></i><i></i><i></i></span>
+            <span class="win-title">aerofractal Setup &amp; Diagnostics</span>
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[13px] text-[var(--text-2)]">1 setting needs attention for conflict-free docking and shortcuts.</span>
+              <span class="mac-btn hidden sm:block">Re-check</span>
+            </div>
+            <ul class="mt-3.5 grid list-none gap-2 p-0">
+              {CHECKS.map((c) => (
+                <li class="flex items-start gap-3 rounded-[8px] bg-[var(--win-fill)] p-3">
+                  <span class:list={['native-status', !c.ok && 'native-status-todo']}>{c.ok ? '✓' : '!'}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[13.5px] font-semibold">{c.title}</span>
+                    <span class="block text-[12.5px] leading-snug text-[var(--text-2)]">{c.detail}</span>
+                  </span>
+                  {!c.ok && <span class="mac-btn">Copy Fix</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="native-menu">
+          <div class="px-2.5 py-1 text-[var(--text-2)]">In: Arc + 1</div>
+          {MENU_CAMERA.map(([label, key], i) => (
+            <div class:list={['native-item', i === 0 && 'native-item-on']}>
+              <span>{label}</span>
+              <span>{key}</span>
+            </div>
+          ))}
+          <div class="native-item"><span>✓ Show Desktop in This Space</span><span>⌃⌥D</span></div>
+          <div class="native-item"><span>Arrange Windows</span></div>
+          <div class="native-item"><span>Float All Windows on Desktop</span></div>
+          <hr />
+          <div class="native-item native-item-off"><span>Accessibility ✓</span></div>
+          <div class="native-item native-item-off"><span>Screen Recording ✓</span></div>
+          <div class="native-item"><span>Setup &amp; Diagnostics…</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pt-24 sm:pt-32">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <h2>Hold ⌃⌥ and go</h2>
+      <a href="/commands" class="link">All commands and links</a>
+    </div>
+    <dl class="mt-8 grid gap-x-14 lg:grid-cols-2">
+      {SHORTCUTS.map((s) => (
+        <div class="grid grid-cols-[9.5rem_1fr] items-center gap-4 border-t border-[var(--line)] py-4">
+          <dt class="flex flex-wrap gap-1.5">{s.chord.split('  ').map((key) => <span class="kbd-key">{key}</span>)}</dt>
+          <dd class="m-0">
+            <span class="block leading-snug">{s.effect}</span>
+            <code class="text-[0.8125rem] text-[var(--text-3)]">{s.command}</code>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 max-w-[62ch]">
+      Change any of them in <code>~/.aerofractal.toml</code>. The camera, docking and layout commands also run from the terminal and from <code>aerofractal://</code> links.
+    </p>
+  </section>
+
+  <section class="wrap pt-24 sm:pt-32">
+    <h2>How it compares</h2>
+    <div class="panel mt-8 overflow-x-auto" tabindex="0" role="region" aria-label="Comparison table">
+      <table class="w-full min-w-[680px] border-collapse text-left text-[1rem] leading-snug">
+        <thead>
+          <tr class="text-[var(--text-2)]">
+            <td class="px-5 py-4"></td>
+            <th scope="col" class="bg-[var(--action-wash)] px-5 py-4 font-semibold text-[var(--text)]">aerofractal</th>
+            <th scope="col" class="px-5 py-4 font-medium">Snapping tools</th>
+            <th scope="col" class="px-5 py-4 font-medium">Tiling managers</th>
+          </tr>
+        </thead>
+        <tbody>
+          {COMPARISON.map((row) => (
+            <tr class="border-t border-[var(--line)]">
+              <th scope="row" class="px-5 py-4 font-semibold">{row.capability}</th>
+              <td class="bg-[var(--action-wash)] px-5 py-4 text-[var(--text)]">{row.aerofractal}</td>
+              <td class="px-5 py-4 text-[var(--text-2)]">{row.snap}</td>
+              <td class="px-5 py-4 text-[var(--text-2)]">{row.tiler}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-5 max-w-[62ch]">
+      aerofractal is built on <a class="link" href="https://github.com/nikitabobko/AeroSpace">AeroSpace</a>, a tiling manager for the Mac, and keeps its commands and config. You don’t need to turn off System Integrity Protection.
+    </p>
+  </section>
+
+  <section id="install" class="wrap pt-24 pb-24 sm:pt-32 sm:pb-32">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="min-w-0">
+        <h2>Version {RELEASE.version.slice(0, 3)} is built. The download isn’t public yet.</h2>
+        <p class="mt-5 max-w-[56ch]">
+          The app is signed, notarized by Apple, and runs on Apple silicon and Intel. The download will be linked here when it opens. Until then, the playground at the top follows the same layout rules in your browser.
+        </p>
+        <p class="mt-6"><a href="/guide" class="btn">Read the setup guide</a></p>
+      </div>
+
+      <div class="min-w-0">
+        <dl class="grid gap-0">
+          {[
+            ['File', RELEASE.file],
+            ['Size', RELEASE.size],
+            ['Runs on', 'macOS 14 or later, Apple silicon and Intel'],
+          ].map(([term, value]) => (
+            <div class="grid grid-cols-[6rem_1fr] gap-4 border-b border-[var(--line)] py-3">
+              <dt class="text-[var(--text-2)]">{term}</dt>
+              <dd class="m-0">{value}</dd>
+            </div>
+          ))}
+          <div class="grid grid-cols-[6rem_1fr_auto] items-center gap-4 border-b border-[var(--line)] py-2.5">
+            <dt class="text-[var(--text-2)]">SHA-256</dt>
+            <dd class="m-0 min-w-0"><code class="block truncate">{RELEASE.sha256}</code></dd>
+            <dd class="m-0"><button type="button" class="control" data-copy-text={RELEASE.sha256}>Copy</button></dd>
+          </div>
+        </dl>
+        <h3 class="mt-9">If you have access to the repository</h3>
+        <pre class="code-block mt-4"><code>git clone git@github.com:eeschimosu/aerofractal.git
+cd aerofractal
+./build-debug.sh
+swift test</code></pre>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tiles {
+    display: grid;
+    gap: 10px;
+  }
+
+  .tiles article {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .tile-figure {
+    display: grid;
+    min-height: 0;
+    flex: 1;
+    place-items: center;
+    background-color: var(--wp-1);
+    padding: 22px;
+  }
+
+  .tile-figure :global(svg) {
+    max-width: 560px;
+    max-height: 340px;
+  }
+
+  .dragged {
+    filter: drop-shadow(0 4px 5px rgba(15, 45, 110, 0.45));
+  }
+
+  .tile-text {
+    padding: 20px 22px 24px;
+  }
+
+  .tile-text p {
+    margin-top: 0.5rem;
+    max-width: 60ch;
+    font-size: 1rem;
+  }
+
+  .tile-f {
+    justify-content: center;
+  }
+
+  @media (min-width: 900px) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        'a a b b'
+        'a a c d'
+        'e e f f';
+    }
+
+    .tile-a { grid-area: a; }
+    .tile-b { grid-area: b; }
+    .tile-c { grid-area: c; }
+    .tile-d { grid-area: d; }
+    .tile-e { grid-area: e; }
+    .tile-f { grid-area: f; }
+
+    .tile-b .tile-figure,
+    .tile-e .tile-figure { height: 250px; flex: none; }
+    .tile-c .tile-figure,
+    .tile-d .tile-figure { height: 190px; flex: none; }
+
+    .tile-f .tile-text {
+      padding: 36px 40px;
+    }
+
+    .tile-f h3 {
+      font-size: 1.75rem;
+    }
+
+    .tile-f p {
+      margin-top: 0.9rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+    }
+  }
+
+  .native-stage {
+    display: grid;
+    gap: 24px;
+    padding: 0 16px 28px;
+    font-family: var(--font-mac);
+  }
+
+  .native-setup {
+    position: relative;
+    align-self: center;
+  }
+
+  .native-lights :global(i):nth-child(1) { background-color: #f3625a; }
+  .native-lights :global(i):nth-child(2) { background-color: #f2b62f; }
+  .native-lights :global(i):nth-child(3) { background-color: #2cbf4c; }
+
+  .mac-btn {
+    flex-shrink: 0;
+    border-radius: 6px;
+    background-color: var(--win);
+    box-shadow: 0 0 0 1px var(--win-line), 0 1px 1px rgba(15, 35, 70, 0.12);
+    padding: 3px 11px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .native-status {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 999px;
+    background-color: #1a7f37;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .native-status-todo {
+    background-color: #c75300;
+  }
+
+  .native-menu {
+    order: -1;
+    border-radius: 0 0 9px 9px;
+    background-color: var(--glass);
+    box-shadow: 0 0 0 1px var(--win-edge), var(--float-shadow);
+    padding: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .native-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: 5px;
+    padding: 4px 10px;
+  }
+
+  .native-item > :last-child:not(:first-child) {
+    color: var(--text-2);
+  }
+
+  .native-item-on,
+  .native-item-on > :last-child:not(:first-child) {
+    background-color: var(--action);
+    color: var(--action-ink);
+  }
+
+  .native-item-off {
+    color: var(--text-3);
+  }
+
+  .native-menu hr {
+    margin: 5px 10px;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 1024px) {
+    .native-stage {
+      grid-template-columns: minmax(0, 640px) 330px;
+      justify-content: space-between;
+      padding: 0 14px 64px 72px;
+    }
+
+    .native-setup {
+      margin-top: 56px;
+    }
+
+    .native-menu {
+      order: 0;
+      align-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | aerofractal"
+  description="The requested page could not be found."
+  currentPath="/404"
+  noindex={true}
+>
+  <section class="mx-auto max-w-[720px] px-4 pt-28 pb-36 text-center sm:px-8">
+    <h1 class="m-0 text-[clamp(2.5rem,6vw,4.25rem)]">Space not found</h1>
+    <p class="mx-auto mt-4 max-w-[44ch]">
+      There is no page at this address.
+    </p>
+    <div class="mt-8">
+      <a href="/" class="btn">
+        Go to the home page
+      </a>
+    </div>
+  </section>
+</BaseLayout>

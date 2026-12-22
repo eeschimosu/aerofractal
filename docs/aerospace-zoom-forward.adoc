@@ -1,0 +1,38 @@
+= aerospace-zoom-forward(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-zoom-forward
+// tag::purpose[]
+:manpurpose: Go forward to the next camera of the workspace
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace zoom-forward [-h|--help] [--workspace <workspace>]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Moves the camera to the next entry in the workspace's camera history, undoing `zoom-back`.
+A new `zoom-in`, `zoom-out` or `zoom-reset` after `zoom-back` drops the forward entries.
+See `zoom-back` for how entries are recorded and resolved.
+The command fails if there is no later entry.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--workspace <workspace>::
+include::./util/workspace-flag-desc.adoc[]
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

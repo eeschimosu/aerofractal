@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Setup & Guide | aerofractal"
+  description="Complete macOS setup guide, preflight defaults, permissions, and configuration reference for aerofractal."
+  currentPath="/guide"
+>
+  <section class="mx-auto max-w-[960px] px-4 pt-12 pb-24 sm:px-8 sm:pt-16">
+    <h1 class="text-[clamp(2.25rem,4.6vw,3.75rem)]">
+      Setup and first run
+    </h1>
+    <p class="mt-4 max-w-[60ch]">
+      What to allow, what to turn off, and where the settings live. Needs macOS 14 or later.
+    </p>
+
+    <div class="mt-14 space-y-14">
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Permissions</h2>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="panel p-6 sm:p-7">
+            <h3>Accessibility (required)</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              Grants window framing, title-bar docking, seams, green-button toggling, and trackpad gestures. No Input Monitoring permission is required because the event tap never reads keyboard events.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Screen Recording (recommended)</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              Prompted once on your first animated layout motion so windows glide smoothly as crisp snapshots. If declined, aerofractal falls back cleanly to dominant-colour app icon tiles.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Turn off conflicting macOS defaults</h2>
+        <p class="mt-3 max-w-[64ch]">
+          aerofractal’s menu bar includes a built-in <strong class="text-[var(--text)]">Setup &amp; Diagnostics</strong> window that checks each of these live and copies the fix commands to your clipboard. You can also apply them directly from Terminal or nix-darwin:
+        </p>
+
+        <pre class="code-block mt-5"><code>defaults write NSGlobalDomain AppleActionOnDoubleClick -string None
+defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
+defaults write com.apple.WindowManager GloballyEnabled -bool false
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 '&lt;dict&gt;&lt;key&gt;enabled&lt;/key&gt;&lt;false/&gt;&lt;/dict&gt;'</code></pre>
+
+        <p class="mt-4 text-[0.875rem] text-[var(--text-3)]">
+          Sign out and back in (or restart SystemUIServer) once after changing symbolic hotkey 61 so macOS releases ⌃⌥Space for Show Everything.
+        </p>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Configuration file</h2>
+        <p class="mt-3 max-w-[64ch]">
+          aerofractal runs out of the box with its built-in preset. To customize gaps, collapse thresholds, or keybindings, copy the preset to <code>~/.aerofractal.toml</code> (or <code>~/.config/aerofractal/aerofractal.toml</code>):
+        </p>
+
+        <pre class="code-block mt-5"><code>config-version = 2
+
+stage.enabled = true
+stage.duration-ms = 460
+dock.enabled = true
+collapse.below = [240, 160]
+gestures.enabled = true
+
+gaps.inner.horizontal = 10
+gaps.inner.vertical = 10
+gaps.outer.left = 5
+gaps.outer.right = 5
+gaps.outer.top = 5
+gaps.outer.bottom = 5
+
+[mode.frame.binding]
+    esc = 'mode main'</code></pre>
+
+        <p class="mt-4 text-[0.875rem] text-[var(--text-3)]">
+          Escape hatch: if an app’s own mouse drag ever misbehaves with the session event tap, set <code>gestures.enabled = false</code> and reload config.
+        </p>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Switching safely from AeroSpace</h2>
+        <p class="mt-3 max-w-[64ch]">
+          aerofractal uses its own bundle identifier (<code>be.ichim.aerofractal</code>), socket, config path, and state store so it never collides with AeroSpace. Toggle cleanly with the helper script:
+        </p>
+        <pre class="code-block mt-4"><code>scripts/wm-switch fractal   # pauses AeroSpace and starts aerofractal
+scripts/wm-switch aero      # quits aerofractal cleanly and restores AeroSpace</code></pre>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Privacy, security, and escape hatches</h2>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="panel p-6 sm:p-7">
+            <h3>Zero plain-text titles on disk</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              Layout persistence writes to <code>~/Library/Application Support/be.ichim.aerofractal/state.json</code> with mode <code>0600</code>. Windows match across restarts by window ID or bundle ID plus title hash, never raw window titles.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Strict URL allowlist &amp; tap kill-switch</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              The <code>aerofractal://</code> handler accepts only 9 fixed actions and never executes shell commands. The session event tap never listens to keyboard events and can be disabled instantly with <code>gestures.enabled = false</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

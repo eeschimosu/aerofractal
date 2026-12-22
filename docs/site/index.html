@@ -1,0 +1,378 @@
+<title>aerofractal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="aerofractal: a macOS window manager built on AeroSpace that works like Trellis. Windows float on a Desktop until you dock them by dragging. In development, pre-alpha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@87.5..112.5,300..700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one narrow reading column on a faint blueprint grid; every section is a frame nested inside the page frame. */
+:root{
+  --bg:#eef1f3;
+  --surface:#f8fafb;
+  --ink:#16212b;
+  --muted:#56636f;
+  --line:#c9d1d8;
+  --accent:#2c49c9;
+  --cam:#c7781a;
+  --grid:rgba(44,73,201,.06);
+  --f-display:"Martian Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1318;--surface:#141b22;--ink:#e3e8ec;--muted:#93a0ab;--line:#2a3540;--accent:#8ea2ff;--cam:#eaa04a;--grid:rgba(142,162,255,.05);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1318;--surface:#141b22;--ink:#e3e8ec;--muted:#93a0ab;--line:#2a3540;--accent:#8ea2ff;--cam:#eaa04a;--grid:rgba(142,162,255,.05);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:880px;margin:0 auto;padding-block:40px 64px;display:grid;gap:72px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--cam);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-variation-settings:"wdth" 100}
+h3{font-size:1rem;font-weight:500}
+p{margin:0;max-width:65ch}
+code,kbd,.mono{font-family:var(--f-mono);font-size:.82em}
+code{color:var(--accent)}
+.label{font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+section{display:grid;gap:22px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.sec-head .label{min-width:7ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;
+  border:1px dashed var(--cam);color:var(--cam);padding:5px 10px;width:fit-content}
+.status::before{content:"";width:7px;height:7px;background:var(--cam)}
+.hero h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:600;font-variation-settings:"wdth" 112.5;line-height:1.02;letter-spacing:-.03em}
+.hero-copy{display:grid;gap:20px}
+.lede{font-size:1.25rem;line-height:1.45}
+.specs{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.specs li{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--line);background:var(--surface);padding:4px 9px}
+.hero-art{width:100%;max-width:100%;aspect-ratio:4/3}
+.hero-art svg{width:100%;height:100%;display:block}
+.nest rect{fill:none;stroke:var(--line);stroke-width:1.5}
+.nest .lvl{stroke:var(--muted)}
+.camframe{fill:none;stroke:var(--cam);stroke-width:2.5;transform-box:view-box;animation:zoom 9s ease-in-out infinite}
+@keyframes zoom{
+  0%,14%{transform:translate(0,0) scale(1)}
+  30%,46%{transform:translate(124px,0) scale(.69,1)}
+  62%,78%{transform:translate(124px,138px) scale(.69,.5)}
+  94%,100%{transform:translate(0,0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.camframe{animation:none;transform:translate(124px,0) scale(.69,1)}}
+
+/* diagram */
+.figure{border:1px solid var(--line);background:var(--surface);padding:20px;display:grid;gap:14px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:640px;width:100%;height:auto}
+.d-box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.d-cont{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.d-win{fill:var(--bg);stroke:var(--muted);stroke-width:1}
+.d-cam{fill:none;stroke:var(--cam);stroke-width:2.2}
+.d-park{fill:var(--bg);stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2}
+.d-txt{fill:var(--ink);font-family:var(--f-mono);font-size:10.5px}
+.d-small{fill:var(--muted);font-family:var(--f-mono);font-size:9px}
+.d-camtxt{fill:var(--cam);font-family:var(--f-mono);font-size:9.5px}
+.d-arrow{stroke:var(--muted);stroke-width:1.2;fill:none}
+.d-arrowhead{fill:var(--muted)}
+.d-hl{fill:none;stroke:var(--accent);stroke-width:2}
+.d-icon{fill:var(--accent);opacity:.25}
+figcaption{font-size:.92rem;color:var(--muted);max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.steps div{background:var(--surface);padding:14px;display:grid;gap:6px;align-content:start}
+.steps p{font-size:.92rem}
+.tree{font-family:var(--f-mono);font-size:.78rem;line-height:1.7;background:var(--bg);border:1px solid var(--line);padding:14px 16px;margin:0;overflow-x:auto;white-space:pre}
+.tree .c{color:var(--cam)}
+
+/* features */
+.features{display:grid;gap:0;border:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:24px;background:var(--surface)}
+.feat+.feat{border-top:1px solid var(--line)}
+.feat svg{width:100%;height:auto;max-width:120px}
+.feat-body{display:grid;gap:10px;min-width:0}
+.feat ul{margin:0;padding-left:1.1em;display:grid;gap:4px;max-width:65ch}
+.tag{font-family:var(--f-mono);font-size:.65rem;letter-spacing:.08em;color:var(--accent);border:1px solid currentColor;padding:1px 6px;margin-left:8px;vertical-align:middle}
+
+/* keymap */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;background:var(--bg);padding:1px 7px;white-space:nowrap;font-size:.8rem}
+td.v{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.note{font-size:.88rem;color:var(--muted)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ms{border:1px solid var(--line);background:var(--surface);padding:16px;display:grid;gap:10px;align-content:start}
+.ms.now{border-color:var(--cam);border-style:dashed}
+.ms ul{margin:0;padding-left:1.05em;font-size:.9rem;display:grid;gap:3px}
+.pill{font-family:var(--f-mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;width:fit-content;border:1px solid var(--line);color:var(--muted)}
+.ms.now .pill{border-color:var(--cam);color:var(--cam)}
+.ms h3{font-size:.95rem}
+
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.why div{display:grid;gap:8px}
+
+footer{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--muted)}
+footer p{max-width:none}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .hero-art{max-width:420px}
+  .steps,.road{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .page{gap:56px;padding-block:24px 48px}
+  .steps,.road{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr;gap:14px;padding:18px}
+  .feat svg{max-width:84px}
+  .figure{padding:14px}
+}
+</style>
+
+<div class="page">
+
+<header class="hero">
+  <div class="hero-copy">
+    <span class="status">IN DEVELOPMENT · PRE-ALPHA</span>
+    <h1>aerofractal</h1>
+    <p class="lede">A macOS window manager that starts by moving nothing. Windows float on a Desktop until you drag one to an edge to dock it, and a camera zooms through the layout.</p>
+    <ul class="specs" aria-label="Platform">
+      <li>macOS 14+</li>
+      <li>Apple silicon</li>
+      <li>fork of AeroSpace</li>
+      <li>v0.5</li>
+    </ul>
+    <p class="note">Legacy static snapshot. The live interactive Astro 5 + React 19 site now lives in <code>site/</code> and targets <code>aerofractal.ichim.me</code>.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <g class="nest">
+        <rect x="2" y="2" width="396" height="296"/>
+        <rect x="10" y="10" width="120" height="136"/>
+        <rect x="10" y="154" width="120" height="136"/>
+        <rect class="lvl" x="138" y="10" width="124" height="280"/>
+        <rect x="270" y="10" width="120" height="280"/>
+        <rect x="152" y="40" width="60" height="50"/>
+        <rect x="186" y="150" width="62" height="80"/>
+      </g>
+      <rect class="camframe" x="6" y="6" width="388" height="288"/>
+    </svg>
+  </div>
+</header>
+
+<section id="how">
+  <div class="sec-head"><span class="label">How it works</span><h2>A Desktop in the layout, and a camera on top</h2></div>
+  <p>Each display holds one layout tree, as in AeroSpace. aerofractal adds a <strong>Desktop</strong> to that tree. The Desktop is a tile like any docked window, and it holds the floating windows. Floats remember their place as fractions of the Desktop, so they shrink and grow with it.</p>
+  <p>On top sits a <strong>camera</strong>. Only the part of the tree under the camera is laid out, and it gets the whole screen. Every other window is parked until you zoom back out. Nothing is closed, and sizes come back exactly.</p>
+
+  <figure class="figure">
+    <div class="scroll">
+      <svg viewBox="0 0 760 230" role="img" aria-labelledby="dg-t">
+        <title id="dg-t">First launch, then two docks with the Desktop staying in the middle</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+
+        <text class="d-small" x="10" y="16">LAUNCH · nothing moves</text>
+        <rect class="d-box" x="10" y="24" width="210" height="150"/>
+        <rect class="d-cont" x="14" y="28" width="202" height="142"/>
+        <rect class="d-win" x="30" y="44" width="80" height="60"/><text class="d-txt" x="36" y="62">Chrome</text>
+        <rect class="d-win" x="96" y="88" width="90" height="56"/><text class="d-txt" x="102" y="106">Finder</text>
+        <rect class="d-win" x="140" y="36" width="60" height="40"/><text class="d-small" x="145" y="52">Notes</text>
+        <text class="d-small" x="14" y="190">all floats on the Desktop</text>
+
+        <path class="d-arrow" d="M230 99H272" marker-end="url(#ah)"/>
+        <text class="d-small" x="232" y="91">drag left</text>
+
+        <text class="d-small" x="280" y="16">DOCK LEFT · half</text>
+        <rect class="d-box" x="280" y="24" width="210" height="150"/>
+        <rect class="d-win" x="284" y="28" width="99" height="142"/><text class="d-txt" x="290" y="46">Chrome</text>
+        <rect class="d-cont" x="387" y="28" width="99" height="142"/>
+        <rect class="d-win" x="410" y="80" width="50" height="34"/><text class="d-small" x="414" y="96">Finder</text>
+        <rect class="d-win" x="440" y="44" width="34" height="24"/>
+        <text class="d-small" x="390" y="190">Desktop, floats scaled</text>
+
+        <path class="d-arrow" d="M500 99H542" marker-end="url(#ah)"/>
+        <text class="d-small" x="500" y="91">drag right</text>
+
+        <text class="d-small" x="550" y="16">DOCK RIGHT · equal thirds</text>
+        <rect class="d-box" x="550" y="24" width="200" height="150"/>
+        <rect class="d-win" x="554" y="28" width="62" height="142"/><text class="d-txt" x="558" y="46">Chrome</text>
+        <rect class="d-cont" x="620" y="28" width="62" height="142"/>
+        <rect class="d-win" x="630" y="50" width="30" height="20"/>
+        <rect class="d-win" x="686" y="28" width="60" height="142"/><text class="d-txt" x="690" y="46">Finder</text>
+        <rect class="d-cam" x="551" y="25" width="198" height="148"/>
+        <text class="d-small" x="610" y="190">Desktop stays between</text>
+
+        <line x1="10" y1="206" x2="750" y2="206" stroke="var(--line)" stroke-width="1"/>
+        <text class="d-small" x="10" y="224">Dashed outline: the Desktop. Amber frame: the camera, here on the whole layout (⌃⌥Space).</text>
+      </svg>
+    </div>
+    <figcaption>While you drag, the window shrinks to a thumbnail under the pointer, a frosted slot shows where it will land, and the neighbours move there first. On release everything settles in one motion of about half a second.</figcaption>
+  </figure>
+</section>
+
+<section id="features">
+  <div class="sec-head"><span class="label">What you can do</span><h2>v0.4 and v0.5</h2></div>
+  <div class="features">
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="8" y="8" width="34" height="74" fill="var(--accent)" opacity=".25"/><rect x="46" y="8" width="66" height="74" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="62" y="30" width="26" height="20" fill="none" stroke="var(--muted)" stroke-width="1.2"/></svg>
+      <div class="feat-body">
+        <h3>Dock by dragging</h3>
+        <ul>
+          <li>A screen edge gives every column an equal share: half, then thirds, then quarters.</li>
+          <li>The bottom screen edge gives a full-width row of half the height.</li>
+          <li>A window's edge halves only that window.</li>
+          <li>The Desktop's edge docks inside the Desktop's column. Its middle floats the window.</li>
+          <li>A gap puts the window back. Holding in a window's middle for 400 ms splits on the nearest side.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="8" y="8" width="48" height="74" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="64" y="8" width="48" height="74" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="57" y="30" width="6" height="30" rx="3" fill="var(--cam)"/></svg>
+      <div class="feat-body">
+        <h3>Seams</h3>
+        <p>Drag the gap between two tiles to resize both. Nothing else moves, and the Desktop's floats scale with it.</p>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="22" y="14" width="84" height="64" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="40" y="26" width="54" height="42" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="56" y="36" width="28" height="22" fill="none" stroke="var(--cam)" stroke-width="2.2"/></svg>
+      <div class="feat-body">
+        <h3>Camera</h3>
+        <ul>
+          <li>⌃⌥Space shows everything. ⌃⌥↑ and ⌃⌥↓ zoom out and in along the tree.</li>
+          <li>⌃⌥[ and ⌃⌥] step back and forward through camera positions.</li>
+          <li>⌃⌥Return or a title-bar double-click fills the screen with one window. A wallpaper double-click fills it with the Desktop. Again goes back.</li>
+          <li>Moves animate as pictures of the windows. The Screen Recording prompt appears on the first motion. Without it, tiles show the app icon.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="14" y="18" width="40" height="28" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="62" y="34" width="44" height="34" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="36" y="54" width="30" height="22" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
+      <div class="feat-body">
+        <h3>The Desktop and the menu</h3>
+        <ul>
+          <li>⌃⌥D hides the Desktop: its floats leave and the docked windows take its space. Again brings it back in the same slot. A new window brings it back too.</li>
+          <li>Arrange Windows docks the floats as columns beside the Desktop, by which side of it they are on.</li>
+          <li>Float All Windows on Desktop undocks every window where it stands.</li>
+          <li>Don't Arrange "App" keeps an app's windows out of the layout.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M40 45a20 20 0 1 1 6 14" fill="none" stroke="var(--muted)" stroke-width="1.6"/><path d="M38 58l8 2-1-8" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg>
+      <div class="feat-body">
+        <h3>Quit and restart</h3>
+        <ul>
+          <li>Quit leaves every window visible on screen.</li>
+          <li>The next launch restores each display's docked layout from <code>~/Library/Application Support/be.ichim.aerofractal/state.json</code>. Windows match by id, then by app and a hash of the title. No title is stored.</li>
+          <li>Unplugging a display moves its windows onto the remaining display's Desktop as floats.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="18" y="16" width="84" height="12" fill="var(--accent)" opacity=".25"/><rect x="20" y="18" width="30" height="8" rx="2" fill="var(--accent)" opacity=".6"/><rect x="18" y="28" width="84" height="48" fill="none" stroke="var(--muted)" stroke-width="1.2"/></svg>
+      <div class="feat-body">
+        <h3>Tab groups</h3>
+        <ul>
+          <li>Hold a dragged window over another window's middle until it turns frosted. The drop makes one window with a strip of tabs.</li>
+          <li>Click a tab to switch. Drag a tab out to tear it off; it can dock in the same drag.</li>
+          <li>Drag the strip's background to move the group. A group floats and docks as one window, and its green dot toggles between the two.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="8" y="8" width="60" height="74" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="72" y="8" width="40" height="36" fill="var(--muted)" opacity=".25"/><rect x="72" y="46" width="40" height="36" fill="var(--muted)" opacity=".25"/><circle cx="92" cy="26" r="7" fill="var(--accent)" opacity=".7"/><circle cx="92" cy="64" r="7" fill="var(--accent)" opacity=".7"/></svg>
+      <div class="feat-body">
+        <h3>Collapse to icon</h3>
+        <ul>
+          <li>A docked window too small to use shows its app's icon. Click it to zoom in.</li>
+          <li>A group whose windows all show icons becomes one tile lined with its splits. Double-click it to zoom in.</li>
+          <li>An app that refuses a smaller frame collapses below its own minimum size, which is remembered across restarts.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="10" y="10" width="46" height="70" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="62" y="10" width="48" height="34" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="62" y="48" width="48" height="32" fill="none" stroke="var(--muted)" stroke-width="1.2"/><rect x="58" y="6" width="56" height="78" fill="none" stroke="var(--cam)" stroke-width="2.2"/></svg>
+      <div class="feat-body">
+        <h3>Saved views and sibling zoom</h3>
+        <ul>
+          <li>⌃⌥⇧1-9 saves the camera and the focused window, 9 per display. ⌃⌥1-9 goes back to it. A view whose windows closed falls back to what is left.</li>
+          <li>⌃⌥⇧↓ and ⌃⌥⇧↑ move the camera to the next and previous sibling.</li>
+          <li>⌃⌥N opens a Finder window docked on the right of the focused window.</li>
+          <li>The menu bar names the space you are in. <code>open aerofractal://back</code> and the other URLs drive the camera from scripts.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="feat">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><rect x="2" y="2" width="116" height="86" fill="none" stroke="var(--line)" stroke-width="1.5"/><rect x="26" y="20" width="68" height="50" fill="#34c759" opacity=".12" stroke="#34c759" stroke-width="2"/><circle cx="20" cy="14" r="4" fill="#34c759"/></svg>
+      <div class="feat-body">
+        <h3>Gestures, framing and the green button</h3>
+        <ul>
+          <li>Hold ⌥ and pinch anywhere, or pinch on the bare wallpaper. The layout zooms as one picture and settles on the best-fitting space. A two-finger pan on the wallpaper slides it.</li>
+          <li>⌘⇧-drag draws a green rectangle over the spaces you want. Release frames them. Esc cancels.</li>
+          <li>The green button floats a docked window at its place, or docks a float at the nearest screen edge. ⌥-click is the usual zoom.</li>
+          <li>All three share one event tap under the Accessibility grant. <code>gestures.enabled = false</code> turns it off.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="keys">
+  <div class="sec-head"><span class="label">Keymap</span><h2>The ⌃⌥ layer</h2></div>
+  <p>Every action is a CLI command you can rebind in TOML, as in AeroSpace. The preset binds these.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Keys</th><th>Command</th><th>Does</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>⌃⌥Space</kbd></td><td><code>zoom-reset</code></td><td>Show the whole layout</td></tr>
+        <tr><td><kbd>⌃⌥↓</kbd> <kbd>⌃⌥↑</kbd></td><td><code>zoom-in</code> / <code>zoom-out</code></td><td>One level in toward the focused window, or one level out</td></tr>
+        <tr><td><kbd>⌃⌥[</kbd> <kbd>⌃⌥]</kbd></td><td><code>zoom-back</code> / <code>zoom-forward</code></td><td>Previous or next camera position</td></tr>
+        <tr><td><kbd>⌃⌥Return</kbd></td><td><code>zoom-in --window</code></td><td>The focused window fills the screen. Again: back</td></tr>
+        <tr><td><kbd>⌃⌥⇧↓</kbd> <kbd>⌃⌥⇧↑</kbd></td><td><code>zoom-sibling --next</code> / <code>--prev</code></td><td>The camera to the next or previous sibling, wrapping</td></tr>
+        <tr><td><kbd>⌃⌥⇧1</kbd>…<kbd>9</kbd></td><td><code>save-view 1</code>…<code>9</code></td><td>Save the camera and the focused window</td></tr>
+        <tr><td><kbd>⌃⌥1</kbd>…<kbd>9</kbd></td><td><code>goto-view 1</code>…<code>9</code></td><td>Go to a saved view</td></tr>
+        <tr><td><kbd>⌃⌥N</kbd></td><td><code>split-finder</code></td><td>A Finder window docked on the right of the focused window</td></tr>
+        <tr><td><kbd>⌃⌥D</kbd></td><td><code>desktop toggle</code></td><td>Hide or show the Desktop</td></tr>
+        <tr><td><kbd>⌥</kbd>-pinch</td><td>gesture</td><td>Zoom the layout as one picture; on the bare wallpaper no ⌥ is needed</td></tr>
+        <tr><td><kbd>⌘⇧</kbd>-drag</td><td>gesture</td><td>Frame a rectangle of spaces. Esc cancels</td></tr>
+        <tr><td>green button</td><td>click</td><td>Float a docked window, or dock a float. ⌥-click: the usual zoom</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Also commands, unbound in the preset: <code>arrange</code>, <code>float-all</code>, <code>dont-arrange</code>, <code>zoom-in --desktop</code>.</p>
+</section>
+
+<section id="roadmap">
+  <div class="sec-head"><span class="label">Roadmap</span><h2>Where it stands</h2></div>
+  <div class="road">
+    <div class="ms"><span class="pill">merged</span><h3>v0.1 · Zoom</h3><ul><li>Camera per workspace</li><li>Parking</li><li>Back / forward</li><li><code>list-tree</code></li></ul></div>
+    <div class="ms"><span class="pill">merged</span><h3>M1-M2 · Motion and docking</h3><ul><li>Animated pictures</li><li>Drop zones</li></ul></div>
+    <div class="ms"><span class="pill">merged, untested</span><h3>v0.4 · Like Trellis</h3><ul><li>Launch moves nothing</li><li>Desktop in the layout</li><li>Seams, double-clicks</li><li>Restore on restart</li></ul></div>
+    <div class="ms now"><span class="pill">merged, hardened</span><h3>v0.5 · Pro features</h3><ul><li>Tab groups</li><li>Collapse to icon</li><li>Saved views, sibling zoom</li><li>Pinch, framing, green button</li></ul></div>
+  </div>
+  <p class="note">The v0.2 overview map was removed in v0.4. ⌃⌥Space now shows everything.</p>
+</section>
+
+<section id="why">
+  <div class="sec-head"><span class="label">Why</span><h2>Two good ideas</h2></div>
+  <div class="why">
+    <div><h3>AeroSpace has the tree</h3><p>Its i3-style layout nests containers, runs from a text config and exposes every action as a command.</p></div>
+    <div><h3>Trellis has the feel</h3><p>Trellis WM showed a Desktop that stays between docked windows, docking by dragging, and a camera through nested space. aerofractal rebuilds that on AeroSpace's tree, clean-room.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Built on <a href="https://github.com/nikitabobko/AeroSpace">AeroSpace</a> (MIT). Inspired by Trellis WM.</p>
+  <p class="mono">MIT licence · Eduard Ichim · 2026</p>
+</footer>
+
+</div>

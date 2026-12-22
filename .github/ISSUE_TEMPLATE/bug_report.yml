@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a reproducible bug in aerofractal (macOS app, CLI, or web playground)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! For security vulnerabilities, please use [SECURITY.md](../../blob/main/SECURITY.md) instead of opening a public issue.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - macOS App (Window Manager / Stage / Docking)
+        - CLI (`aerofractal`) / TOML Config
+        - Gestures / Trackpad / Event Tap
+        - Web Playground (`site/`)
+        - Build / Packaging
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A concise description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch aerofractal with ...
+        2. Drag window X to ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS version, Apple Silicon or Intel, and `aerofractal --version`
+      placeholder: "macOS 15.x (arm64), aerofractal 0.5.0"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (`aerofractal debug-windows` / `list-tree` / config)
+      description: Optional output from `aerofractal debug-windows`, `aerofractal list-tree`, or relevant config snippet.
+      render: shell

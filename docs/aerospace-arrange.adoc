@@ -1,0 +1,34 @@
+= aerospace-arrange(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-arrange
+// tag::purpose[]
+:manpurpose: Dock every floating window around the Desktop
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace arrange [-h|--help]
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+Floating windows left of the Desktop's centre become columns left of it, the rest become columns right of it, at most three columns per side.
+Extra windows stack as rows in the nearest column.
+The Desktop keeps the middle, with the same share as each new column.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

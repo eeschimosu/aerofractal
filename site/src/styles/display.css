@@ -1,0 +1,473 @@
+/* The Mac display used by the playground, the scroll sequence and the native UI scene. */
+
+:root {
+  /* Window chrome uses the system face, as the real windows do */
+  --font-mac: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+
+  --win: #ffffff;
+  --win-bar: #f1f4f8;
+  --win-line: #d8e0ea;
+  --win-fill: #edf1f6;
+  --win-edge: rgba(15, 35, 70, 0.17);
+  --win-light: #c0ccda;
+  --win-shadow: 0 1px 2px rgba(15, 35, 70, 0.14);
+  --float-shadow: 0 2px 6px rgba(15, 35, 70, 0.14), 0 22px 44px -14px rgba(15, 45, 110, 0.45);
+  --term: #15223a;
+  --term-text: #e4ebf7;
+  --term-text-2: #9fb0cc;
+  --glass: #f8fafde6;
+
+  --wp-0: #dbe9f8;
+  --wp-1: #c3daf5;
+  --wp-2: #a4c7f0;
+  --wp-3: #82b0ea;
+  --wp-4: #6397e2;
+  --wp-sun: #ffd37a;
+  --wp-shadow: rgba(38, 92, 190, 0.15);
+  --wp-lip: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="dark"] {
+  --win: #1e2a42;
+  --win-bar: #263450;
+  --win-line: #35456a;
+  --win-fill: #2a3957;
+  --win-edge: rgba(190, 210, 255, 0.22);
+  --win-light: #4a5d80;
+  --win-shadow: 0 1px 2px rgba(3, 8, 20, 0.5);
+  --float-shadow: 0 2px 6px rgba(3, 8, 20, 0.45), 0 22px 44px -14px rgba(3, 8, 20, 0.85);
+  --term: #0c1423;
+  --glass: #19243ae6;
+
+  --wp-0: #2c4470;
+  --wp-1: #263b63;
+  --wp-2: #203255;
+  --wp-3: #1a2a48;
+  --wp-4: #16233d;
+  --wp-sun: #d9963a;
+  --wp-shadow: rgba(4, 9, 22, 0.34);
+  --wp-lip: rgba(170, 195, 245, 0.26);
+}
+
+.display {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--wp-0);
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.mac-menubar {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--glass);
+  padding-inline: 0.85rem;
+  color: var(--text);
+  font-family: var(--font-mac);
+  font-size: 0.8125rem;
+}
+
+.desktop-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1.5px dashed color-mix(in srgb, var(--action) 55%, transparent);
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--surface) 24%, transparent);
+}
+
+.desktop-tile > span {
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  color: var(--text);
+  font-family: var(--font-mac);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---- Windows ---- */
+
+.win {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--win);
+  box-shadow:
+    0 0 0 1px var(--win-edge),
+    var(--win-shadow);
+  color: var(--text);
+  font-family: var(--font-mac);
+}
+
+.win[data-float="true"] {
+  box-shadow:
+    0 0 0 1px var(--win-edge),
+    var(--float-shadow);
+}
+
+.win[data-focused="true"] {
+  box-shadow:
+    0 0 0 2.5px var(--camera),
+    var(--win-shadow);
+}
+
+.win[data-focused="true"][data-float="true"] {
+  box-shadow:
+    0 0 0 2.5px var(--camera),
+    var(--float-shadow);
+}
+
+.win[data-tabbed="true"] {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.win-frame {
+  container-type: inline-size;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.win-bar {
+  display: flex;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--win-line);
+  background-color: var(--win-bar);
+  padding-inline: 10px;
+}
+
+.win-lights {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.win-lights > * {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background-color: var(--win-light);
+}
+
+.win-lights > button {
+  cursor: pointer;
+}
+
+/* A 29 px hit area around the 11 px light */
+.win-lights > button::after {
+  position: absolute;
+  inset: -9px;
+  content: "";
+}
+
+.win[data-focused="true"] .win-lights > :nth-child(1) {
+  background-color: #f3625a;
+}
+
+.win[data-focused="true"] .win-lights > :nth-child(2) {
+  background-color: #f2b62f;
+}
+
+.win[data-focused="true"] .win-lights > :nth-child(3),
+.win-lights > button:hover {
+  background-color: #2cbf4c;
+}
+
+.win-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-title span {
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.win-body {
+  container-type: size;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* A tile too small to use: the app's colour and icon, exactly as the app draws it */
+.win-icon {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-icon {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 24%;
+  background-color: #ffffff;
+}
+
+.tabstrip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background-color: var(--win-bar);
+  box-shadow: 0 0 0 1px var(--win-edge);
+  padding: 4px;
+  font-family: var(--font-mac);
+}
+
+.tabstrip > .tab {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex: 0 1 180px;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  color: var(--text-2);
+  padding-inline: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabstrip > .tab[data-active="true"] {
+  background-color: var(--win);
+  box-shadow: 0 0 0 1px var(--win-line);
+  color: var(--text);
+}
+
+/* ---- App contents. Sized from the window, so one markup serves a 120 px and a 700 px window ---- */
+
+.app {
+  height: 100%;
+  overflow: hidden;
+  color: var(--text-2);
+  padding: 14px 16px;
+  font-size: clamp(10.5px, 3.4cqw, 15px);
+  line-height: 1.5;
+  user-select: none;
+}
+
+.app b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.app-term {
+  background-color: var(--term);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 3.3cqw, 14px);
+  line-height: 1.6;
+  white-space: pre;
+}
+
+.app-term i {
+  color: var(--term-text-2);
+  font-style: normal;
+}
+
+.app-term u {
+  color: #ffc04d;
+  text-decoration: none;
+}
+
+.app-url {
+  display: block;
+  overflow: hidden;
+  border-radius: 7px;
+  background-color: var(--win-fill);
+  padding: 4px 10px;
+  font-size: 0.92em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-h {
+  margin-top: 1em;
+  color: var(--text);
+  font-size: 1.5em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.app-toml {
+  margin-top: 1em;
+  overflow: hidden;
+  border-radius: 7px;
+  background-color: var(--win-fill);
+  padding: 0.8em 1em;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  line-height: 1.7;
+  white-space: pre;
+}
+
+.app-finder {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  padding: 0;
+}
+
+.app-finder > :first-child {
+  background-color: var(--win-fill);
+  padding: 10px 8px;
+}
+
+.app-finder > :last-child {
+  min-width: 0;
+  padding: 10px;
+}
+
+.app-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 0.28em 0.65em;
+  white-space: nowrap;
+}
+
+.app-row > :first-child {
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+}
+
+.app-row[data-on="folder"] {
+  background-color: var(--win-line);
+}
+
+.app-row[data-on="file"],
+.app-row[data-on="file"] > :first-child {
+  background-color: var(--action);
+  color: var(--action-ink);
+}
+
+.app-check {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  margin-top: 0.5em;
+  color: var(--text);
+}
+
+.app-check::before {
+  display: inline-grid;
+  width: 1.5em;
+  height: 1.5em;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  background-color: #f2b51d;
+  color: #2b1e00;
+  content: "✓";
+  font-size: 0.75em;
+  font-weight: 700;
+}
+
+.app-check[data-open="true"]::before {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  color: transparent;
+}
+
+.app-code {
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 2.8cqw, 13.5px);
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.app-code em {
+  color: #a3249d;
+  font-style: normal;
+}
+
+:root[data-theme="dark"] .app-code em {
+  color: #ff9be4;
+}
+
+@container (max-width: 209px) {
+  .win-title span {
+    display: none;
+  }
+}
+
+@container (max-width: 174px) {
+  .win-lights > i:not(:last-child) {
+    display: none;
+  }
+}
+
+@container (max-width: 210px) {
+  .app {
+    padding: 9px 10px;
+  }
+
+  .app-h {
+    font-size: 1.2em;
+  }
+
+  .app-finder {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .app-finder > :first-child,
+  .app-row > :last-child:not(:first-child) {
+    display: none;
+  }
+
+  .app-finder > :last-child {
+    padding: 6px;
+  }
+}
+
+.stage-move {
+  transition:
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-move {
+    transition: none;
+  }
+}
