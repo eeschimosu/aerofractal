@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy | aerofractal"
+  description="Privacy policy for aerofractal: zero network telemetry in the macOS app, title-hashed local state, and cookie-free documentation."
+  currentPath="/privacy"
+>
+  <section class="mx-auto max-w-[960px] px-4 pt-12 pb-24 sm:px-8 sm:pt-16">
+    <h1 class="text-[clamp(2.25rem,4.6vw,3.75rem)]">
+      Privacy
+    </h1>
+    <p class="mt-4 max-w-[62ch]">
+      aerofractal runs locally on your Mac with zero network telemetry, zero analytics, and zero cloud accounts.
+    </p>
+
+    <div class="mt-14 space-y-14">
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">The macOS application</h2>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="panel p-6 sm:p-7">
+            <h3>Zero network calls</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              <code>AeroFractal.app</code> and the <code>aerofractal</code> CLI make no outbound network requests and collect no analytics, crash beacons, or usage metrics. The only external navigation happens if you explicitly click a documentation link in the menu bar.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Title-hashed restart state</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              Layout persistence writes locally to <code>~/Library/Application Support/be.ichim.aerofractal/state.json</code> with mode <code>0600</code>. Windows are matched across restarts by window ID or bundle ID plus a cryptographic hash of the title — never plain-text window titles.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Accessibility &amp; Screen Recording</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              Accessibility permission is used solely to query and position windows locally. Optional Screen Recording permission captures transient in-memory snapshots so windows glide smoothly during 460 ms transitions; images are never written to disk or transmitted anywhere.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Mouse-only event tap &amp; URL allowlist</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              When <code>gestures.enabled = true</code>, the session event tap observes only mouse, scroll, and trackpad gesture events — never keyboard input. The <code>aerofractal://</code> URL handler enforces a fixed 9-action allowlist and never executes arbitrary shell commands.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">This website</h2>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="panel p-6 sm:p-7">
+            <h3>No trackers or third-party fonts</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              This site uses no third-party analytics, advertising cookies, or tracking pixels. All fonts are self-hosted directly from this origin.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Local theme preference only</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              Switching between Light and Dark themes stores a single <code>theme</code> key in your browser’s <code>localStorage</code>. Public read-only API and MCP routes (<code>/api/*</code>, <code>/mcp</code>) are stateless and store no personal data.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Inspect the source &amp; report issues</h2>
+        <p class="mt-3 max-w-[64ch]">
+          aerofractal is open source under the MIT license. You can inspect every line of the macOS app and web worker at <a href="https://github.com/eeschimosu/aerofractal" class="underline underline-offset-4">github.com/eeschimosu/aerofractal</a> or report security concerns privately via GitHub Security Advisories (see <code>SECURITY.md</code>).
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

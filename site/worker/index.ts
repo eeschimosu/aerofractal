@@ -55,9 +55,15 @@ function buildSitemapXml(siteOrigin: string): string {
   </url>
   <url>
     <loc>${siteOrigin}/commands</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${siteOrigin}/privacy</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
 `;
@@ -73,6 +79,7 @@ function buildLlmsTxt(siteOrigin: string): string {
 - Homepage & Interactive Workbench: ${siteOrigin}/
 - Setup & First-Run Guide: ${siteOrigin}/guide
 - Commands & URL Scheme Reference: ${siteOrigin}/commands
+- Privacy Policy: ${siteOrigin}/privacy
 - OpenAPI 3.1 Specification: ${siteOrigin}/openapi.json
 - MCP Discovery Document: ${siteOrigin}/.well-known/mcp.json
 - Streamable HTTP MCP Endpoint: ${siteOrigin}/mcp

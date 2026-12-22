@@ -9,6 +9,7 @@ Availability: version 0.5.0 is built, signed and notarized, but there is no publ
 - Homepage & Interactive Workbench: https://aerofractal.iglustar.io/
 - Setup & First-Run Guide: https://aerofractal.iglustar.io/guide
 - Commands & URL Scheme Reference: https://aerofractal.iglustar.io/commands
+- Privacy Policy: https://aerofractal.iglustar.io/privacy
 - OpenAPI 3.1 Specification: https://aerofractal.iglustar.io/openapi.json
 - MCP Discovery Document: https://aerofractal.iglustar.io/.well-known/mcp.json
 - Streamable HTTP MCP Endpoint: https://aerofractal.iglustar.io/mcp
