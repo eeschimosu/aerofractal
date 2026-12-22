@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE_URL = (process.env.SITE_URL || 'https://aerofractal.ichim.me').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://aerofractal.iglustar.io').replace(/\/$/, '');
 
 export default defineConfig({
   site: SITE_URL,

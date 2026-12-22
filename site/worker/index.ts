@@ -15,7 +15,8 @@ export interface Env {
   };
 }
 
-const DEFAULT_SITE_ORIGIN = 'https://aerofractal.ichim.me';
+const DEFAULT_SITE_ORIGIN = 'https://aerofractal.iglustar.io';
+const LEGACY_REDIRECT_HOSTS = new Set(['aerofractal.ichim.me']);
 const MCP_PROTOCOL_VERSION = '2025-03-26';
 
 function resolveSiteOrigin(env?: Env): string {
@@ -598,6 +599,20 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
   const url = new URL(request.url);
   const pathname = url.pathname;
   const siteOrigin = resolveSiteOrigin(env);
+  const canonicalHost = new URL(siteOrigin).hostname.toLowerCase();
+
+  if (LEGACY_REDIRECT_HOSTS.has(url.hostname.toLowerCase()) && url.hostname.toLowerCase() !== canonicalHost) {
+    const target = `${siteOrigin}${url.pathname}${url.search}`;
+    const status = request.method === 'GET' || request.method === 'HEAD' ? 301 : 308;
+    return new Response(null, {
+      status,
+      headers: {
+        Location: target,
+        'Cache-Control': 'public, max-age=3600',
+        ...SECURITY_HEADERS,
+      },
+    });
+  }
 
   if (pathname === '/robots.txt') {
     if (request.method !== 'GET' && request.method !== 'HEAD') {

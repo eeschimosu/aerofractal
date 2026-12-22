@@ -5,25 +5,20 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "vars": {
-    "SITE_URL": "https://aerofractal.ichim.me"
+    "SITE_URL": "https://aerofractal.iglustar.io"
   },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": [
-      "/robots.txt",
-      "/sitemap.xml",
-      "/llms.txt",
-      "/mcp",
-      "/openapi.json",
-      "/.well-known/mcp.json",
-      "/api",
-      "/api/*"
-    ]
+    "run_worker_first": true
   },
   "routes": [
+    {
+      "pattern": "aerofractal.iglustar.io",
+      "custom_domain": true
+    },
     {
       "pattern": "aerofractal.ichim.me",
       "custom_domain": true

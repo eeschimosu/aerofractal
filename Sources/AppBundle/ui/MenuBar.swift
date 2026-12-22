@@ -62,7 +62,7 @@ public func menuBar(viewModel: TrayMenuModel) -> some Scene { // todo should it 
     }
 }
 
-private let guideUrl = URL(string: "https://aerofractal.ichim.me/guide").orDie()
+private let guideUrl = URL(string: "https://aerofractal.iglustar.io/guide").orDie()
 
 private struct PreflightMenuButton: View {
     @Environment(\.openWindow) private var openWindow: OpenWindowAction

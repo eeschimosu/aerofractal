@@ -6,12 +6,12 @@ Availability: version 0.5.0 is built, signed and notarized, but there is no publ
 
 ## Canonical URLs
 
-- Homepage & Interactive Workbench: https://aerofractal.ichim.me/
-- Setup & First-Run Guide: https://aerofractal.ichim.me/guide
-- Commands & URL Scheme Reference: https://aerofractal.ichim.me/commands
-- OpenAPI 3.1 Specification: https://aerofractal.ichim.me/openapi.json
-- MCP Discovery Document: https://aerofractal.ichim.me/.well-known/mcp.json
-- Streamable HTTP MCP Endpoint: https://aerofractal.ichim.me/mcp
+- Homepage & Interactive Workbench: https://aerofractal.iglustar.io/
+- Setup & First-Run Guide: https://aerofractal.iglustar.io/guide
+- Commands & URL Scheme Reference: https://aerofractal.iglustar.io/commands
+- OpenAPI 3.1 Specification: https://aerofractal.iglustar.io/openapi.json
+- MCP Discovery Document: https://aerofractal.iglustar.io/.well-known/mcp.json
+- Streamable HTTP MCP Endpoint: https://aerofractal.iglustar.io/mcp
 
 ## Core Architecture
 
@@ -38,4 +38,4 @@ Availability: version 0.5.0 is built, signed and notarized, but there is no publ
 
 ## Agent & MCP Capabilities
 
-This site exposes public read-only API routes and a Streamable HTTP MCP server at `POST https://aerofractal.ichim.me/mcp` with tools `list_commands`, `simulate_layout`, `build_url_scheme`, and `get_macos_preflight`. The interactive web playground also registers WebMCP browser tools via `navigator.modelContext.registerTool` when supported.
+This site exposes public read-only API routes and a Streamable HTTP MCP server at `POST https://aerofractal.iglustar.io/mcp` with tools `list_commands`, `simulate_layout`, `build_url_scheme`, and `get_macos_preflight`. The interactive web playground also registers WebMCP browser tools via `navigator.modelContext.registerTool` when supported.

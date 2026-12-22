@@ -16,7 +16,7 @@
 2. **Spatial & Mouse-First Builders:** Designers, founders, and macOS power users drawn to Trellis's fluid spatial Desktop metaphor who want an open-source, inspectable, scriptable Swift 6 tool they can customize in TOML or Nix.
 3. **Multi-Monitor / Ultrawide Engineers:** People juggling 15–30 windows across 5K Studio Displays who benefit immediately from icon collapse, 9 saved views per display, and ⌘⇧ rectangle framing.
 
-## 3. Landing Funnel (`aerofractal.ichim.me`)
+## 3. Landing Funnel (`aerofractal.iglustar.io`)
 
 1. **Hook (Above the Fold):** Monumental headline (*"Windows float until you dock them."*) directly above the **Live Interactive Fractal Workbench**. Visitors physically drag a window to an edge, see the Desktop stay between with scaling floats, drag a seam, merge a tab group, and zoom the camera in 10 seconds — no video required.
 2. **Proof & Depth:** Architectural breakdown of the Desktop-in-tree model, 460 ms picture-layer stage (zero mid-flight AX resize jitter), dominant-colour icon collapse, and searchable `/commands` reference.

@@ -1,6 +1,6 @@
 /** What the demo windows show. The playground and the scroll sequence render the same markup. */
 
-const SITE_HOST = new URL(import.meta.env.SITE ?? 'https://aerofractal.ichim.me').host;
+const SITE_HOST = new URL(import.meta.env.SITE ?? 'https://aerofractal.iglustar.io').host;
 
 const ICON_PATHS: Record<string, string> = {
   chrome: 'M5 17v-1a7 7 0 0 1 14 0v1M9.5 17v-1a2.5 2.5 0 0 1 5 0v1',
