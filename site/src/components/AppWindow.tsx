@@ -11,6 +11,9 @@ const ICON_PATHS: Record<string, string> = {
   mail: 'M5 7.5h14v9H5zM5.5 8l6.5 5 6.5-5',
 };
 
+/** The key simulator opens more Finder windows: `finder-split-12` and so on */
+const appOf = (id: string) => id.split('-')[0];
+
 export function AppIcon({ id, color, size = 40 }: { id: string; color: string; size?: number }) {
   return (
     <svg
@@ -25,7 +28,7 @@ export function AppIcon({ id, color, size = 40 }: { id: string; color: string; s
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d={ICON_PATHS[id]} />
+      <path d={ICON_PATHS[appOf(id)]} />
     </svg>
   );
 }
@@ -55,7 +58,7 @@ const CODE_AFTER_GUARD = `
 }`;
 
 export function AppContent({ id }: { id: string }) {
-  switch (id) {
+  switch (appOf(id)) {
     case 'chrome':
       return (
         <div className="app">

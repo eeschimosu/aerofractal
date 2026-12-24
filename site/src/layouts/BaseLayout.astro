@@ -16,6 +16,7 @@ const ogImage = new URL('/og-image.png', siteOrigin).toString();
 
 const NAV = [
   { href: '/#workbench', label: 'Playground', path: '/', external: false },
+  { href: '/config', label: 'Config', path: '/config', external: false },
   { href: '/guide', label: 'Guide', path: '/guide', external: false },
   { href: '/commands', label: 'Commands', path: '/commands', external: false },
   { href: 'https://github.com/eeschimosu/aerofractal', label: 'GitHub', path: '', external: true },
@@ -107,7 +108,7 @@ const structuredData = {
     <a href="#main" class="skip">Skip to content</a>
     <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--ground)]">
       <div class="wrap flex h-16 items-center justify-between gap-1.5 sm:gap-3">
-        <a href="/" class="flex shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline" aria-label="aerofractal home">
+        <a href="/" class="flex min-h-11 shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline" aria-label="aerofractal home">
           <img src="/favicon.svg" alt="" width="28" height="28" class="app-mark" />
           <span class="brand-name">aerofractal</span>
         </a>
@@ -118,7 +119,7 @@ const structuredData = {
               <a
                 href={item.href}
                 aria-current={!item.external && currentPath === item.path && item.path !== '/' ? 'page' : undefined}
-                class:list={['nav-link', item.path === '/' && 'nav-play']}
+                class:list={['nav-link', item.path === '/' && 'nav-play', item.external && 'nav-repo']}
               >
                 {item.label}
               </a>
@@ -145,6 +146,7 @@ const structuredData = {
       <div class="wrap flex flex-col gap-4 py-9 text-[0.9375rem] text-[var(--text-2)] sm:flex-row sm:items-center sm:justify-between">
         <span>aerofractal, for macOS 14 and later. MIT license.</span>
         <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/config">Config</a>
           <a href="/guide">Guide</a>
           <a href="/commands">Commands</a>
           <a href="/privacy">Privacy</a>
@@ -195,6 +197,13 @@ const structuredData = {
         .nav-link {
           padding-inline: 0.42rem;
           font-size: 0.9375rem;
+        }
+      }
+
+      /* The footer links to the repository too */
+      @media (max-width: 379px) {
+        .nav-repo {
+          display: none;
         }
       }
 
@@ -312,7 +321,7 @@ const structuredData = {
       });
 
       // The button sits beside the block, not in it, so a long line can scroll without passing under the button
-      document.querySelectorAll<HTMLPreElement>('main pre.code-block:not(#workbench pre)').forEach((pre) => {
+      document.querySelectorAll<HTMLPreElement>('main pre.code-block:not(#workbench pre, [data-own-copy])').forEach((pre) => {
         if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
         if (!pre.hasAttribute('role')) pre.setAttribute('role', 'region');
         if (!pre.hasAttribute('aria-label')) pre.setAttribute('aria-label', 'Code example');

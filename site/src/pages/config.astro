@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConfigStudio from '../components/ConfigStudio.tsx';
+---
+
+<BaseLayout
+  title="Convert an AeroSpace, yabai or skhd config | aerofractal"
+  description="Paste your AeroSpace, yabai or skhd config, try every key on a working desktop in the browser, and download an aerofractal.toml. Nothing is uploaded."
+  currentPath="/config"
+>
+  <section class="wrap pt-7 pb-24 sm:pt-9 sm:pb-32">
+    <div class="mb-7 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <h1 class="text-[clamp(2.25rem,4.6vw,3.75rem)]">Bring your keys</h1>
+      <p class="max-w-[58ch]">
+        Paste an AeroSpace, yabai or skhd config and get an aerofractal one back. Every key works on the desktop below, so you can try the result before you install anything.
+      </p>
+    </div>
+    <ConfigStudio client:load />
+  </section>
+</BaseLayout>

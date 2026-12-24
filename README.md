@@ -48,6 +48,8 @@ Most macOS tilers force a binary choice: rigid tile-everything grids that ambush
 - **Continuous gestures & saved views.** `⌥`-pinch anywhere (or pinch/pan on bare wallpaper) to zoom continuously and snap on release, `⌘⇧`-drag to draw a framing rectangle, click the green button to toggle float &harr; dock, and save up to 9 views per display.
 
 > **Try it in 10 seconds without installing anything:** [aerofractal.iglustar.io](https://aerofractal.iglustar.io) runs the layout engine in your browser with drag-to-dock, 400 ms tab holds, draggable seams, camera zoom, and a Light/Dark theme toggle.
+>
+> **Coming from AeroSpace, yabai or skhd?** [aerofractal.iglustar.io/config](https://aerofractal.iglustar.io/config) converts your config in the browser, lists every line it changed or left out, and lets you press the resulting keys on a simulated desktop before you install anything.
 
 ---
 
@@ -66,9 +68,10 @@ aerofractal/
 │   │   └── command/        # CLI/TOML command handlers + strict 9-action aerofractal:// URL router
 │   ├── Cli/                # `aerofractal` CLI client (UNIX socket IPC)
 │   ├── Common/             # Shared argument parser, AST, and metadata
-│   └── AppBundleTests/     # 636 XCTest unit tests (pure geometry, camera, stage, tabs, collapse, config)
+│   └── AppBundleTests/     # 648 XCTest unit tests (pure geometry, camera, stage, tabs, collapse, config)
 ├── site/                   # Interactive web workbench & docs (Astro 5 + React 19 + Tailwind CSS v4)
 │   ├── src/engine/         # Browser port of the fractal layout & drop engine (Vitest-tested)
+│   ├── src/keys/           # Config converter and key simulator; ConfigTest.swift parses its output
 │   ├── src/components/     # FractalWorkbench (WebMCP-enabled), ScrollFilm, CommandExplorer
 │   └── worker/             # Cloudflare Worker: OpenAPI 3.1, Streamable HTTP MCP (/mcp), security headers
 ├── docs/                   # Config presets, brand system, architecture plans, man pages
@@ -97,7 +100,7 @@ cd aerofractal
 # Compile debug CLI (.debug/aerofractal) and server (.debug/AeroFractalApp)
 ./build-debug.sh
 
-# Run the full Swift unit test suite (636 tests)
+# Run the full Swift unit test suite (648 tests)
 ./swift-test.sh
 
 # Run SwiftFormat, SwiftLint, and Periphery strict scan

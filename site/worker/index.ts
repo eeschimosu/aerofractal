@@ -43,13 +43,19 @@ function buildSitemapXml(siteOrigin: string): string {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${siteOrigin}/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>${siteOrigin}/config</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>${siteOrigin}/guide</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -77,6 +83,7 @@ function buildLlmsTxt(siteOrigin: string): string {
 ## Canonical URLs
 
 - Homepage & Interactive Workbench: ${siteOrigin}/
+- Config converter & key simulator (AeroSpace, yabai and skhd to aerofractal.toml, runs in the browser): ${siteOrigin}/config
 - Setup & First-Run Guide: ${siteOrigin}/guide
 - Commands & URL Scheme Reference: ${siteOrigin}/commands
 - Privacy Policy: ${siteOrigin}/privacy

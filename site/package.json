@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "typecheck": "astro check && tsc --noEmit",
     "test": "vitest run",
-    "lint": "oxlint src/components/*.tsx src/engine src/data src/content.ts worker"
+    "lint": "oxlint src/components/*.tsx src/engine src/keys src/data src/content.ts worker"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
@@ -19,6 +19,7 @@
     "astro": "^5.7.10",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "smol-toml": "^1.9.1",
     "tailwindcss": "^4.1.4"
   },
   "devDependencies": {

@@ -7,6 +7,7 @@ Availability: source is MIT open source on GitHub (https://github.com/eeschimosu
 ## Canonical URLs
 
 - Homepage & Interactive Workbench: https://aerofractal.iglustar.io/
+- Config converter & key simulator (AeroSpace, yabai and skhd to aerofractal.toml, runs in the browser): https://aerofractal.iglustar.io/config
 - Setup & First-Run Guide: https://aerofractal.iglustar.io/guide
 - Commands & URL Scheme Reference: https://aerofractal.iglustar.io/commands
 - Privacy Policy: https://aerofractal.iglustar.io/privacy

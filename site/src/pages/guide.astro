@@ -63,7 +63,7 @@ import { PREFLIGHT_DEFAULTS } from '../data/catalog';
       <div id="config" class="border-t border-[var(--line)] pt-10">
         <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Configuration file</h2>
         <p class="mt-3 max-w-[64ch]">
-          aerofractal runs out of the box with its built-in preset. To customize gaps, collapse thresholds, or keybindings, copy the preset to <code>~/.aerofractal.toml</code> (or <code>~/.config/aerofractal/aerofractal.toml</code>):
+          aerofractal runs out of the box with its built-in preset. To customize gaps, collapse thresholds, or keybindings, <a class="link" href="/config">build a file on the config page</a>, or copy the preset to <code>~/.aerofractal.toml</code> (or <code>~/.config/aerofractal/aerofractal.toml</code>):
         </p>
 
         <pre class="code-block mt-5"><code>config-version = 2
@@ -96,6 +96,9 @@ gaps.outer.bottom = 5
         </p>
         <pre class="code-block mt-4"><code>scripts/wm-switch fractal   # pauses AeroSpace and starts aerofractal
 scripts/wm-switch aero      # quits aerofractal cleanly and restores AeroSpace</code></pre>
+        <p class="mt-4 max-w-[64ch]">
+          Your keys can come along. The <a class="link" href="/config">config page</a> reads an AeroSpace, yabai or skhd file, turns workspaces into saved views, and lists every line it changed or left out.
+        </p>
       </div>
 
       <div id="privacy" class="border-t border-[var(--line)] pt-10">

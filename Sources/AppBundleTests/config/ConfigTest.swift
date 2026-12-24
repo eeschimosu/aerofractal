@@ -29,6 +29,17 @@ final class ConfigTest: XCTestCase {
         assertEquals(result.warnings, [])
     }
 
+    /// The config page writes these files. Its own tests keep them current
+    func testConfigsFromTheWebsiteParse() {
+        for (name, bindings) in ["default": 28, "aerospace": 42, "skhd": 35, "dotfiles": 21] {
+            let toml = try! String(contentsOf: projectRoot.appending(component: "site/src/keys/__fixtures__/\(name).toml"), encoding: .utf8)
+            let result = parseConfig(toml)
+            assertEquals(result.errors, [])
+            assertEquals(result.warnings, [])
+            assertEquals(result.config.modes[mainModeId]?.bindings.count, bindings)
+        }
+    }
+
     func testTrellisPresetParses() {
         let toml = try! String(contentsOf: projectRoot.appending(component: "docs/config-examples/default-config.toml"), encoding: .utf8)
         let result = parseConfig(toml)

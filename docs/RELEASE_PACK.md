@@ -14,7 +14,7 @@ Run from the repository root on macOS 14+ (Xcode with Swift 6, Bash 5):
 # 1. Regenerate project metadata and confirm clean tree
 ./generate.sh && ./script/check-uncommitted-files.sh
 
-# 2. Build debug products and run full Swift unit test suite (636 tests)
+# 2. Build debug products and run full Swift unit test suite (648 tests)
 ./build-debug.sh
 ./swift-test.sh
 

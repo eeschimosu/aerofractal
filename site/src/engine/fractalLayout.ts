@@ -97,6 +97,14 @@ export const OUTER_GAP = 10;
 export const TAB_STRIP_HEIGHT = 32;
 export const COLLAPSE_BELOW = { w: 155, h: 108 };
 
+/** Gaps and collapse limits in stage pixels. The config page passes its own; everything else uses the defaults */
+export interface LayoutMetrics {
+  innerH: number;
+  innerV: number;
+  outer: { left: number; right: number; top: number; bottom: number };
+  collapse: { w: number; h: number };
+}
+
 export function createInitialWindows(): AppWindow[] {
   return [
     {
@@ -268,7 +276,7 @@ export function normalizeTree(root: TileContainer): void {
 }
 
 let containerCounter = 10;
-function nextContainerId(): string {
+export function nextContainerId(): string {
   containerCounter += 1;
   return `split-${containerCounter}`;
 }
@@ -416,6 +424,7 @@ function layoutTreeRecursive(
   desktopHidden: boolean,
   nodeRects: Record<string, Rect>,
   seams: SeamRect[],
+  gaps: { innerH: number; innerV: number },
 ): void {
   nodeRects[node.id] = rect;
   if (node.kind === 'window') return;
@@ -467,7 +476,7 @@ function layoutTreeRecursive(
       h: Math.max(30, rect.h - TAB_STRIP_HEIGHT),
     };
     for (const child of node.children) {
-      layoutTreeRecursive(child, contentRect, desktopHidden, nodeRects, seams);
+      layoutTreeRecursive(child, contentRect, desktopHidden, nodeRects, seams, gaps);
     }
     return;
   }
@@ -476,7 +485,8 @@ function layoutTreeRecursive(
   if (visibleChildren.length === 0) return;
 
   const totalWeight = visibleChildren.reduce((sum, c) => sum + c.weight, 0) || 1;
-  const totalGap = INNER_GAP * Math.max(0, visibleChildren.length - 1);
+  const gap = node.orientation === 'h' ? gaps.innerH : gaps.innerV;
+  const totalGap = gap * Math.max(0, visibleChildren.length - 1);
   const available = (node.orientation === 'h' ? rect.w : rect.h) - totalGap;
   let cursor = node.orientation === 'h' ? rect.x : rect.y;
 
@@ -489,8 +499,8 @@ function layoutTreeRecursive(
         ? { x: cursor, y: rect.y, w: span, h: rect.h }
         : { x: rect.x, y: cursor, w: rect.w, h: span };
     childRects.push({ child, rect: childRect });
-    layoutTreeRecursive(child, childRect, desktopHidden, nodeRects, seams);
-    cursor += span + INNER_GAP;
+    layoutTreeRecursive(child, childRect, desktopHidden, nodeRects, seams, gaps);
+    cursor += span + gap;
   }
 
   for (let i = 0; i < childRects.length - 1; i++) {
@@ -504,8 +514,8 @@ function layoutTreeRecursive(
       orientation: node.orientation,
       rect:
         node.orientation === 'h'
-          ? { x: a.rect.x + a.rect.w, y: rect.y, w: INNER_GAP, h: rect.h }
-          : { x: rect.x, y: a.rect.y + a.rect.h, w: rect.w, h: INNER_GAP },
+          ? { x: a.rect.x + a.rect.w, y: rect.y, w: gap, h: rect.h }
+          : { x: rect.x, y: a.rect.y + a.rect.h, w: rect.w, h: gap },
     });
   }
 }
@@ -521,18 +531,22 @@ function mapRect(rect: Rect, from: Rect, to: Rect): Rect {
   };
 }
 
-export function computeLayout(state: WorkbenchState, viewport: Rect): ComputedLayout {
+export function computeLayout(state: WorkbenchState, viewport: Rect, metrics?: LayoutMetrics): ComputedLayout {
+  const outer = metrics?.outer ?? { left: OUTER_GAP, right: OUTER_GAP, top: OUTER_GAP, bottom: OUTER_GAP };
   const innerViewport: Rect = {
-    x: viewport.x + OUTER_GAP,
-    y: viewport.y + OUTER_GAP,
-    w: viewport.w - OUTER_GAP * 2,
-    h: viewport.h - OUTER_GAP * 2,
+    x: viewport.x + outer.left,
+    y: viewport.y + outer.top,
+    w: viewport.w - outer.left - outer.right,
+    h: viewport.h - outer.top - outer.bottom,
   };
 
   // 1. Lay out full canvas at root (camera = nil)
   const canvasRects: Record<string, Rect> = {};
   const canvasSeams: SeamRect[] = [];
-  layoutTreeRecursive(state.root, innerViewport, state.desktopHidden, canvasRects, canvasSeams);
+  layoutTreeRecursive(state.root, innerViewport, state.desktopHidden, canvasRects, canvasSeams, {
+    innerH: metrics?.innerH ?? INNER_GAP,
+    innerV: metrics?.innerV ?? INNER_GAP,
+  });
 
   // 2. Determine active camera source rect on the canvas
   let cameraSource = innerViewport;
@@ -586,7 +600,8 @@ export function computeLayout(state: WorkbenchState, viewport: Rect): ComputedLa
   }
 
   // A phone-sized display would collapse every third, so the width limit shrinks with it
-  const collapseWidth = Math.min(COLLAPSE_BELOW.w, Math.max(84, viewport.w * 0.25));
+  const collapseWidth = metrics?.collapse.w ?? Math.min(COLLAPSE_BELOW.w, Math.max(84, viewport.w * 0.25));
+  const collapseHeight = metrics?.collapse.h ?? COLLAPSE_BELOW.h;
 
   // Walk tree to build computed windows (with tab strips, collapse flags, parked state)
   const windows: ComputedWindow[] = [];
@@ -634,7 +649,7 @@ export function computeLayout(state: WorkbenchState, viewport: Rect): ComputedLa
       !isCameraRoot &&
       inCameraIds.has(node.id) &&
       !isBehindTab &&
-      (groupRect.w < collapseWidth || groupRect.h < COLLAPSE_BELOW.h);
+      (groupRect.w < collapseWidth || groupRect.h < collapseHeight);
 
     const tabs = tabGroup
       ? tabGroup.children

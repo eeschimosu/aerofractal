@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FractalWorkbench from '../components/FractalWorkbench.tsx';
+import KeyStage from '../components/KeyStage.tsx';
 import LayoutFigure from '../components/LayoutFigure.astro';
 import ScrollFilm from '../components/ScrollFilm.astro';
 import Wallpaper from '../components/Wallpaper';
 import { COMPARISON, RELEASE, SHORTCUTS } from '../content';
+import { defaultConfig } from '../keys/config';
 import { createInitialWindows } from '../engine/fractalLayout';
 
 const [arc, _ghosttyRaw, finder, notes] = createInitialWindows().map((w) => w.accent);
@@ -267,6 +269,12 @@ const CHECKS = [
       <h2>Hold ⌃⌥ and go</h2>
       <a href="/commands" class="link">All commands and links</a>
     </div>
+    <p class="mt-4 max-w-[62ch]">
+      These are the keys it ships with, and they work here. Press them on your own keyboard or click them.
+    </p>
+    <div class="mt-8">
+      <KeyStage client:visible config={defaultConfig()} />
+    </div>
     <dl class="mt-8 grid gap-x-14 lg:grid-cols-2">
       {SHORTCUTS.map((s) => (
         <div class="grid grid-cols-[9.5rem_1fr] items-center gap-4 border-t border-[var(--line)] py-4">
@@ -278,6 +286,13 @@ const CHECKS = [
         </div>
       ))}
     </dl>
+    <div class="panel mt-8 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <div>
+        <h3>Coming from AeroSpace or yabai?</h3>
+        <p class="mt-1.5 max-w-[58ch]">Paste your config, see what each key becomes, and try the result before you install anything.</p>
+      </div>
+      <a href="/config" class="btn shrink-0">Convert your config</a>
+    </div>
     <p class="mt-6 max-w-[62ch]">
       Change any of them in <code>~/.aerofractal.toml</code>. The camera, docking and layout commands also run from the terminal and from <code>aerofractal://</code> links.
     </p>

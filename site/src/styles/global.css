@@ -2,6 +2,7 @@
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
 @import "./display.css";
+@import "./keys.css";
 
 @theme {
   --font-sans: "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -1,0 +1,70 @@
+# aerofractal config, made at https://aerofractal.iglustar.io/config
+# Save as ~/.config/aerofractal/aerofractal.toml or ~/.aerofractal.toml, not both
+config-version = 2
+
+start-at-login = false
+auto-reload-config = false
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+focus-follows-mouse.enabled = false
+
+# Layout changes glide for this long, then each window is resized once
+stage.enabled = true
+stage.duration-ms = 460
+# Drag a title bar to an edge to dock the window
+dock.enabled = true
+# A docked window smaller than this shows its app icon
+collapse.below = [240, 160]
+# Pinch, pan, the framing rectangle and the green button
+gestures.enabled = true
+
+key-mapping.preset = 'qwerty'
+
+# The gap between two docked windows is the handle you drag to resize them
+gaps.inner.horizontal = 12
+gaps.inner.vertical = 12
+gaps.outer.left = 12
+gaps.outer.right = 12
+gaps.outer.top = 12
+gaps.outer.bottom = 12
+
+[mode.main.binding]
+    alt-h = 'focus left'
+    alt-j = 'focus down'
+    alt-k = 'focus up'
+    alt-l = 'focus right'
+    alt-shift-h = 'swap left'
+    alt-shift-j = 'swap down'
+    alt-shift-k = 'swap up'
+    alt-shift-l = 'swap right'
+    alt-ctrl-h = 'move left'
+    alt-ctrl-l = 'move right'
+    alt-shift-a = 'resize width +40'
+    alt-shift-d = 'resize width -40'
+    alt-shift-0 = 'balance-sizes'
+    alt-f = 'zoom-in --window'
+    alt-d = 'zoom-in'
+    alt-e = 'layout horizontal vertical'
+    alt-t = 'layout floating tiling'
+    alt-1 = 'goto-view 1'
+    alt-2 = 'goto-view 2'
+    alt-3 = 'goto-view 3'
+    alt-x = 'zoom-back'
+    alt-shift-1 = 'save-view 1'
+    alt-shift-2 = 'save-view 2'
+    alt-shift-3 = 'save-view 3'
+    alt-enter = 'exec-and-forget open -na Ghostty'
+    alt-ctrl-space = 'zoom-reset'
+    alt-ctrl-up = 'zoom-out'
+    alt-ctrl-down = 'zoom-in'
+    alt-ctrl-leftSquareBracket = 'zoom-back'
+    alt-ctrl-rightSquareBracket = 'zoom-forward'
+    alt-ctrl-enter = 'zoom-in --window'
+    alt-ctrl-shift-down = 'zoom-sibling --next'
+    alt-ctrl-shift-up = 'zoom-sibling --prev'
+    alt-ctrl-n = 'split-finder'
+    alt-ctrl-d = 'desktop toggle'
+
+[mode.frame.binding]
+    esc = 'mode main'

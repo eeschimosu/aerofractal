@@ -1,0 +1,73 @@
+# aerofractal config, made at https://aerofractal.iglustar.io/config
+# Save as ~/.config/aerofractal/aerofractal.toml or ~/.aerofractal.toml, not both
+config-version = 2
+
+start-at-login = false
+auto-reload-config = false
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+after-startup-command = ['exec-and-forget borders active_color=0xffe1e3e4 width=5.0']
+focus-follows-mouse.enabled = false
+
+# Layout changes glide for this long, then each window is resized once
+stage.enabled = true
+stage.duration-ms = 460
+# Drag a title bar to an edge to dock the window
+dock.enabled = true
+# A docked window smaller than this shows its app icon
+collapse.below = [240, 160]
+# Pinch, pan, the framing rectangle and the green button
+gestures.enabled = true
+
+key-mapping.preset = 'dvorak'
+
+# The gap between two docked windows is the handle you drag to resize them
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+gaps.outer.left = 0
+gaps.outer.right = 0
+gaps.outer.top = [ { monitor = { main = 16 } }, { monitor = { "built-in.*" = 32 } }, 24 ]
+gaps.outer.bottom = 0
+
+[mode.main.binding]
+    alt-enter = "exec-and-forget osascript -e 'tell application \"Terminal\" to activate'"
+    alt-shift-h = 'move left'
+    alt-s = 'goto-view 1'
+    alt-w = 'goto-view 2'
+    alt-f = 'zoom-in --window'
+    alt-u = 'zoom-back'
+    alt-n = 'zoom-sibling --next'
+    alt-o = 'focus right || focus-monitor right'
+    alt-p = 'zoom-in --window; focus left'
+    alt-comma = 'layout tabs tiles'
+    alt-r = 'mode resize'
+    alt-ctrl-space = 'zoom-reset'
+    alt-ctrl-up = 'zoom-out'
+    alt-ctrl-down = 'zoom-in'
+    alt-ctrl-leftSquareBracket = 'zoom-back'
+    alt-ctrl-rightSquareBracket = 'zoom-forward'
+    alt-ctrl-enter = 'zoom-in --window'
+    alt-ctrl-shift-down = 'zoom-sibling --next'
+    alt-ctrl-shift-up = 'zoom-sibling --prev'
+    alt-ctrl-n = 'split-finder'
+    alt-ctrl-d = 'desktop toggle'
+
+[mode.resize.binding]
+    h = 'resize width -50'
+    esc = 'mode main'
+
+[mode.frame.binding]
+    esc = 'mode main'
+
+[key-mapping.key-notation-to-key-code]
+unicorn = "u"
+
+[exec.env-vars]
+PATH = "/opt/homebrew/bin:${PATH}"
+
+[[on-window-detected]]
+run = "layout floating"
+
+[on-window-detected.if]
+app-id = "com.apple.finder"

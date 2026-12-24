@@ -1,0 +1,369 @@
+/* The key simulator and the config page */
+
+.keystage {
+  display: grid;
+  gap: 14px;
+  border-radius: 18px;
+}
+
+.keystage:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 5px;
+}
+
+.keystage-screen {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, calc(100svh - 560px), 460px);
+  overflow: hidden;
+  user-select: none;
+}
+
+.keystage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.keystage-echo {
+  display: flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.7rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.keystage-board {
+  border-radius: 18px;
+  background-color: var(--surface);
+  padding: 14px;
+}
+
+.keystage-layers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.keystage-mode {
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.keystage-layers .control {
+  font-family: var(--font-mac);
+}
+
+.keystage-count {
+  margin-left: 0.25rem;
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.control[aria-pressed="true"] .keystage-count {
+  color: inherit;
+}
+
+.keystage-editor {
+  display: flex;
+  min-height: 60px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background-color: var(--surface-2);
+  padding: 8px 12px;
+  color: var(--text-2);
+}
+
+.keystage-editor .field {
+  min-width: 0;
+  flex: 1 1 220px;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.field {
+  min-height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+}
+
+.field::placeholder {
+  color: var(--text-3);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+
+.keyboard {
+  display: grid;
+  gap: 5px;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 5px;
+}
+
+.cap {
+  display: flex;
+  min-width: 0;
+  height: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--surface-2);
+  color: var(--text-3);
+  padding: 5px 8px 6px;
+  font-family: var(--font-mac);
+  line-height: 1.1;
+  text-align: left;
+  transition:
+    background-color 120ms ease,
+    transform 90ms ease;
+}
+
+.cap b {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.cap span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cap-mod,
+.cap[data-bound="true"],
+.keyboard[data-editing="true"] button.cap {
+  cursor: pointer;
+}
+
+.cap-mod span {
+  font-weight: 400;
+}
+
+.cap[data-bound="true"] {
+  border-color: var(--line-2);
+  border-bottom-width: 3px;
+  background-color: var(--surface);
+  color: var(--action);
+  padding-bottom: 4px;
+}
+
+.cap[data-bound="true"] b {
+  color: var(--text);
+}
+
+/* Amber stays with the camera, here too */
+.cap[data-camera="true"] {
+  color: var(--camera-text);
+}
+
+.cap[data-bound="true"]:hover,
+.keyboard[data-editing="true"] button.cap:not([data-down="true"], .cap-mod):hover {
+  background-color: var(--action-wash);
+}
+
+.cap[data-camera="true"]:hover {
+  background-color: var(--camera-wash);
+}
+
+.cap.cap-mod[aria-pressed="true"],
+.cap[data-down="true"],
+.keystage .cap[data-down="true"] {
+  border-color: var(--action);
+  background-color: var(--action);
+  color: var(--action-ink);
+}
+
+.cap[data-down="true"] {
+  transform: translateY(1px);
+}
+
+.keystage .cap[data-down="true"] b {
+  color: inherit;
+}
+
+.keypad {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .keystage-screen {
+    height: clamp(290px, 42svh, 400px);
+  }
+
+  .keystage-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .keyboard {
+    display: none;
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 6px;
+  }
+
+  .keypad .cap {
+    height: 52px;
+  }
+}
+
+/* On a phone the desktop stays in sight while you reach the keys below it */
+@media (max-width: 899px) and (min-height: 640px) {
+  .keystage-display {
+    position: sticky;
+    top: 72px;
+    z-index: 5;
+    align-self: start;
+  }
+}
+
+.seg button[aria-pressed="true"] {
+  background-color: var(--text);
+  color: var(--ground);
+}
+
+.slider {
+  width: 100%;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--action);
+}
+
+.check {
+  display: flex;
+  min-height: 44px;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.check input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: var(--action);
+}
+
+.file-control {
+  display: inline-flex;
+  align-items: center;
+}
+
+.file-control:focus-within {
+  outline: 2px solid var(--action);
+  outline-offset: 3px;
+}
+
+.report-group {
+  border-top: 1px solid var(--line);
+}
+
+.report-group summary {
+  display: flex;
+  min-height: 48px;
+  cursor: pointer;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding-block: 0.8rem;
+  line-height: 1.4;
+  list-style: none;
+}
+
+.report-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.report-group summary:hover {
+  color: var(--action);
+}
+
+.report-group summary:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.report-fate {
+  width: 4.6rem;
+  flex-shrink: 0;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.report-fate[data-fate="changed"],
+.report-fate[data-fate="added"] {
+  color: var(--action);
+}
+
+.report-fate[data-fate="dropped"] {
+  color: var(--camera-text);
+}
+
+.report-group ul {
+  display: grid;
+  max-height: 300px;
+  gap: 0.55rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 0 1.1rem;
+  list-style: none;
+}
+
+.report-group li {
+  display: grid;
+  gap: 0.05rem;
+  line-height: 1.45;
+}
+
+.report-group li code {
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+}
+
+.report-group li code[data-to] {
+  color: var(--text);
+}
+
+.report-group li code[data-to]::before {
+  color: var(--text-3);
+  content: "→ ";
+}
+
+@media (min-width: 640px) {
+  .report-group li {
+    padding-left: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap {
+    transition: none;
+  }
+}

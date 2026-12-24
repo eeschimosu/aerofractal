@@ -1,0 +1,88 @@
+# aerofractal config, made at https://aerofractal.iglustar.io/config
+# Save as ~/.config/aerofractal/aerofractal.toml or ~/.aerofractal.toml, not both
+config-version = 2
+
+start-at-login = false
+auto-reload-config = false
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = false
+focus-follows-mouse.enabled = false
+
+# Layout changes glide for this long, then each window is resized once
+stage.enabled = true
+stage.duration-ms = 460
+# Drag a title bar to an edge to dock the window
+dock.enabled = true
+# A docked window smaller than this shows its app icon
+collapse.below = [240, 160]
+# Pinch, pan, the framing rectangle and the green button
+gestures.enabled = true
+
+key-mapping.preset = 'qwerty'
+
+# The gap between two docked windows is the handle you drag to resize them
+gaps.inner.horizontal = 10
+gaps.inner.vertical = 10
+gaps.outer.left = 0
+gaps.outer.right = 0
+gaps.outer.top = 0
+gaps.outer.bottom = 0
+
+[mode.main.binding]
+    alt-slash = 'layout tiles horizontal vertical'
+    alt-comma = 'layout tabs tiles'
+    alt-h = 'focus left'
+    alt-j = 'focus down'
+    alt-k = 'focus up'
+    alt-l = 'focus right'
+    alt-shift-h = 'move left'
+    alt-shift-j = 'move down'
+    alt-shift-k = 'move up'
+    alt-shift-l = 'move right'
+    alt-minus = 'resize smart -50'
+    alt-equal = 'resize smart +50'
+    alt-1 = 'goto-view 1'
+    alt-2 = 'goto-view 2'
+    alt-3 = 'goto-view 3'
+    alt-4 = 'goto-view 4'
+    alt-5 = 'goto-view 5'
+    alt-6 = 'goto-view 6'
+    alt-7 = 'goto-view 7'
+    alt-8 = 'goto-view 8'
+    alt-9 = 'goto-view 9'
+    alt-shift-1 = 'save-view 1'
+    alt-shift-2 = 'save-view 2'
+    alt-shift-3 = 'save-view 3'
+    alt-shift-4 = 'save-view 4'
+    alt-shift-5 = 'save-view 5'
+    alt-shift-6 = 'save-view 6'
+    alt-shift-7 = 'save-view 7'
+    alt-shift-8 = 'save-view 8'
+    alt-shift-9 = 'save-view 9'
+    alt-tab = 'zoom-back'
+    alt-shift-semicolon = 'mode service'
+    alt-ctrl-space = 'zoom-reset'
+    alt-ctrl-up = 'zoom-out'
+    alt-ctrl-down = 'zoom-in'
+    alt-ctrl-leftSquareBracket = 'zoom-back'
+    alt-ctrl-rightSquareBracket = 'zoom-forward'
+    alt-ctrl-enter = 'zoom-in --window'
+    alt-ctrl-shift-down = 'zoom-sibling --next'
+    alt-ctrl-shift-up = 'zoom-sibling --prev'
+    alt-ctrl-n = 'split-finder'
+    alt-ctrl-d = 'desktop toggle'
+
+[mode.service.binding]
+    esc = ['reload-config', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main']
+    f = ['layout floating tiling', 'mode main']
+    backspace = ['close-all-windows-but-current', 'mode main']
+    alt-shift-h = ['join-with left', 'mode main']
+    alt-shift-j = ['join-with down', 'mode main']
+    alt-shift-k = ['join-with up', 'mode main']
+    alt-shift-l = ['join-with right', 'mode main']
+
+[mode.frame.binding]
+    esc = 'mode main'
