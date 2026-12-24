@@ -36,7 +36,7 @@
 
 | Channel | Angle | Format |
 |---|---|---|
-| **Show HN** | *"Show HN: Aerofractal – Open-source spatial window manager for macOS (AeroSpace fork)"* | Technical write-up on the picture-layer 460 ms stage (why real AX frames only apply once at rest), clean-room Desktop-in-tree architecture, and link to the live browser playground. |
+| **Show HN** | See [LAUNCH_PACK.md](LAUNCH_PACK.md), section 5. Written by hand | Technical write-up on the picture-layer 460 ms stage (why real AX frames only apply once at rest), clean-room Desktop-in-tree architecture, and link to the live browser playground. |
 | **X / Twitter** | 45-second crisp 60 fps clip + direct link to the interactive browser workbench | Lead with the visual hook: *"Launch moves nothing. Drag left, drag right — the Desktop stays between, and a camera zooms through the tree. Built in Swift 6, MIT."* |
 | **r/macapps & r/unixporn** | Showcase of mouse-first docking + TOML/Nix reproducibility | Side-by-side of interactive mouse flow and `aerofractal list-tree` / TOML config. |
 | **AeroSpace / Nix communities** | Respectful downstream credit + `scripts/wm-switch` side-by-side coexistence | Highlight full MIT attribution to Nikita Bobko and zero-collision testing via separate bundle ID/socket. |

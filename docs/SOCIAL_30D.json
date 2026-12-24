@@ -1,0 +1,1090 @@
+{
+  "name": "aerofractal, 30-day social calendar",
+  "status": "draft",
+  "rules": [
+    "Nothing here is scheduled or posted. Each post needs the owner’s go.",
+    "Dates assume day 1 is Monday 4 January 2027 and the release is out on day 8. If the release slips, hold every post with the gate \"release\" and move the rest.",
+    "Never ask for votes, stars or comments.",
+    "Film the real app on a clean user account with no private windows, names or notifications in frame.",
+    "Posts with write_by_hand_from go to places that refuse generated text. Write them yourself from the facts."
+  ],
+  "gates": {
+    "none": "Works today with the website and the public source.",
+    "release": "Needs a signed, notarized download on GitHub Releases.",
+    "repo_30_days": "Needs the repository to be 30 days old, from 21 January 2027."
+  },
+  "links": {
+    "site": "https://aerofractal.iglustar.io",
+    "config": "https://aerofractal.iglustar.io/config",
+    "source": "https://github.com/eeschimosu/aerofractal"
+  },
+  "calendar": [
+    {
+      "day": 1,
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "I forked AeroSpace to try one idea: the window manager moves nothing when it starts. Windows float on the Desktop until you drag one to an edge. You can try it in the browser, no install.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "15 s screen recording of the playground: drag left, drag right"
+    },
+    {
+      "day": 2,
+      "date": "2027-01-05",
+      "weekday": "Tuesday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S01. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S01"
+    },
+    {
+      "day": 2,
+      "date": "2027-01-05",
+      "weekday": "Tuesday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S01. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S01"
+    },
+    {
+      "day": 3,
+      "date": "2027-01-06",
+      "weekday": "Wednesday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Switching tiling window managers usually means rewriting your config by hand. So I made a page that converts it. Paste an AeroSpace, yabai or skhd file, press the keys, download the result. It runs in the tab and uploads nothing.",
+      "link": "https://aerofractal.iglustar.io/config",
+      "asset": "20 s recording of /config: paste, press keys, download"
+    },
+    {
+      "day": 4,
+      "date": "2027-01-07",
+      "weekday": "Thursday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S02. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S02"
+    },
+    {
+      "day": 4,
+      "date": "2027-01-07",
+      "weekday": "Thursday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S02. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S02"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-08",
+      "weekday": "Friday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Workspaces are the hard part of that conversion. aerofractal has one layout per display and nine saved camera views, so workspace 3 becomes view 3. The page lists every line it changed or left out, with the reason.",
+      "link": "https://aerofractal.iglustar.io/config#report",
+      "asset": "Screenshot of the \"What changed\" list"
+    },
+    {
+      "day": 6,
+      "date": "2027-01-09",
+      "weekday": "Saturday",
+      "platform": "youtube",
+      "format": "video",
+      "gate": "none",
+      "status": "draft",
+      "title": "A Mac window manager that moves nothing when it starts",
+      "body": "A six-minute tour of the browser demo. Chapters: docking and the Desktop tile, gaps you can drag, tabs, the camera, and converting an AeroSpace config. It says at the start that there is no download yet and that the source builds with ./build-debug.sh.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "6 min, 16:9, voiceover, real windows plus the browser demo"
+    },
+    {
+      "day": 7,
+      "date": "2027-01-10",
+      "weekday": "Sunday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "How it hides the resize jitter: during a move, each display shows snapshots of your windows gliding for 460 ms. The real windows are resized once, at the end. Without Screen Recording permission you see app icons glide instead.",
+      "link": "https://github.com/eeschimosu/aerofractal",
+      "asset": "Slow-motion clip, 25% speed"
+    },
+    {
+      "day": 8,
+      "date": "2027-01-11",
+      "weekday": "Monday",
+      "platform": "x",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "body": "aerofractal 0.5 is out. A free, MIT-licensed window manager for macOS 14 and later. Signed and notarized, Apple silicon and Intel. System Integrity Protection stays on.",
+      "link": "https://github.com/eeschimosu/aerofractal/releases",
+      "asset": "30 s recording on real windows",
+      "note": "Post only after the release page and the download both work from a clean Mac."
+    },
+    {
+      "day": 8,
+      "date": "2027-01-11",
+      "weekday": "Monday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "release",
+      "status": "draft",
+      "body": "Publish short S03. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S03"
+    },
+    {
+      "day": 8,
+      "date": "2027-01-11",
+      "weekday": "Monday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "release",
+      "status": "draft",
+      "body": "Publish short S03. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S03"
+    },
+    {
+      "day": 9,
+      "date": "2027-01-12",
+      "weekday": "Tuesday",
+      "platform": "hacker-news",
+      "format": "show-hn",
+      "gate": "release",
+      "status": "draft",
+      "title": "Show HN: Aerofractal – AeroSpace fork where windows float until you dock them",
+      "write_by_hand_from": [
+        "See the Show HN section of LAUNCH_PACK.md. Hacker News does not accept generated or AI-edited text, so the post and every reply are typed by the author."
+      ],
+      "link": "https://aerofractal.iglustar.io",
+      "note": "Keep the day free to answer comments. Do not ask anyone to vote or comment."
+    },
+    {
+      "day": 9,
+      "date": "2027-01-12",
+      "weekday": "Tuesday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "What it does not do: no virtual workspaces, no scripting addition, no animations of the real windows. If you live in ten workspaces, AeroSpace is the better tool. If you want one big layout you can zoom through, try this.",
+      "link": "https://github.com/eeschimosu/aerofractal"
+    },
+    {
+      "day": 10,
+      "date": "2027-01-13",
+      "weekday": "Wednesday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S04. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S04"
+    },
+    {
+      "day": 11,
+      "date": "2027-01-14",
+      "weekday": "Thursday",
+      "platform": "reddit",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "subreddit": "r/macapps",
+      "title": "[macOS 14+] aerofractal: free, open-source window manager where windows float until you dock them",
+      "body": "Problem: tiling managers rearrange every open window the moment they start, and snapping tools forget the layout as soon as you let go.\n\naerofractal sits between them. Nothing moves at launch. Drag a window to an edge and it docks; the rest keep floating on a Desktop tile that shrinks to fit. Gaps are drag handles, a 400 ms hold makes tabs, and tiles too small to read turn into app icons.\n\nCompared with Rectangle: Rectangle places windows, this keeps a layout and resizes neighbours for you. Compared with AeroSpace, which it is forked from: AeroSpace gives you workspaces and tiles everything; this gives you one layout per display and a camera.\n\nPrice: free, MIT. No accounts and no telemetry. macOS 14 or later, signed and notarized.\n\nI made it, so I am biased. You can try the layout in the browser before installing anything. What breaks for you?",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "30 s recording and two screenshots",
+      "note": "One app post per developer every 30 days, and a removed post still uses the slot. Read the live rules first: account age, karma, pricing flair and the trust signal are checked."
+    },
+    {
+      "day": 11,
+      "date": "2027-01-14",
+      "weekday": "Thursday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S04. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S04"
+    },
+    {
+      "day": 12,
+      "date": "2027-01-15",
+      "weekday": "Friday",
+      "platform": "reddit",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "subreddit": "r/unixporn",
+      "title": "[aerofractal] One layout, zoomed instead of switched [OC]",
+      "body": "WM: aerofractal, my fork of AeroSpace. Terminal: Ghostty. Font: JetBrains Mono. The config is in the comments.\n\nTwo docked columns, the Desktop between them, and one tab group. The last frames show the camera stepping into the left column.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "Screen recording with at least two different apps besides the terminal",
+      "note": "Post a details comment straight away with the config, wallpaper source and font. Confirm on the live sidebar that macOS setups are allowed."
+    },
+    {
+      "day": 12,
+      "date": "2027-01-15",
+      "weekday": "Friday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "A config fits in a link. Open this one and you get the whole file, with every key ready to press before you copy it.",
+      "link": "https://aerofractal.iglustar.io/config",
+      "note": "Replace the link with one made by \"Copy link\" on /config. Shell commands are left out of links."
+    },
+    {
+      "day": 13,
+      "date": "2027-01-16",
+      "weekday": "Saturday",
+      "platform": "reddit",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "subreddit": "r/macos",
+      "title": "I made a free window manager that leaves your windows alone until you dock them",
+      "body": "I built a free, open-source window manager for people who want some windows docked and the rest left alone. It moves nothing when it starts. Drag a title bar to an edge to dock, drag a gap to resize two windows together, press one key to see everything.\n\nIt needs the Accessibility permission. Screen Recording is optional and only used to animate windows. It makes no internet connections.\n\nThe layout runs in the browser if you want to try it first. I would like to hear how it behaves next to Stage Manager and on two displays.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "30 s recording",
+      "note": "Self-promotion is Saturdays only, by UTC. This date is a Saturday."
+    },
+    {
+      "day": 13,
+      "date": "2027-01-16",
+      "weekday": "Saturday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S05. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S05"
+    },
+    {
+      "day": 14,
+      "date": "2027-01-17",
+      "weekday": "Sunday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Tiles in a tight layout get too small to read. Below 240 × 160 points, aerofractal shows the app icon on its own colour instead. Click it and the camera goes in.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "12 s clip of a tile shrinking into an icon"
+    },
+    {
+      "day": 15,
+      "date": "2027-01-18",
+      "weekday": "Monday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Drag a gap and only the two windows beside it change size. The rest of the layout stays where it was.",
+      "link": "https://github.com/eeschimosu/aerofractal",
+      "asset": "10 s clip of a gap drag"
+    },
+    {
+      "day": 15,
+      "date": "2027-01-18",
+      "weekday": "Monday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S05. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S05"
+    },
+    {
+      "day": 16,
+      "date": "2027-01-19",
+      "weekday": "Tuesday",
+      "platform": "product-hunt",
+      "format": "launch",
+      "gate": "release",
+      "status": "draft",
+      "write_by_hand_from": [
+        "Fields and maker comment are in LAUNCH_PACK.md, within Product Hunt’s limits."
+      ],
+      "link": "https://www.producthunt.com",
+      "note": "Starts at midnight Pacific. Never ask for upvotes."
+    },
+    {
+      "day": 16,
+      "date": "2027-01-19",
+      "weekday": "Tuesday",
+      "platform": "x",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "body": "aerofractal is on Product Hunt today. If you use a tiling manager on the Mac, I would like to know what would stop you switching.",
+      "link": "https://aerofractal.iglustar.io",
+      "note": "Add the Product Hunt link once it exists."
+    },
+    {
+      "day": 17,
+      "date": "2027-01-20",
+      "weekday": "Wednesday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S06. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S06"
+    },
+    {
+      "day": 17,
+      "date": "2027-01-20",
+      "weekday": "Wednesday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S06. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S06"
+    },
+    {
+      "day": 18,
+      "date": "2027-01-21",
+      "weekday": "Thursday",
+      "platform": "youtube",
+      "format": "video",
+      "gate": "none",
+      "status": "draft",
+      "title": "Moving from AeroSpace to aerofractal: what your config becomes",
+      "body": "Converting a real AeroSpace config, line by line. Chapters: what carries over, workspaces to views, accordions to tabs, why a zero gap becomes ten points, editing a key, and running both managers on one Mac with scripts/wm-switch.",
+      "link": "https://aerofractal.iglustar.io/config",
+      "asset": "8 min, 16:9, voiceover"
+    },
+    {
+      "day": 18,
+      "date": "2027-01-21",
+      "weekday": "Thursday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "New video: I take a real AeroSpace config through the converter and go over everything it could not keep.",
+      "link": "https://aerofractal.iglustar.io/config",
+      "note": "Swap the link for the video."
+    },
+    {
+      "day": 19,
+      "date": "2027-01-22",
+      "weekday": "Friday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Hold ⌘⇧ and draw a rectangle over the windows you want. The camera fits them. Esc cancels.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "12 s clip of the green framing rectangle"
+    },
+    {
+      "day": 20,
+      "date": "2027-01-23",
+      "weekday": "Saturday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S07. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S07"
+    },
+    {
+      "day": 20,
+      "date": "2027-01-23",
+      "weekday": "Saturday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S07. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S07"
+    },
+    {
+      "day": 21,
+      "date": "2027-01-24",
+      "weekday": "Sunday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "aerofractal keeps your layout between restarts without writing window titles to disk. The file holds window IDs and hashed titles, readable only by your user.",
+      "link": "https://aerofractal.iglustar.io/privacy"
+    },
+    {
+      "day": 22,
+      "date": "2027-01-25",
+      "weekday": "Monday",
+      "platform": "reddit",
+      "format": "post",
+      "gate": "repo_30_days",
+      "status": "draft",
+      "subreddit": "r/commandline",
+      "title": "Write your own title about the CLI, not the GUI",
+      "write_by_hand_from": [
+        "The aerofractal CLI talks to the app over a UNIX socket: list-tree, list-windows, focus, move, zoom-in, goto-view.",
+        "Config is TOML with modes, as in AeroSpace.",
+        "aerofractal:// links accept a fixed list of actions and never run a shell command.",
+        "List the alternatives: AeroSpace, yabai with skhd, Amethyst.",
+        "Say plainly how AI was used in writing the code."
+      ],
+      "link": "https://github.com/eeschimosu/aerofractal",
+      "note": "The repository must be 30 days old (21 January 2027). GUI-only posts are removed, so lead with the CLI."
+    },
+    {
+      "day": 22,
+      "date": "2027-01-25",
+      "weekday": "Monday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "`aerofractal list-tree` prints the layout as a tree, so a script can check where every window is before it moves one.",
+      "link": "https://aerofractal.iglustar.io/commands",
+      "asset": "Terminal screenshot"
+    },
+    {
+      "day": 23,
+      "date": "2027-01-26",
+      "weekday": "Tuesday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S08. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S08"
+    },
+    {
+      "day": 23,
+      "date": "2027-01-26",
+      "weekday": "Tuesday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S08. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S08"
+    },
+    {
+      "day": 24,
+      "date": "2027-01-27",
+      "weekday": "Wednesday",
+      "platform": "reddit",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "subreddit": "r/opensource",
+      "title": "Write your own title",
+      "write_by_hand_from": [
+        "MIT licence, forked from AeroSpace, with UPSTREAM.md on how changes are pulled in.",
+        "648 unit tests; the website’s converter output is parsed by the app’s own config parser in one of them.",
+        "What you want help with: two-display testing, older Macs, Electron apps."
+      ],
+      "link": "https://github.com/eeschimosu/aerofractal",
+      "note": "Use the Promotional flair. AI-written posts can get you banned, so write this one yourself."
+    },
+    {
+      "day": 24,
+      "date": "2027-01-27",
+      "weekday": "Wednesday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Built on AeroSpace by Nikita Bobko, which did the hard parts: tiling through the Accessibility API with no SIP changes, the TOML config and the CLI. The fork notes are in UPSTREAM.md.",
+      "link": "https://github.com/eeschimosu/aerofractal"
+    },
+    {
+      "day": 25,
+      "date": "2027-01-28",
+      "weekday": "Thursday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "Question for people on ultrawides: how many windows do you keep open side by side before you give up and switch space?",
+      "link": "https://aerofractal.iglustar.io"
+    },
+    {
+      "day": 25,
+      "date": "2027-01-28",
+      "weekday": "Thursday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S09. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S09"
+    },
+    {
+      "day": 26,
+      "date": "2027-01-29",
+      "weekday": "Friday",
+      "platform": "reddit",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "subreddit": "r/swift",
+      "title": "Animating other apps’ windows without resizing them 60 times a second",
+      "body": "A window manager has to resize other apps’ windows through the Accessibility API, and each resize makes the app lay itself out again. Animating that directly stutters.\n\nWhat worked for me: put one window per display above everything, draw snapshots of the windows in Core Animation layers, animate those for 460 ms, and apply the real frames once at the end. The awkward cases were apps that round their size (terminals), apps with a minimum size, and closing a window halfway through.\n\nThe code is Swift 6 and MIT. I would like a second opinion on the settle check in the stage controller.",
+      "link": "https://github.com/eeschimosu/aerofractal",
+      "note": "r/swift expects an account with history there and little self-promotion. Skip this if you do not have it."
+    },
+    {
+      "day": 26,
+      "date": "2027-01-29",
+      "weekday": "Friday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S09. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S09"
+    },
+    {
+      "day": 27,
+      "date": "2027-01-30",
+      "weekday": "Saturday",
+      "platform": "x",
+      "format": "post",
+      "gate": "none",
+      "status": "draft",
+      "body": "If a pinch or drag ever misbehaves in one app, one line turns the event tap off: gestures.enabled = false. Keys and docking still work.",
+      "link": "https://aerofractal.iglustar.io/guide#config"
+    },
+    {
+      "day": 28,
+      "date": "2027-01-31",
+      "weekday": "Sunday",
+      "platform": "tiktok",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S10. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S10"
+    },
+    {
+      "day": 28,
+      "date": "2027-01-31",
+      "weekday": "Sunday",
+      "platform": "youtube",
+      "format": "short",
+      "gate": "none",
+      "status": "draft",
+      "body": "Publish short S10. Its script, caption and shots are under shorts.",
+      "link": "https://aerofractal.iglustar.io",
+      "asset": "S10"
+    },
+    {
+      "day": 29,
+      "date": "2027-02-01",
+      "weekday": "Monday",
+      "platform": "x",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "body": "One month in. Reply with the bug that annoys you most and I will pick the next release from the replies.",
+      "link": "https://aerofractal.iglustar.io"
+    },
+    {
+      "day": 30,
+      "date": "2027-02-02",
+      "weekday": "Tuesday",
+      "platform": "youtube",
+      "format": "video",
+      "gate": "release",
+      "status": "draft",
+      "title": "aerofractal, one month later",
+      "body": "What changed since 0.5, taken from the issues people filed. Chapters follow the closed issues. Record this only if there is something to show.",
+      "link": "https://github.com/eeschimosu/aerofractal",
+      "asset": "4 min, 16:9"
+    },
+    {
+      "day": 30,
+      "date": "2027-02-02",
+      "weekday": "Tuesday",
+      "platform": "x",
+      "format": "post",
+      "gate": "release",
+      "status": "draft",
+      "body": "The one-month notes are up: what people reported, what is fixed, and what I decided not to do.",
+      "link": "https://github.com/eeschimosu/aerofractal/releases"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "S01",
+      "title": "Nothing moves",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 16,
+      "gate": "none",
+      "status": "draft",
+      "hook": "This window manager does nothing when you open it.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 3,
+          "shot": "Wide on the desk: one display, keyboard, lamp. Four windows open. The app launches from Spotlight and nothing moves.",
+          "on_screen_text": "I just started it."
+        },
+        {
+          "from_s": 3,
+          "to_s": 8,
+          "shot": "Screen, cropped to the left half. One window is dragged to the left edge and docks.",
+          "on_screen_text": "Drag to dock"
+        },
+        {
+          "from_s": 8,
+          "to_s": 12,
+          "shot": "The right half. A second window docks on the right. The other two shrink with the Desktop between them.",
+          "on_screen_text": "The rest keep floating"
+        },
+        {
+          "from_s": 12,
+          "to_s": 16,
+          "shot": "Back to the wide shot, hands off the keyboard.",
+          "on_screen_text": "aerofractal, free and open source"
+        }
+      ],
+      "voiceover": "This window manager does nothing when you open it. You dock the windows you want. Everything else keeps floating in the middle.",
+      "caption": "It waits for you. Try it in the browser, link in bio.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": []
+    },
+    {
+      "id": "S02",
+      "title": "Paste your AeroSpace config",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 20,
+      "gate": "none",
+      "status": "draft",
+      "hook": "I pasted my AeroSpace config into a web page.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 4,
+          "shot": "Screen: aerospace.toml in an editor, select all, copy.",
+          "on_screen_text": "aerospace.toml"
+        },
+        {
+          "from_s": 4,
+          "to_s": 9,
+          "shot": "The config page. Paste. The on-screen keyboard lights up.",
+          "on_screen_text": "Same keys, new config"
+        },
+        {
+          "from_s": 9,
+          "to_s": 15,
+          "shot": "Close-up of hands pressing ⌥L, then ⌥⇧L. The simulated windows follow.",
+          "on_screen_text": "⌥L   ⌥⇧L"
+        },
+        {
+          "from_s": 15,
+          "to_s": 20,
+          "shot": "Click Download. The file lands in the Dock.",
+          "on_screen_text": "aerofractal.iglustar.io/config"
+        }
+      ],
+      "voiceover": "I pasted my AeroSpace config into a web page. It converted my keys, let me press them, and gave me the file back.",
+      "caption": "Works with yabai and skhd files too. Nothing is uploaded.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": [
+        "⌥L",
+        "⌥⇧L"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Zoom, don’t switch",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 18,
+      "gate": "release",
+      "status": "draft",
+      "hook": "One layout. No Spaces.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 3,
+          "shot": "Wide: a display full of small windows.",
+          "on_screen_text": "Everything, one layout"
+        },
+        {
+          "from_s": 3,
+          "to_s": 8,
+          "shot": "Screen: ⌃⌥↓ steps into the left column. Its windows grow.",
+          "on_screen_text": "⌃⌥↓"
+        },
+        {
+          "from_s": 8,
+          "to_s": 12,
+          "shot": "Again. One window fills the display.",
+          "on_screen_text": "⌃⌥↓"
+        },
+        {
+          "from_s": 12,
+          "to_s": 18,
+          "shot": "⌃⌥Space. Everything comes back.",
+          "on_screen_text": "⌃⌥Space"
+        }
+      ],
+      "voiceover": "Keep one layout and zoom into the part you need. One key brings it all back.",
+      "caption": "One layout per display, and a camera.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": [
+        "⌃⌥↓",
+        "⌃⌥Space"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "The gap is a handle",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 14,
+      "gate": "none",
+      "status": "draft",
+      "hook": "You can grab the gap between two windows.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 3,
+          "shot": "Macro on the trackpad, one finger pressing.",
+          "on_screen_text": null
+        },
+        {
+          "from_s": 3,
+          "to_s": 9,
+          "shot": "Screen: the gap between editor and browser is dragged left and right. Both resize, the third column stays.",
+          "on_screen_text": "Only these two move"
+        },
+        {
+          "from_s": 9,
+          "to_s": 14,
+          "shot": "Let go. The windows settle once.",
+          "on_screen_text": "Then they resize once"
+        }
+      ],
+      "voiceover": "You can grab the gap between two windows. The two beside it change size. Nothing else moves.",
+      "caption": "Every gap is a handle.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": []
+    },
+    {
+      "id": "S05",
+      "title": "Hold to make a tab",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 15,
+      "gate": "none",
+      "status": "draft",
+      "hook": "Hold one window over another for less than half a second.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 4,
+          "shot": "Screen: Notes is dragged over the middle of Finder and held. A frame appears.",
+          "on_screen_text": "Hold 400 ms"
+        },
+        {
+          "from_s": 4,
+          "to_s": 9,
+          "shot": "Release. A tab strip appears with both apps in it.",
+          "on_screen_text": "Tabs, from different apps"
+        },
+        {
+          "from_s": 9,
+          "to_s": 15,
+          "shot": "Drag the tab out again. It is its own window.",
+          "on_screen_text": "Drag it out to part them"
+        }
+      ],
+      "voiceover": "Hold one window over another and let go. Now they are tabs, even though they are different apps. Drag one out to separate them.",
+      "caption": "Tabs for apps that never had them.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": []
+    },
+    {
+      "id": "S06",
+      "title": "Too small to read",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 15,
+      "gate": "none",
+      "status": "draft",
+      "hook": "What happens when a window gets too small?",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 5,
+          "shot": "Screen: a tile is squeezed by its neighbour until it is tiny.",
+          "on_screen_text": "Smaller…"
+        },
+        {
+          "from_s": 5,
+          "to_s": 9,
+          "shot": "It turns into an app icon on a flat colour.",
+          "on_screen_text": "Now it’s an icon"
+        },
+        {
+          "from_s": 9,
+          "to_s": 15,
+          "shot": "Click the icon. The camera zooms in and the window is readable again.",
+          "on_screen_text": "Click to go in"
+        }
+      ],
+      "voiceover": "When a window gets too small to read, it turns into its icon. Click it and you are inside.",
+      "caption": "Under 240 × 160 points it becomes an icon. You can change the limit.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": []
+    },
+    {
+      "id": "S07",
+      "title": "Draw a box around your work",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 14,
+      "gate": "none",
+      "status": "draft",
+      "hook": "Draw a box around the windows you need.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 3,
+          "shot": "Overhead of the keyboard: left hand on ⌘⇧, right hand on the trackpad.",
+          "on_screen_text": "⌘⇧ and drag"
+        },
+        {
+          "from_s": 3,
+          "to_s": 8,
+          "shot": "Screen: a green rectangle is drawn over two of five windows.",
+          "on_screen_text": null
+        },
+        {
+          "from_s": 8,
+          "to_s": 14,
+          "shot": "Release. Those two fill the display.",
+          "on_screen_text": "Esc cancels"
+        }
+      ],
+      "voiceover": "Hold command and shift, and draw a box around the windows you need. That is your screen now.",
+      "caption": "The rest is still there, just outside the frame.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": [
+        "⌘⇧-drag"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Save the view",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 16,
+      "gate": "none",
+      "status": "draft",
+      "hook": "Nine keys, nine views of the same desk.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 5,
+          "shot": "Screen: zoomed into editor and terminal. ⌃⌥⇧1.",
+          "on_screen_text": "⌃⌥⇧1 saves it"
+        },
+        {
+          "from_s": 5,
+          "to_s": 10,
+          "shot": "Zoom to mail and calendar. ⌃⌥⇧2.",
+          "on_screen_text": "⌃⌥⇧2"
+        },
+        {
+          "from_s": 10,
+          "to_s": 16,
+          "shot": "Close-up of fingers: ⌃⌥1, ⌃⌥2, ⌃⌥1. The camera glides between them.",
+          "on_screen_text": "⌃⌥1   ⌃⌥2"
+        }
+      ],
+      "voiceover": "Save what you see to a number. Press the number to come back. The windows never moved.",
+      "caption": "Nine saved views per display.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": [
+        "⌃⌥⇧1",
+        "⌃⌥1",
+        "⌃⌥2"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Desk reset",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 18,
+      "gate": "none",
+      "status": "draft",
+      "hook": "End of the day, one key.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 4,
+          "shot": "Wide: evening light, a busy display.",
+          "on_screen_text": null
+        },
+        {
+          "from_s": 4,
+          "to_s": 9,
+          "shot": "Screen: Float All Windows on Desktop from the menu. Every tile lifts off and floats.",
+          "on_screen_text": "Float all"
+        },
+        {
+          "from_s": 9,
+          "to_s": 14,
+          "shot": "Hand switches off the desk lamp.",
+          "on_screen_text": null
+        },
+        {
+          "from_s": 14,
+          "to_s": 18,
+          "shot": "Quit the app. Every window stays where it is.",
+          "on_screen_text": "Quit, and nothing jumps"
+        }
+      ],
+      "voiceover": "End of the day. Float everything, then quit. No window gets lost and nothing jumps.",
+      "caption": "Quitting leaves every window on screen.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": []
+    },
+    {
+      "id": "S10",
+      "title": "Finder where you need it",
+      "aspect": "9:16",
+      "resolution": "1080x1920",
+      "duration_s": 12,
+      "gate": "none",
+      "status": "draft",
+      "hook": "Finder, right beside the window you are in.",
+      "beats": [
+        {
+          "from_s": 0,
+          "to_s": 3,
+          "shot": "Screen: working in an editor, full height.",
+          "on_screen_text": null
+        },
+        {
+          "from_s": 3,
+          "to_s": 7,
+          "shot": "⌃⌥N. A new Finder window docks beside it.",
+          "on_screen_text": "⌃⌥N"
+        },
+        {
+          "from_s": 7,
+          "to_s": 12,
+          "shot": "Drag a file across, close Finder, and the editor takes the space back.",
+          "on_screen_text": "And it’s gone"
+        }
+      ],
+      "voiceover": "One key opens Finder right beside the window you are in. Close it and the space comes back.",
+      "caption": "Control, option, N.",
+      "hashtags": [
+        "#macos",
+        "#macsetup",
+        "#desksetup",
+        "#windowmanager",
+        "#opensource"
+      ],
+      "keys_shown": [
+        "⌃⌥N"
+      ]
+    }
+  ]
+}

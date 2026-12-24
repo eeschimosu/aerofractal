@@ -1,225 +1,180 @@
-# aerofractal — Directory, Community & Backlink Dossier
+# aerofractal directories and backlinks
 
-*Drafts only. Review every link and publish the first signed GitHub Release (`v0.5.0`) before submitting externally.*
+Status: draft. Nothing here has been submitted. Every listing below except GitHub topics needs a published release first. Rules were checked on 24 December 2026; items marked *secondary* come from third-party sources, so read the venue’s own page before submitting.
 
-## Canonical Links & Metadata
+Launch texts for Show HN, Product Hunt and Reddit are in [LAUNCH_PACK.md](LAUNCH_PACK.md) and [SOCIAL_30D.json](SOCIAL_30D.json).
+
+## Shared facts
 
 | Field | Value |
 |---|---|
-| **Product Name** | aerofractal |
-| **Homepage & Interactive Playground** | `https://aerofractal.iglustar.io` |
-| **Setup Guide** | `https://aerofractal.iglustar.io/guide` |
-| **Commands Reference** | `https://aerofractal.iglustar.io/commands` |
-| **Privacy Policy** | `https://aerofractal.iglustar.io/privacy` |
-| **Source Repository (MIT)** | `https://github.com/eeschimosu/aerofractal` |
-| **Platform** | macOS 14+ (Apple Silicon & Intel Universal, Swift 6, zero SIP disable) |
-| **Upstream Credit** | Forked from [AeroSpace](https://github.com/nikitabobko/AeroSpace) by Nikita Bobko (MIT); spatial interaction model inspired by Trellis WM (clean-room implementation). |
+| Name | aerofractal |
+| Website | `https://aerofractal.iglustar.io` |
+| Config converter | `https://aerofractal.iglustar.io/config` |
+| Guide | `https://aerofractal.iglustar.io/guide` |
+| Commands | `https://aerofractal.iglustar.io/commands` |
+| Privacy | `https://aerofractal.iglustar.io/privacy` |
+| Source | `https://github.com/eeschimosu/aerofractal` |
+| Licence and price | MIT, free |
+| Requires | macOS 14 or later, Apple silicon or Intel |
+| Category | Window management, menu bar, utilities |
+| Credit | Fork of [AeroSpace](https://github.com/nikitabobko/AeroSpace) by Nikita Bobko (MIT). Interaction model inspired by Trellis WM, written from scratch |
 
----
+**Short (one sentence):** Window manager where windows float until you dock them, with a zooming camera in place of workspaces.
 
-## 1. Show HN (`news.ycombinator.com/submit`)
+**Medium:** aerofractal is a free, open-source window manager for the Mac. It moves nothing when it starts. Drag a window to an edge to dock it, drag a gap to resize two windows, hold one over another to make tabs, and zoom into any part of the layout. It reads TOML config, has a command line, and leaves System Integrity Protection on.
 
-**Title:**
-`Show HN: aerofractal – Open-source spatial window manager for macOS (AeroSpace fork)`
+## Overview
 
-**URL:**
-`https://aerofractal.iglustar.io`
+| Venue | Ready when | Cost | Link type |
+|---|---|---|---|
+| GitHub topics | Now, with the owner’s go | Free | Internal |
+| awesome-mac | Release is out | Free | GitHub README |
+| open-source-mac-os-apps | Release is out | Free | GitHub README |
+| AlternativeTo | Release is out | Free; optional paid review | Directory |
+| MacStories | Signed build, two weeks’ notice | Free | Editorial |
+| r/unixporn | Release is out | Free | Community |
+| DevHunt | Release is out | Listing free, launch slot $49 | Nofollow on the free listing |
+| MacUpdate | Direct DMG link | Free | Directory |
+| Homebrew tap | Release is out | Free | n/a |
+| Homebrew official cask | 225 stars, or 90 forks or watchers; repository 30 days old | Free | n/a |
 
-**Author First Comment (paste immediately after submitting):**
+## 1. GitHub topics
 
-> Hi HN! I built aerofractal, a native Swift 6 spatial window manager for macOS 14+ forked from Nikita Bobko's AeroSpace (MIT).
->
-> Most macOS tilers force a trade-off: rigid tile-everything grids that ambush every ad-hoc window on launch, or manual snappers with no layout tree or automation. aerofractal keeps AeroSpace's userspace Accessibility foundation (no SIP disable), TOML config, and CLI, and changes the layout model around three ideas:
->
-> 1. **Launch moves nothing — the Desktop is a tile.** Every window stays floating on the Desktop until you drag its title bar to a screen edge or window edge. Dock one window left and another right, and the Desktop stays centered between them while your floating windows scale proportionally inside it.
-> 2. **460 ms picture-layer stage (zero mid-flight AX resize jitter).** During every dock, seam drag, close, or camera zoom, an opaque per-display stage renders live window snapshots over the wallpaper. Real Accessibility (`AXUIElement`) frames are applied once at rest. Without Screen Recording permission it degrades cleanly to dominant-colour app-icon tiles.
-> 3. **Fractal camera, tabs, and icon collapse.** Instead of switching rigid workspaces, a camera zooms through the tree (`Ctrl+Opt+Down/Up/Space`, `Opt`-pinch, or `Cmd+Shift`-drag a framing rectangle). Hold a dragged window over another window's center for 400 ms to form a tab strip. Docked tiles squeezed below `240x160 pt` (or an app's own minimum size) fold into dominant-colour app-icon tiles — click or `Cmd+Tab` to zoom straight in.
->
-> A few engineering/privacy details:
-> - Isolated bundle ID (`be.ichim.aerofractal`), UNIX socket, and config (`~/.aerofractal.toml`), plus `scripts/wm-switch` so you can test side-by-side with AeroSpace.
-> - Restart state (`state.json`, mode `0600`) stores window IDs and cryptographic title hashes only — zero plain-text window titles on disk.
-> - Optional session event tap (`gestures.enabled = true`) observes only mouse/scroll/gesture events (no keyboard input, no Input Monitoring permission).
-> - Strict 9-action `aerofractal://` URL allowlist (`everything`, `back`, `forward`, `zoom-in`, `zoom-out`, `desktop`, `arrange`, `float-all`, `view/1..9`).
->
-> You can try drag-to-dock, 400 ms tab holds, draggable seams, and camera zoom directly in the browser at https://aerofractal.iglustar.io, and inspect or build the Swift 6 source (636 unit tests) at https://github.com/eeschimosu/aerofractal.
->
-> Huge credit to Nikita Bobko for AeroSpace's MIT codebase, and credit to Trellis WM for inspiring the spatial Desktop-and-camera interaction model (aerofractal is a clean-room MIT implementation). Happy to answer any questions about the Swift/AppKit stage, AX settle guards, or tree geometry!
+Limit 20. In use: `aerospace`, `macos`, `productivity`, `swift`, `tiling-window-manager`, `window-manager`.
 
----
+Add: `macos-app` (7,033 repositories), `menubar` (6,537), `swift6` (783), `yabai` (225, justified by the converter).
 
-## 2. Product Hunt
-
-- **Name:** aerofractal
-- **Tagline (<= 60 chars):** `Spatial macOS window manager — float, dock, and zoom`
-- **Website:** `https://aerofractal.iglustar.io`
-- **GitHub:** `https://github.com/eeschimosu/aerofractal`
-- **Pricing:** Free / Open Source (MIT)
-- **Topics:** `Mac`, `Open Source`, `Productivity`, `Developer Tools`
-
-**Description:**
-> aerofractal is an open-source, native Swift 6 spatial window manager for macOS 14+, forked from AeroSpace (MIT).
->
-> Launch moves nothing — every window floats on a living Desktop tile until you drag it to an edge. Dock left and right and the Desktop stays centered between them while floats scale cleanly. Every layout change glides across a 460 ms picture-layer stage so Accessibility frames only apply once at rest. Includes draggable seams, 400 ms tab-group holds, dominant-colour icon collapse for small tiles, 9 saved views per display, continuous pinch/pan zoom, TOML config, CLI, and a strict `aerofractal://` URL scheme.
->
-> Try the full layout model interactively in your browser before installing.
-
-**Maker First Comment:**
-> Hey Product Hunt! We built aerofractal because we loved AeroSpace's zero-SIP tree, CLI, and TOML config, but wanted a calm, mouse-first macOS Desktop where launching the window manager doesn't ambush every open window.
->
-> Everything is MIT open source, built natively in Swift 6 with zero network telemetry and title-hashed local state (`0600`). Full credit to Nikita Bobko's AeroSpace for the rock-solid foundation, and to Trellis WM for inspiring the spatial Desktop metaphor.
->
-> You can test docking, seams, tab groups, and zooming right on the homepage (`https://aerofractal.iglustar.io`) in 10 seconds — would love your feedback!
-
----
-
-## 3. AlternativeTo
-
-- **Name:** aerofractal
-- **Website:** `https://aerofractal.iglustar.io`
-- **Source Code:** `https://github.com/eeschimosu/aerofractal`
-- **Platform:** macOS (14+)
-- **License:** Open Source (MIT)
-- **Tags:** `window-manager`, `tiling-window-manager`, `macos`, `spatial`, `swift`, `open-source`
-- **Alternative To:** AeroSpace, yabai, Rectangle, Magnet, Amethyst, Trellis WM
-
-**Description:**
-> aerofractal is a native Swift 6 open-source spatial window manager for macOS 14+, forked from AeroSpace (MIT). Unlike rigid tile-everything window managers, aerofractal moves nothing on launch: windows float on a Desktop tile that lives inside the layout tree. Drag title bars to screen or window edges to dock with live previews, resize adjacent tiles via seams, merge windows into tab groups with a 400 ms hold, collapse tiny tiles into dominant-colour app icons, and zoom smoothly through nested layouts with a 460 ms picture-layer camera. Works entirely in userspace (no SIP disable) with full CLI, TOML configuration, and zero telemetry.
-
----
-
-## 4. MacUpdate
-
-- **App Name:** aerofractal
-- **Developer:** eeschimosu (Open Source, MIT)
-- **Homepage:** `https://aerofractal.iglustar.io`
-- **Download / Releases:** `https://github.com/eeschimosu/aerofractal/releases`
-- **Requirements:** macOS 14.0 Sonoma or later (Apple Silicon & Intel Universal)
-- **License:** Free / Open Source (MIT)
-
-**Short Summary:**
-> Native Swift 6 spatial window manager for macOS: windows float on a living Desktop until you dock them, and a 460 ms camera zooms through nested space.
-
-**Full Description:**
-> aerofractal brings mouse-first spatial window management and keyboard-driven tree automation together in a native Swift 6 macOS app forked from AeroSpace (MIT).
->
-> Key features:
-> - **Calm first run:** Launching aerofractal moves nothing; existing and new windows float on the Desktop tile.
-> - **Live drag-to-dock & seams:** Drag title bars to screen edges for equal shares, window edges for local splits, or the Desktop center to float again. Drag any gap to resize only its two neighbors.
-> - **460 ms smooth camera:** Zoom in, out, back, forward, or frame any window (`Ctrl+Opt` shortcuts, `Opt`-pinch, or `Cmd+Shift` rectangle framing) using a picture-layer stage that applies Accessibility frames once at rest.
-> - **Tabs & icon collapse:** Hold a dragged window over another for 400 ms to create a tab group; tiny docked tiles fold into clickable dominant-colour app icons.
-> - **Scriptable & private:** Full CLI, `~/.aerofractal.toml` config, 9 saved views per display, strict `aerofractal://` allowlist, zero network telemetry, and no SIP disable required.
-
----
-
-## 5. Reddit — `r/macapps`
-
-**Title:**
-`[Open Source / MIT] aerofractal – A native Swift 6 spatial window manager for macOS where windows float until you dock them (AeroSpace fork + browser playground)`
-
-**Body:**
-> Hi r/macapps! I've been building **aerofractal**, an open-source (MIT) native Swift 6 window manager for macOS 14+ forked from Nikita Bobko's [AeroSpace](https://github.com/nikitabobko/AeroSpace).
->
-> **Try it in your browser first (no install):** https://aerofractal.iglustar.io
-> **Source code (MIT):** https://github.com/eeschimosu/aerofractal
->
-> **How it differs from standard tilers & snappers:**
-> - **Launch moves nothing.** Your open windows stay floating on the Desktop until you choose to dock one.
-> - **The Desktop stays between.** Dock left, dock right — the Desktop sits in the middle third and its floating windows scale proportionally inside it.
-> - **460 ms picture-layer camera.** Zoom through nested tiles with keyboard (`⌃⌥↓/↑/Space`), `⌥`-pinch, or `⌘⇧`-drag framing. Real AX frames apply once at rest so windows don't jitter mid-resize.
-> - **Tabs & icon collapse.** Hold a dragged window over another window's center for 400 ms to create a tab strip. Tiles squeezed too small automatically fold into dominant-colour app-icon tiles.
-> - **Scriptable & private.** Full CLI (`aerofractal list-tree`, etc.), TOML config, zero SIP disable, zero telemetry, and title-hashed local state (`0600`). Built-in **Setup & Diagnostics** window checks permissions and conflicting macOS defaults with one-click copy fixes.
->
-> Full attribution to Nikita Bobko for AeroSpace (MIT) and inspiration credit to Trellis WM for the spatial Desktop concept (clean-room implementation). If you already use AeroSpace, aerofractal uses its own bundle ID/socket and includes `scripts/wm-switch` to toggle safely between the two. Feedback and edge-case reports welcome!
-
----
-
-## 6. Reddit — `r/macos`
-
-**Title:**
-`aerofractal (MIT, Swift 6): a zero-SIP spatial window manager for macOS that leaves your windows floating until you dock them`
-
-**Body:**
-> I built an open-source macOS 14+ window manager forked from AeroSpace (MIT) for people who want structured tiling and keyboard speed without giving up a floating Desktop.
->
-> Instead of tiling every window on startup, aerofractal treats the Desktop itself as a tile in the layout tree. Drag any window to an edge to dock it (equal thirds, splits, or full-width bottom row), drag gaps to resize adjacent tiles, hold 400 ms over a window to tab them, and zoom through nested layouts with a 460 ms picture-layer camera.
->
-> - Live interactive browser demo: https://aerofractal.iglustar.io
-> - Source & docs (MIT): https://github.com/eeschimosu/aerofractal
-> - Privacy: zero network calls, no SIP disable, no Input Monitoring permission (mouse-only gesture tap, toggleable via `gestures.enabled = false`).
->
-> Would love to hear how it fits (or clashes with) your macOS multi-monitor / Stage Manager workflows!
-
----
-
-## 7. MacRumors Forums (`macOS Apps` subforum)
-
-**Thread Title:**
-`aerofractal (Open Source / MIT) – Native Swift 6 spatial window manager for macOS 14+`
-
-**Post:**
-> Sharing **aerofractal**, an open-source (MIT) Swift 6 spatial window manager for macOS 14+ forked from AeroSpace.
->
-> Unlike classic tilers that immediately tile every open app, aerofractal moves nothing on launch: your windows stay floating on a Desktop tile that lives inside the layout. Drag title bars to dock into halves/thirds/splits, drag gaps to resize neighbors, hold 400 ms to create tab groups, and zoom through nested spaces in 460 ms using keyboard shortcuts (`⌃⌥Space`, `⌃⌥↓/↑`), `⌥`-pinch, or `⌘⇧`-drag framing.
->
-> - Try the interactive web playground: https://aerofractal.iglustar.io
-> - Setup guide & macOS defaults checklist: https://aerofractal.iglustar.io/guide
-> - GitHub repository (MIT, Universal Apple Silicon + Intel): https://github.com/eeschimosu/aerofractal
->
-> Runs completely in userspace (SIP stays enabled), collects zero telemetry, and includes a built-in Setup & Diagnostics panel. Full credit to Nikita Bobko's AeroSpace for the MIT foundation.
-
----
-
-## 8. Draft PR for `awesome-macos` (e.g., `jaywcjlove/awesome-mac` / `iCHAIT/awesome-macOS`)
-
-*Draft only — do not open an external PR until `v0.5.0` release binaries are published.*
-
-**PR Title:**
-`Add aerofractal under Window Management`
-
-**Markdown Entry (Window Management section):**
-```markdown
-* [aerofractal](https://aerofractal.iglustar.io) - Open-source native Swift 6 spatial window manager (AeroSpace fork) where windows float on a living Desktop tile until docked, with a 460 ms zooming camera, tab groups, and icon collapse. [![Open-Source Software][oss icon]](https://github.com/eeschimosu/aerofractal)
+```bash
+gh repo edit eeschimosu/aerofractal --add-topic macos-app,menubar,swift6,yabai
 ```
-*(Adjust badge syntax to match the target repository's `CONTRIBUTING.md` format.)*
 
-**PR Description:**
-> Adds **aerofractal** (`https://aerofractal.iglustar.io` / `https://github.com/eeschimosu/aerofractal`) under Window Management:
-> - Native Swift 6, macOS 14+ Universal, MIT license, zero SIP disable.
-> - Forked from AeroSpace (MIT) with a spatial Desktop-in-tree layout, 460 ms picture-layer camera, drag-to-dock previews, seams, tab groups, and dominant-colour icon collapse.
-> - Includes an interactive browser playground at `https://aerofractal.iglustar.io`.
+## 2. awesome-mac (`jaywcjlove/awesome-mac`)
 
----
+- One pull request per app, one sentence, alphabetical, in **Window Management**.
+- Keep `README.md`, `README-zh.md`, `README-ja.md` and `README-ko.md` in step.
+- Follows the format AeroSpace already uses there.
 
-## 9. Draft Post for AeroSpace Ecosystem Discussions (`nikitabobko/AeroSpace` Discussions — Show and Tell)
+```markdown
+* [aerofractal](https://github.com/eeschimosu/aerofractal) - Window manager where windows float until you dock them. [![][OSS]](https://github.com/eeschimosu/aerofractal) ![][FREE]
+```
 
-*Draft only — respectful downstream community share for release day.*
+Pull request title: `Add aerofractal to Window Management`
 
-**Title:**
-`aerofractal: a mouse-first spatial Desktop & zooming camera fork of AeroSpace (MIT)`
+> Adds aerofractal, an MIT-licensed window manager for macOS 14 and later. It is a fork of AeroSpace that replaces workspaces with a Desktop tile and a zooming camera. I am the author.
 
-**Body:**
-> First, a huge thank-you to @nikitabobko and everyone contributing to AeroSpace — AeroSpace's zero-SIP userspace architecture, tree model, TOML parser, and CLI are rock solid and made this experiment possible.
+## 3. open-source-mac-os-apps (`serhii-londar/open-source-mac-os-apps`)
+
+Edit `applications.json` only, in alphabetical order by title. The description ends with a full stop.
+
+```json
+{
+  "short_description": "Window manager where windows float until you dock them, with a zooming camera in place of workspaces.",
+  "categories": ["window-management", "menubar", "utilities"],
+  "repo_url": "https://github.com/eeschimosu/aerofractal",
+  "title": "aerofractal",
+  "icon_url": "https://aerofractal.iglustar.io/icon.png",
+  "screenshots": ["https://aerofractal.iglustar.io/og-image.png"],
+  "official_site": "https://aerofractal.iglustar.io",
+  "languages": ["swift"]
+}
+```
+
+Replace the screenshot with one of the real app before submitting.
+
+## 4. AlternativeTo (*secondary*)
+
+Needs a verified email and an app people can download. The free queue is reported to take months; a paid priority review is optional and needs the owner’s go.
+
+- **Alternative to:** AeroSpace, yabai, Amethyst, Rectangle, Magnet
+- **Licence:** Open source, free
+- **Platform:** Mac
+- **Features:** Window tiling, floating windows, tabbed windows, keyboard shortcuts, command line, config file
+- **Description:** use the medium text above.
+
+## 5. MacStories
+
+Contacts are on the About page; there is no form. They test apps themselves and don’t take paid reviews. Write at least two weeks before the date, and not during major holidays. Don’t copy the pitch to several editors at once.
+
+**Subject:** aerofractal, a free Mac window manager that moves nothing at launch
+
+> Hi,
 >
-> I've been working on a downstream MIT fork called **aerofractal** (`https://github.com/eeschimosu/aerofractal`) that keeps AeroSpace's core tree, CLI, and TOML config while exploring a different interaction model (inspired by Trellis WM, clean-room implementation):
+> I make aerofractal, a free and open-source window manager for macOS 14 and later. I plan to launch it on [date].
 >
-> - **Desktop-in-tree:** Instead of rigid workspaces, every display has a single tree containing a `Desktop` node that holds floating windows with fractional placements. Launching moves nothing; docking left and right keeps the Desktop centered.
-> - **460 ms picture-layer stage:** Transitions animate window snapshots over the wallpaper and apply `AXUIElement` frames once at rest to eliminate mid-flight resize jitter.
-> - **Mouse-first docking, seams, tabs & icon collapse:** Title-bar drags preview drop zones live, gaps act as adjacent-only resize seams, 400 ms center holds create `.tabs` containers, and tiles below `collapse.below` (or an app's remembered minimum size) collapse into clickable dominant-colour icon tiles.
-> - **Camera & gestures:** `zoom-in`, `zoom-out`, `zoom-reset`, `zoom-back/forward`, `zoom-sibling`, 9 saved views per display, `⌥`-pinch zoom, and `⌘⇧` framing rectangle.
+> When it starts, nothing moves. You dock the windows you want by dragging them to an edge, and the rest keep floating on the Desktop. In place of Spaces there is one layout per display that you zoom into, by keyboard or by pinching.
 >
-> **Zero collision with AeroSpace:** aerofractal uses its own bundle ID (`be.ichim.aerofractal`), UNIX socket, and config path (`~/.aerofractal.toml`), and includes `scripts/wm-switch` if anyone wants to try it alongside an existing AeroSpace setup.
+> You can try the layout in your browser at https://aerofractal.iglustar.io. A signed and notarized build is here: [private link].
 >
-> Live browser demo (no install needed): https://aerofractal.iglustar.io
-> Full MIT license & upstream sync notes: `LICENSE.txt` and `UPSTREAM.md` in the repo.
+> It is a fork of AeroSpace by Nikita Bobko, and it asks for the Accessibility permission. Screen Recording is optional and only used for animation.
 >
-> Feedback from fellow AeroSpace users is very welcome!
+> I’m happy to answer anything.
+>
+> [name]
 
----
+## 6. r/unixporn (*secondary*)
 
-## 10. Pre-Submission Verification Checklist
+- Title: `[aerofractal] One layout, zoomed instead of switched [OC]`. The window manager goes in the brackets, no OS tag.
+- Show at least two windows from two different apps. Terminals count as one app.
+- Post a details comment right away: config, wallpaper source, font, terminal theme, bar.
+- Confirm on the live sidebar that macOS setups are welcome.
 
-- [ ] `v0.5.0` signed, notarized, and stapled universal `.dmg` published on GitHub Releases (`eeschimosu/aerofractal/releases/tag/v0.5.0`).
-- [ ] `https://aerofractal.iglustar.io` homepage updated with the live DMG download link & Homebrew Cask install snippet.
-- [ ] `https://aerofractal.iglustar.io/privacy`, `/guide`, `/commands`, `/llms.txt`, `/openapi.json`, and `/.well-known/mcp.json` all return HTTP `200`.
-- [ ] 45–60 s crisp 60 fps silent macOS screen recording captured on real windows for Show HN / X / `r/macapps`.
-- [ ] Final review completed before external submissions.
+Details comment:
+
+> WM: aerofractal, my fork of AeroSpace (MIT). Terminal: Ghostty. Font: JetBrains Mono. Config: [link made with “Copy link” on https://aerofractal.iglustar.io/config]. Wallpaper: [source].
+
+## 7. DevHunt
+
+Sign in with GitHub. The free listing has a nofollow link. A launch slot costs $49, which needs the owner’s go. Voting uses GitHub or Google accounts; don’t ask for votes.
+
+- **Tagline:** Mac windows float until you dock them. Then zoom.
+- **Category:** Developer tools, open source
+- **Description:** use the medium text above.
+
+## 8. MacUpdate
+
+Use Add App. It needs a direct link to a `.dmg`, `.zip` or `.pkg`, and staff review each entry.
+
+- **Download:** `https://github.com/eeschimosu/aerofractal/releases/download/v0.5.0/AeroFractal-v0.5.0.dmg` (does not exist until the release is published)
+- **Requirements:** macOS 14.0 or later
+- **Description:** use the medium text above.
+
+## 9. Homebrew
+
+- **Own tap:** no popularity bar. Tell people the full name, `brew install --cask eeschimosu/tap/aerofractal`, because Homebrew 6 asks for trust per tap and the full name covers this cask only.
+- **Official cask:** a cask submitted by its author needs 90 forks, 90 watchers or 225 stars, a repository at least 30 days old, and a build that passes Gatekeeper. Earliest date by age: 21 January 2027.
+
+The cask file is in [RELEASE_PACK.md](RELEASE_PACK.md).
+
+## 10. AeroSpace discussions
+
+`nikitabobko/AeroSpace`, category `general`. Post once, thank the project first, say what the fork removes, and don’t tag anyone.
+
+> AeroSpace made this possible, so thank you to everyone who works on it.
+>
+> I made an MIT fork called aerofractal that tries a different model: no workspaces, one layout per display, and a Desktop tile where windows float until you dock them. A camera zooms through the layout.
+>
+> It has its own bundle ID, socket and config path, so both can be installed, and `scripts/wm-switch` in the repository switches between them. There is a page that shows what an AeroSpace config turns into, including what it can’t keep: https://aerofractal.iglustar.io/config
+>
+> Source: https://github.com/eeschimosu/aerofractal
+
+## 11. MacRumors forums
+
+macOS Apps subforum. Needs the release. Read the forum’s self-promotion rules that day; they were not checked here.
+
+**Title:** aerofractal, a free window manager that leaves windows floating until you dock them
+
+> I made aerofractal, a free and open-source window manager for macOS 14 and later. It moves nothing when it starts. Drag a window to an edge to dock it, drag a gap to resize two windows, hold one over another to make tabs, and zoom into any part of the layout.
+>
+> Try it in the browser first: https://aerofractal.iglustar.io
+> Source: https://github.com/eeschimosu/aerofractal
+>
+> It is a fork of AeroSpace and keeps System Integrity Protection on.
+
+## Before submitting anywhere
+
+- [ ] The release page and the DMG open from a clean Mac.
+- [ ] The website has a real download button.
+- [ ] Screenshots show the real app, with no private windows, names or notifications.
+- [ ] The venue’s own rules page was read that day.
+- [ ] The owner said go for that venue.
