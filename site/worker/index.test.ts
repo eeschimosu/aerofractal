@@ -157,6 +157,14 @@ describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
     expect(badSim.status).toBe(400);
   });
 
+  it('caches the social card in both formats for a day', async () => {
+    const ASSETS = { fetch: async () => new Response('image') };
+    for (const path of ['/og-image.webp', '/og-image.png']) {
+      const res = await handleRequest(new Request(`https://aerofractal.iglustar.io${path}`), { ASSETS });
+      expect(res.headers.get('cache-control')).toContain('max-age=86400');
+    }
+  });
+
   it('redirects legacy aerofractal.ichim.me requests to canonical https://aerofractal.iglustar.io', async () => {
     const getRes = await handleRequest(new Request('https://aerofractal.ichim.me/guide?tab=cli'));
     expect(getRes.status).toBe(301);

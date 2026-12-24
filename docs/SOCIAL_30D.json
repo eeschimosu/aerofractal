@@ -212,7 +212,7 @@
       "gate": "release",
       "status": "draft",
       "subreddit": "r/macapps",
-      "title": "[macOS 14+] aerofractal: free, open-source window manager where windows float until you dock them",
+      "title": "[OS] aerofractal: free, open-source window manager where windows float until you dock them",
       "body": "Problem: tiling managers rearrange every open window the moment they start, and snapping tools forget the layout as soon as you let go.\n\naerofractal sits between them. Nothing moves at launch. Drag a window to an edge and it docks; the rest keep floating on a Desktop tile that shrinks to fit. Gaps are drag handles, a 400 ms hold makes tabs, and tiles too small to read turn into app icons.\n\nCompared with Rectangle: Rectangle places windows, this keeps a layout and resizes neighbours for you. Compared with AeroSpace, which it is forked from: AeroSpace gives you workspaces and tiles everything; this gives you one layout per display and a camera.\n\nPrice: free, MIT. No accounts and no telemetry. macOS 14 or later, signed and notarized.\n\nI made it, so I am biased. You can try the layout in the browser before installing anything. What breaks for you?",
       "link": "https://aerofractal.iglustar.io",
       "asset": "30 s recording and two screenshots",

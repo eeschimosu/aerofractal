@@ -1,4 +1,11 @@
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/src/assets/nested-dark.webp" />
+    <img src="site/src/assets/nested-light.webp" alt="A relief of nested panes that winds in to one amber pane" width="820" />
+  </picture>
+</p>
+
+<p align="center">
   <img src="docs/assets/aerofractal-mark.svg" alt="aerofractal mark" width="88" height="88" />
 </p>
 
@@ -28,7 +35,10 @@
 
 <p align="center">
   <a href="https://aerofractal.iglustar.io">
-    <img src="docs/assets/og-image.png" alt="aerofractal interactive spatial window manager preview" width="820" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/playground-dark.webp" />
+      <img src="docs/assets/playground-light.webp" alt="The browser playground: Arc docked left, Finder docked right, and the Desktop between them with two floating windows" width="820" />
+    </picture>
   </a>
 </p>
 

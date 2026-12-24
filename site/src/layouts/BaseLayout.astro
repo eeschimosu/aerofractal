@@ -12,7 +12,9 @@ const { title, description, currentPath = '/', noindex = false } = Astro.props;
 
 const siteOrigin = (Astro.site?.origin ?? import.meta.env.SITE_URL ?? 'https://aerofractal.iglustar.io').replace(/\/$/, '');
 const canonicalUrl = new URL(currentPath, siteOrigin).toString();
-const ogImage = new URL('/og-image.png', siteOrigin).toString();
+const ogImage = new URL('/og-image.webp', siteOrigin).toString();
+const ogImagePng = new URL('/og-image.png', siteOrigin).toString();
+const ogAlt = 'Windows float until you dock them. A pale blue relief of nested panes that leads to one amber pane.';
 
 const NAV = [
   { href: '/#workbench', label: 'Playground', path: '/', external: false },
@@ -92,12 +94,21 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    {/* The same card as PNG, for readers that can’t open WebP */}
+    <meta property="og:image" content={ogImagePng} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI 3.1 Specification" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
 
@@ -106,7 +117,7 @@ const structuredData = {
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
-    <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--ground)]">
+    <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bar)] backdrop-blur-xl">
       <div class="wrap flex h-16 items-center justify-between gap-1.5 sm:gap-3">
         <a href="/" class="flex min-h-11 shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline" aria-label="aerofractal home">
           <img src="/favicon.svg" alt="" width="28" height="28" class="app-mark" />
@@ -165,7 +176,7 @@ const structuredData = {
         top: -100px;
         left: 1rem;
         z-index: 60;
-        border-radius: 9px;
+        border-radius: 999px;
         background-color: var(--action);
         color: var(--action-ink);
         padding: 0.6rem 1rem;
@@ -234,7 +245,7 @@ const structuredData = {
         height: 44px;
         cursor: pointer;
         place-items: center;
-        border-radius: 11px;
+        border-radius: 999px;
         color: var(--text);
       }
 

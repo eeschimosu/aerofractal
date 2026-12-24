@@ -128,6 +128,18 @@ function zoneDescription(zone: DropZone | null): string {
   return 'Float on Desktop';
 }
 
+function ToolIcon({ d, fill }: { d: string; fill?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {fill && <path d={fill} fill="currentColor" stroke="none" opacity={0.35} />}
+      <path d={d} />
+    </svg>
+  );
+}
+
+// Option turns letters into symbols on a Mac (⌥D types ∂), so chords with it are read by physical key
+const OPTION_KEYS: Record<string, string> = { KeyR: 'r', KeyD: 'd', KeyF: 'f', KeyT: 't', BracketLeft: '[', BracketRight: ']' };
+
 export default function FractalWorkbench() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const pinchTimerRef = useRef<number | null>(null);
@@ -917,6 +929,7 @@ export default function FractalWorkbench() {
   const handleWorkbenchKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (e.metaKey || (e.ctrlKey && !e.altKey)) return;
+      const key = (e.altKey && OPTION_KEYS[e.code]) || e.key.toLowerCase();
       if (e.key === 'Escape') {
         if (frameModeArmed || frameDrag) {
           setFrameModeArmed(false);
@@ -928,24 +941,24 @@ export default function FractalWorkbench() {
         }
         return;
       }
-      if (e.key === 'r' || e.key === 'R' || (e.ctrlKey && e.altKey && e.code === 'Space')) {
+      if (key === 'r' || (e.ctrlKey && e.altKey && e.code === 'Space')) {
         e.preventDefault();
         flashKey('r');
         pushCamera(null, null, 'Showing everything.');
-      } else if (e.key === '[') {
+      } else if (key === '[') {
         flashKey('[');
         handleHistoryStep(-1);
-      } else if (e.key === ']') {
+      } else if (key === ']') {
         flashKey(']');
         handleHistoryStep(1);
-      } else if (e.key === 'd' || e.key === 'D') {
+      } else if (key === 'd') {
         flashKey('d');
         handleToggleDesktop();
-      } else if (e.key === 'f' || e.key === 'F') {
+      } else if (key === 'f') {
         flashKey('f');
         setFrameModeArmed((v) => !v);
         setStatusNote('Drag a rectangle over the spaces you want. Esc cancels.');
-      } else if (e.key === 't' || e.key === 'T') {
+      } else if (key === 't') {
         setShowTree((v) => !v);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
@@ -1342,78 +1355,89 @@ export default function FractalWorkbench() {
         </div>
       </div>
 
-      <div className="order-4 flex flex-wrap items-center gap-2 lg:col-span-2">
-        <button type="button" className="control" onClick={() => handleQuickAction('left')}>
-          Dock left
-        </button>
-        <button type="button" className="control" onClick={() => handleQuickAction('right')}>
-          Dock right
-        </button>
-        <button type="button" className="control" onClick={() => handleQuickAction('float')}>
-          Float
-        </button>
-        <button type="button" className="control lg:ml-4" title="⌃⌥Space, or R here" data-on={activeKey === 'r'} onClick={() => pushCamera(null, null, 'Showing everything.')}>
-          Show everything
-        </button>
-        <button
-          type="button"
-          className="control"
-          title="⌃⌥↓ or ⌃⌥↩, or ↓ here"
-          aria-pressed={state.cameraNodeId === state.focusedWindowId}
-          data-on={activeKey === 'ArrowDown'}
-          onClick={() => handleQuickAction('frame')}
-        >
-          {state.cameraNodeId === state.focusedWindowId ? 'Exit window zoom' : 'Zoom to window'}
-        </button>
-        <button type="button" className="control" title="⌃⌥↑, or ↑ here" data-on={activeKey === 'ArrowUp'} onClick={handleZoomOut}>
-          Step out
-        </button>
-        <button
-          type="button"
-          className="control"
-          title="⌃⌥[, or [ here"
-          aria-label="Camera back"
-          data-on={activeKey === '['}
-          disabled={state.historyIndex <= 0}
-          onClick={() => handleHistoryStep(-1)}
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          className="control"
-          title="⌃⌥], or ] here"
-          aria-label="Camera forward"
-          data-on={activeKey === ']'}
-          disabled={state.historyIndex >= state.history.length - 1}
-          onClick={() => handleHistoryStep(1)}
-        >
-          →
-        </button>
-        <button
-          type="button"
-          className="control"
-          title="⌘⇧-drag, or F here"
-          aria-pressed={frameModeArmed}
-          onClick={() => {
-            setFrameModeArmed((v) => !v);
-            setStatusNote(frameModeArmed ? 'Framing is off.' : 'Drag a rectangle over the spaces you want. Esc cancels.');
-          }}
-        >
-          Frame spaces
-        </button>
-        <button type="button" className="control" title="⌃⌥D, or D here" data-on={activeKey === 'd'} onClick={handleToggleDesktop}>
-          {state.desktopHidden ? 'Show Desktop' : 'Hide Desktop'}
-        </button>
-        <button type="button" className="control" onClick={handleArrange}>
-          Arrange
-        </button>
-        <button type="button" className="control" title="T here" aria-expanded={showTree} onClick={() => setShowTree((v) => !v)}>
-          Layout tree
-        </button>
+      <div role="group" aria-label="Commands" className="toolbar order-4 lg:col-span-2 xl:justify-between">
+        <div role="group" aria-label="Focused window" className="tool-group">
+          <button type="button" className="tool" onClick={() => handleQuickAction('left')}>
+            <ToolIcon d="M2 3h12v10H2zM7 3v10" fill="M2 3h5v10H2z" />
+            Dock left
+          </button>
+          <button type="button" className="tool" onClick={() => handleQuickAction('right')}>
+            <ToolIcon d="M2 3h12v10H2zM9 3v10" fill="M9 3h5v10H9z" />
+            Dock right
+          </button>
+          <button type="button" className="tool" onClick={() => handleQuickAction('float')}>
+            <ToolIcon d="M2 3h12v10H2zM5 6h6v4H5z" fill="M5 6h6v4H5z" />
+            Float
+          </button>
+        </div>
 
-        <div className="flex items-center gap-2 xl:ml-auto">
-          <span className="text-[0.875rem] text-[var(--text-2)]">Views</span>
+        <div role="group" aria-label="Camera" className="tool-group">
+          <button type="button" className="tool" title="⌃⌥Space, or R here" data-on={activeKey === 'r'} onClick={() => pushCamera(null, null, 'Showing everything.')}>
+            Show everything
+          </button>
+          <button
+            type="button"
+            className="tool"
+            title="⌃⌥↓ or ⌃⌥↩, or ↓ here"
+            aria-pressed={state.cameraNodeId === state.focusedWindowId}
+            data-on={activeKey === 'ArrowDown'}
+            onClick={() => handleQuickAction('frame')}
+          >
+            Zoom to window
+          </button>
+          <button type="button" className="tool" title="⌃⌥↑, or ↑ here" data-on={activeKey === 'ArrowUp'} onClick={handleZoomOut}>
+            Step out
+          </button>
+          <button
+            type="button"
+            className="tool"
+            title="⌃⌥[, or [ here"
+            aria-label="Camera back"
+            data-on={activeKey === '['}
+            disabled={state.historyIndex <= 0}
+            onClick={() => handleHistoryStep(-1)}
+          >
+            <ToolIcon d="M13 8H3M7 4 3 8l4 4" />
+          </button>
+          <button
+            type="button"
+            className="tool"
+            title="⌃⌥], or ] here"
+            aria-label="Camera forward"
+            data-on={activeKey === ']'}
+            disabled={state.historyIndex >= state.history.length - 1}
+            onClick={() => handleHistoryStep(1)}
+          >
+            <ToolIcon d="M3 8h10M9 4l4 4-4 4" />
+          </button>
+        </div>
+
+        <div role="group" aria-label="Layout" className="tool-group">
+          <button
+            type="button"
+            className="tool"
+            title="⌘⇧-drag, or F here"
+            aria-pressed={frameModeArmed}
+            onClick={() => {
+              setFrameModeArmed((v) => !v);
+              setStatusNote(frameModeArmed ? 'Framing is off.' : 'Drag a rectangle over the spaces you want. Esc cancels.');
+            }}
+          >
+            Frame spaces
+          </button>
+          <button type="button" className="tool" title="⌃⌥D, or D here" data-on={activeKey === 'd'} onClick={handleToggleDesktop}>
+            {state.desktopHidden ? 'Show Desktop' : 'Hide Desktop'}
+          </button>
+          <button type="button" className="tool" onClick={handleArrange}>
+            Arrange
+          </button>
+          <button type="button" className="tool" title="T here" aria-expanded={showTree} onClick={() => setShowTree((v) => !v)}>
+            Layout tree
+          </button>
+        </div>
+
+        <div role="group" aria-label="Saved views" className="tool-group">
+          <span className="pr-1 pl-2.5 text-[0.875rem] text-[var(--text-2)]">Views</span>
           {[1, 2, 3].map((slot) => {
             const saved = Boolean(state.savedViews[slot]);
             return (
@@ -1423,7 +1447,7 @@ export default function FractalWorkbench() {
                 onClick={(e) => handleSaveOrGotoView(slot, e.shiftKey)}
                 aria-label={saved ? `Go to view ${slot}` : `Save this view as ${slot}`}
                 title={saved ? 'Click to go there, Shift-click to replace' : 'Click to save this view'}
-                className="control"
+                className="tool"
                 data-on={saved}
               >
                 {slot}

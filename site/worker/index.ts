@@ -781,7 +781,7 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
     if (secured.status === 200) {
       if (pathname.startsWith('/_astro/')) {
         secured.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-      } else if (pathname === '/favicon.svg' || pathname === '/icon.png' || pathname === '/og-image.png') {
+      } else if (pathname === '/favicon.svg' || pathname === '/icon.png' || pathname === '/og-image.png' || pathname === '/og-image.webp') {
         secured.headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
       }
     }

@@ -40,7 +40,7 @@ const CHECKS = [
       <p class="max-w-[66ch]">
         aerofractal is a window manager for the Mac that moves nothing when it starts. Drag a window to an edge to dock it. The rest keep floating on the Desktop in between.
       </p>
-      <div class="flex shrink-0 items-center gap-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 lg:shrink-0">
         <a href="#install" class="btn">How to get it</a>
         <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later. Source is public.<br />Signed download coming soon.</span>
       </div>
@@ -328,8 +328,9 @@ const CHECKS = [
   </section>
 
   <section id="install" class="wrap pt-24 pb-24 sm:pt-32 sm:pb-32">
-    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-      <div class="min-w-0">
+    {/* The docked window from the social card, with the relief as the Desktop beside it */}
+    <div class="install-art">
+      <div class="install-win">
         <h2>Source is public. Signed download coming soon.</h2>
         <p class="mt-5 max-w-[56ch]">
           aerofractal {RELEASE.version.slice(0, 3)} is MIT open source and runs on Apple silicon and Intel (macOS 14+). The signed, notarized universal DMG will be linked here on release; until then, build it from source or test every layout rule in the playground above.
@@ -339,9 +340,13 @@ const CHECKS = [
           <a href="/guide" class="control inline-flex min-h-[46px] items-center px-5 no-underline">Read the setup guide</a>
         </div>
       </div>
+      <span class="install-seam" aria-hidden="true"></span>
+    </div>
 
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="min-w-0">
-        <dl class="grid gap-0">
+        <h3>The release file</h3>
+        <dl class="mt-4 grid gap-0">
           {[
             ['File', RELEASE.file],
             ['Size', RELEASE.size],
@@ -358,7 +363,9 @@ const CHECKS = [
             <dd class="m-0"><button type="button" class="control" data-copy-text={RELEASE.sha256}>Copy</button></dd>
           </div>
         </dl>
-        <h3 class="mt-9">Build it from source</h3>
+      </div>
+      <div class="min-w-0">
+        <h3>Build it from source</h3>
         <pre class="code-block mt-4"><code>git clone https://github.com/eeschimosu/aerofractal.git
 cd aerofractal
 ./build-debug.sh
@@ -369,6 +376,76 @@ swift test</code></pre>
 </BaseLayout>
 
 <style>
+  .install-art {
+    position: relative;
+    border-radius: 18px;
+    background: #d3dee4 url("../assets/nested-light-small.webp") right center / cover no-repeat;
+    padding-top: min(56vw, 300px);
+  }
+
+  :global([data-theme="dark"]) .install-art {
+    background-color: #0c162a;
+    background-image: url("../assets/nested-dark-small.webp");
+  }
+
+  .install-win {
+    border-radius: 12px;
+    background-color: var(--surface);
+    box-shadow:
+      0 0 0 1px var(--win-edge),
+      var(--float-shadow);
+    padding: 1.5rem;
+  }
+
+  .install-seam {
+    display: none;
+  }
+
+  /* On a phone the relief fills the top, so its amber pane stays clear of the window */
+  @media (max-width: 1023px) {
+    .install-art {
+      background-position: right top;
+      background-size: auto min(calc(56vw + 20px), 320px);
+    }
+
+    .install-win {
+      border-radius: 18px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .install-art {
+      display: flex;
+      min-height: 560px;
+      align-items: stretch;
+      background-image: url("../assets/nested-light.webp");
+      padding: 14px;
+    }
+
+    :global([data-theme="dark"]) .install-art {
+      background-image: url("../assets/nested-dark.webp");
+    }
+
+    .install-win {
+      display: flex;
+      width: 46%;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+    }
+
+    .install-seam {
+      display: block;
+      align-self: center;
+      width: 7px;
+      height: 56px;
+      margin-left: 5px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 35, 70, 0.28);
+    }
+  }
+
   .tiles {
     display: grid;
     gap: 10px;

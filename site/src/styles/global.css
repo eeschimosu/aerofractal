@@ -16,11 +16,17 @@
   --ground: #eaf0f7;
   --surface: #ffffff;
   --surface-2: #f3f6fa;
+  --panel: rgba(255, 255, 255, 0.76);
+  --panel-edge: rgba(255, 255, 255, 0.95);
+  --bar: rgba(234, 240, 247, 0.8);
+  --field-1: #cfdfff;
+  --field-2: #d3f0f3;
+  --field-3: #dfe0fb;
   --line: #cfdae6;
   --line-2: #74879f;
   --text: #0f1b2d;
   --text-2: #42526a;
-  --text-3: #54647b;
+  --text-3: #506075;
 
   --action: #214ce0;
   --action-hover: #1839b3;
@@ -45,6 +51,12 @@
   --ground: #111a2b;
   --surface: #19243a;
   --surface-2: #202d47;
+  --panel: rgba(30, 43, 70, 0.72);
+  --panel-edge: rgba(170, 195, 245, 0.14);
+  --bar: rgba(17, 26, 43, 0.8);
+  --field-1: #1b2f5c;
+  --field-2: #143243;
+  --field-3: #242a55;
   --line: #2f3f5e;
   --line-2: #61759a;
   --text: #eef3fb;
@@ -86,6 +98,19 @@
     overflow-x: clip;
     font-size: 1.0625rem;
     line-height: 1.58;
+  }
+
+  /* A soft colour field behind everything, so the glass panels have something to sit on */
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(58rem 40rem at 8% -8%, var(--field-1), transparent 70%),
+      radial-gradient(52rem 42rem at 104% 38%, var(--field-3), transparent 70%),
+      radial-gradient(60rem 38rem at 22% 112%, var(--field-2), transparent 70%);
+    content: "";
+    pointer-events: none;
   }
 
   a {
@@ -137,6 +162,11 @@
     font-size: 0.875em;
     color: var(--text);
   }
+
+  /* A long path may break, so it never pushes a narrow phone sideways */
+  :not(pre) > code:not(.truncate) {
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -164,10 +194,10 @@
     min-height: 46px;
     align-items: center;
     justify-content: center;
-    border-radius: 11px;
+    border-radius: 999px;
     background-color: var(--action);
     color: var(--action-ink);
-    padding: 0.6rem 1.2rem;
+    padding: 0.6rem 1.35rem;
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
@@ -192,8 +222,11 @@
   }
 
   .panel {
-    border-radius: 14px;
-    background-color: var(--surface);
+    border-radius: 18px;
+    background-color: var(--panel);
+    box-shadow:
+      inset 0 0 0 1px var(--panel-edge),
+      0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
   }
 
   .code-block {
@@ -259,10 +292,10 @@
     flex-shrink: 0;
     cursor: pointer;
     border: 1px solid var(--line-2);
-    border-radius: 9px;
+    border-radius: 999px;
     background-color: var(--surface);
     color: var(--text);
-    padding: 0.25rem 0.8rem;
+    padding: 0.25rem 0.95rem;
     font-size: 0.875rem;
     font-weight: 500;
     white-space: nowrap;
@@ -291,8 +324,8 @@
     display: flex;
     max-width: 100%;
     gap: 2px;
-    border-radius: 12px;
-    background-color: var(--surface);
+    border-radius: 22px;
+    background-color: var(--panel);
     padding: 4px;
     box-shadow: inset 0 0 0 1px var(--line);
   }
@@ -300,7 +333,7 @@
   .seg button {
     min-height: 36px;
     cursor: pointer;
-    border-radius: 9px;
+    border-radius: 999px;
     padding: 0.3rem 0.9rem;
     color: var(--text-2);
     font-size: 0.9375rem;
@@ -320,7 +353,72 @@
     color: var(--ground);
   }
 
+  /* The playground's commands: one glass pill per kind of command */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-group {
+    display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px;
+    border-radius: 22px;
+    background-color: var(--panel);
+    padding: 4px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .tool {
+    display: inline-flex;
+    min-width: 32px;
+    min-height: 34px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    color: var(--text);
+    padding: 0.25rem 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .tool svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .tool:hover:not(:disabled) {
+    background-color: var(--action-wash);
+    color: var(--action);
+  }
+
+  .tool:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
+  .tool:is([aria-pressed="true"], [aria-expanded="true"], [data-on="true"]) {
+    background-color: var(--action-wash);
+    box-shadow: inset 0 0 0 1px var(--action);
+    color: var(--action);
+  }
+
   @media (pointer: coarse) {
+    .tool {
+      min-width: 44px;
+    }
+
+    .tool,
     .control,
     .seg button {
       min-height: 44px;
@@ -330,6 +428,7 @@
   @media (prefers-reduced-motion: reduce) {
     .btn,
     .control,
+    .tool,
     .seg button {
       transition: none;
     }
