@@ -219,7 +219,9 @@ describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
 
     const sitemapRes = await handleRequest(new Request('https://aerofractal.app/sitemap.xml'), mockEnv);
     expect(sitemapRes.status).toBe(200);
-    expect(await sitemapRes.text()).toContain('<loc>https://aerofractal.app/guide</loc>');
+    const sitemap = await sitemapRes.text();
+    expect(sitemap).toContain('<loc>https://aerofractal.app/guide</loc>');
+    expect(sitemap).toContain('<loc>https://aerofractal.app/terms</loc>');
 
     const llmsRes = await handleRequest(new Request('https://aerofractal.app/llms.txt'), mockEnv);
     expect(llmsRes.status).toBe(200);

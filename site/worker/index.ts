@@ -71,6 +71,12 @@ function buildSitemapXml(siteOrigin: string): string {
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>${siteOrigin}/terms</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
 `;
 }
@@ -100,6 +106,7 @@ macOS asks for the Accessibility permission on first start. For a universal app 
 - Setup & First-Run Guide: ${siteOrigin}/guide
 - Commands & URL Scheme Reference: ${siteOrigin}/commands
 - Privacy Policy: ${siteOrigin}/privacy
+- Terms of Use: ${siteOrigin}/terms
 - OpenAPI 3.1 Specification: ${siteOrigin}/openapi.json
 - MCP Discovery Document: ${siteOrigin}/.well-known/mcp.json
 - Streamable HTTP MCP Endpoint: ${siteOrigin}/mcp

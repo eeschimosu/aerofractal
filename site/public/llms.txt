@@ -22,6 +22,7 @@ macOS asks for the Accessibility permission on first start. For a universal app 
 - Setup & First-Run Guide: https://aerofractal.iglustar.io/guide
 - Commands & URL Scheme Reference: https://aerofractal.iglustar.io/commands
 - Privacy Policy: https://aerofractal.iglustar.io/privacy
+- Terms of Use: https://aerofractal.iglustar.io/terms
 - OpenAPI 3.1 Specification: https://aerofractal.iglustar.io/openapi.json
 - MCP Discovery Document: https://aerofractal.iglustar.io/.well-known/mcp.json
 - Streamable HTTP MCP Endpoint: https://aerofractal.iglustar.io/mcp

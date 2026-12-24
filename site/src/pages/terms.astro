@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Terms | aerofractal"
+  description="Terms of use for aerofractal: MIT-licensed source you build yourself, provided as is, and a free documentation site with a read-only API."
+  currentPath="/terms"
+>
+  <section class="mx-auto max-w-[960px] px-4 pt-12 pb-24 sm:px-8 sm:pt-16">
+    <h1 class="text-[clamp(2.25rem,4.6vw,3.75rem)]">
+      Terms
+    </h1>
+    <p class="mt-4 max-w-[62ch]">
+      aerofractal is free software. The MIT license covers the code, and these terms cover this website. Effective 24 December 2026.
+    </p>
+
+    <div class="mt-14 space-y-14">
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">The macOS application</h2>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="panel p-6 sm:p-7">
+            <h3>MIT license</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              You may use, change and share the source, also in commercial work, as long as you keep the <a href="https://github.com/eeschimosu/aerofractal/blob/main/LICENSE.txt" class="underline underline-offset-4">copyright and license notice</a>. If this page and the license differ about the code, the license applies.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Built on AeroSpace</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              aerofractal is an independent fork of <a href="https://github.com/nikitabobko/AeroSpace" class="underline underline-offset-4">AeroSpace</a> by Nikita Bobko, also under the MIT license. Please report aerofractal problems here, not to the AeroSpace project.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>No warranty</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              The software comes as is, without warranty of any kind. It moves and resizes the windows of other apps, so save your work before you try a new configuration.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Your Mac, your permissions</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              You build and sign the app yourself, and you grant the Accessibility and Screen Recording permissions. You can take them back in System Settings at any time.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">This website</h2>
+        <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="panel p-6 sm:p-7">
+            <h3>Free, no account</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              The playground, the config converter and the read-only routes (<code>/api/*</code>, <code>/mcp</code>) are free to use. Please don’t overload them or try to break in. They can change or go offline without notice.
+            </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Check what you copy</h3>
+            <p class="mt-2.5 text-[0.95rem]">
+              The converter translates AeroSpace, yabai and skhd files as well as it can. Read the result before you use it as your configuration.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--line)] pt-10">
+        <h2 class="text-[clamp(1.5rem,2.6vw,2rem)]">Liability, changes &amp; questions</h2>
+        <p class="mt-3 max-w-[64ch]">
+          As far as the law allows, the authors are not liable for damage that comes from using the software or this site. When these terms change, the date at the top changes too. Ask questions in the <a href="https://github.com/eeschimosu/aerofractal/issues" class="underline underline-offset-4">issue tracker</a>, and see the <a href="/privacy" class="underline underline-offset-4">privacy page</a> for how data is handled.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

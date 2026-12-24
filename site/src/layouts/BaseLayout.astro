@@ -161,6 +161,7 @@ const structuredData = {
           <a href="/guide">Guide</a>
           <a href="/commands">Commands</a>
           <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
           <a href="https://github.com/eeschimosu/aerofractal">GitHub</a>
           <a href="/openapi.json">OpenAPI</a>
           <a href="/llms.txt">llms.txt</a>
@@ -197,14 +198,14 @@ const structuredData = {
         text-decoration: none;
       }
 
-      /* On a phone the playground is already the first screen */
-      @media (max-width: 639px) {
+      /* On a phone or small tablet the playground is already the first screen */
+      @media (max-width: 767px) {
         .nav-play {
           display: none;
         }
       }
 
-      @media (max-width: 440px) {
+      @media (max-width: 599px) {
         .nav-link {
           padding-inline: 0.42rem;
           font-size: 0.9375rem;
@@ -218,7 +219,8 @@ const structuredData = {
         }
       }
 
-      @media (max-width: 390px) {
+      /* Below this the name would push the theme button off the screen */
+      @media (max-width: 519px) {
         .brand-name {
           position: absolute;
           width: 1px;
