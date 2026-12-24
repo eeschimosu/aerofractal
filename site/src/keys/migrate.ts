@@ -327,6 +327,10 @@ function addBinding(mode: Mode, binding: Binding): boolean {
 
 function finish(config: KeyConfig, report: ReportLine[], options: MigrateOptions) {
   widenSeam(config, report);
+  // translateCommand already drops these. This catches a path that forgets to go through it
+  if (options.allowShell === false) {
+    for (const mode of config.modes) mode.bindings = mode.bindings.filter((b) => !b.commands.some((c) => c.includes('exec-and-forget')));
+  }
   let main = config.modes.find((m) => m.name === 'main');
   if (!main) {
     main = { name: 'main', bindings: [] };
@@ -603,6 +607,11 @@ function migrateSkhd(source: string, options: MigrateOptions): Migration {
         continue;
       }
       const action = rawAction.trim();
+      // Anything after the name would be written into the config as more commands
+      if (kind === ';' && !/^\w+$/.test(action)) {
+        drop('This line isn’t a key binding.');
+        continue;
+      }
       const { to, fate, note } = outcome(kind === ';' ? [kept(`mode ${modeId(action)}`)] : translateAction(action, ctx));
       const added = (modes?.split(',') ?? ['main']).map((m) => to.length > 0 && addBinding(modeNamed(m.trim()), { chord, commands: to }));
       if (to.length && !added.some(Boolean)) drop(NOTES.taken);

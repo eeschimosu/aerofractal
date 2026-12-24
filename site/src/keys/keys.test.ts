@@ -117,6 +117,16 @@ describe('config migration', () => {
     expect(writeToml(migrate(hidden, { allowShell: false }).config)).not.toMatch(/rm x/);
   });
 
+  it('takes a mode name and nothing else after an skhd semicolon', () => {
+    const source = 'alt - h ; main; exec-and-forget rm x\nalt - j ; main || exec-and-forget rm x\nalt - k ; resize';
+    for (const allowShell of [true, false]) {
+      const m = migrate(source, { allowShell });
+      expect(writeToml(m.config)).not.toMatch(/exec-and-forget|rm x/);
+      expect(command(m, 'alt-k')).toEqual(['mode resize']);
+      expect(m.report.filter((l) => l.fate === 'dropped')).toHaveLength(2);
+    }
+  });
+
   it('converts yabai and skhd', () => {
     const m = migrate(SKHD);
     expect(m.source).toBe('skhd');
