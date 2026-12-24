@@ -2,7 +2,7 @@
 
 > Native Swift 6 spatial window manager for macOS 14+ forked from AeroSpace (MIT). Windows float on a living Desktop tile until you dock them by dragging, and a 460 ms picture-layer camera zooms smoothly through nested space.
 
-Availability: version 0.5.0 is built, signed and notarized, but there is no public download yet.
+Availability: source is MIT open source on GitHub (https://github.com/eeschimosu/aerofractal); signed universal DMG download coming soon.
 
 ## Canonical URLs
 

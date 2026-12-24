@@ -2,9 +2,9 @@ import AppKit
 
 extension Workspace {
     @MainActor
-    func layoutWorkspace() async throws {
+    func layoutWorkspace(geometry: TreeGeometry? = nil, parkedWindowIds: Set<UInt32>? = nil) async throws {
         if isEffectivelyEmpty { return }
-        try await layoutRecursive(LayoutContext(self))
+        try await layoutRecursive(LayoutContext(self, geometry: geometry, parkedWindowIds: parkedWindowIds))
     }
 }
 
@@ -72,10 +72,13 @@ private struct LayoutContext {
     let parked: Set<UInt32>
 
     @MainActor
-    init(_ workspace: Workspace) {
-        self.geometry = workspace.layoutGeometry
-        self.collapsed = Set(workspace.collapsedTiles.flatMap(\.windowIds))
-        self.parked = workspace.cameraRect == nil ? [] : workspace.windowsToPark.map(\.windowId).toSet()
+    init(_ workspace: Workspace, geometry: TreeGeometry? = nil, parkedWindowIds: Set<UInt32>? = nil) {
+        let resolvedGeometry = geometry ?? workspace.layoutGeometry
+        self.geometry = resolvedGeometry
+        self.collapsed = Set(workspace.collapsedTiles(using: resolvedGeometry).flatMap(\.windowIds))
+        self.parked = workspace.cameraRect == nil
+            ? []
+            : (parkedWindowIds ?? workspace.windowsToPark(using: resolvedGeometry).map(\.windowId).toSet())
     }
 }
 

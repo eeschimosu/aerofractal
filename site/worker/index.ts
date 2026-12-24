@@ -521,9 +521,9 @@ async function handleMcpRequest(request: Request): Promise<Response> {
     );
   }
 
-  let body: { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> };
+  let parsed: unknown;
   try {
-    body = (await request.json()) as typeof body;
+    parsed = await request.json();
   } catch {
     return jsonResponse(
       { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error: invalid JSON body.' } },
@@ -532,6 +532,16 @@ async function handleMcpRequest(request: Request): Promise<Response> {
     );
   }
 
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return jsonResponse(
+      { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request: expected JSON-RPC 2.0 object.' } },
+      400,
+      corsHeaders,
+    );
+  }
+
+  const body = parsed as { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> };
+  const hasId = Object.prototype.hasOwnProperty.call(body, 'id');
   const id = body.id ?? null;
   if (body.jsonrpc !== '2.0' || typeof body.method !== 'string') {
     return jsonResponse(
@@ -539,6 +549,11 @@ async function handleMcpRequest(request: Request): Promise<Response> {
       400,
       corsHeaders,
     );
+  }
+
+  // JSON-RPC 2.0 notifications omit `id` and expect no result payload (202 Accepted)
+  if (!hasId) {
+    return new Response(null, { status: 202, headers: { ...SECURITY_HEADERS, ...corsHeaders } });
   }
 
   switch (body.method) {
@@ -718,7 +733,13 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
     let payload: Record<string, unknown> = {};
     try {
       const text = await request.text();
-      if (text.trim().length > 0) payload = JSON.parse(text) as Record<string, unknown>;
+      if (text.trim().length > 0) {
+        const parsed: unknown = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return jsonResponse({ error: 'invalid_json', message: 'Request body must be a JSON object.' }, 400);
+        }
+        payload = parsed as Record<string, unknown>;
+      }
     } catch {
       return jsonResponse({ error: 'invalid_json', message: 'Request body must be valid JSON.' }, 400);
     }
@@ -749,7 +770,15 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
 
   if (env?.ASSETS) {
     const assetResponse = await env.ASSETS.fetch(request);
-    return withSecurityHeaders(assetResponse);
+    const secured = withSecurityHeaders(assetResponse);
+    if (secured.status === 200) {
+      if (pathname.startsWith('/_astro/')) {
+        secured.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (pathname === '/favicon.svg' || pathname === '/icon.png' || pathname === '/og-image.png') {
+        secured.headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+      }
+    }
+    return secured;
   }
 
   return jsonResponse({ error: 'not_found', path: pathname }, 404);

@@ -145,6 +145,9 @@ final class TabStripController {
     /// Titles come from AX, so they arrive after the strips; the panels redraw in place when they change
     private func fetchTitles(_ windows: [Window]) {
         titleTask?.cancel()
+        let liveIds = Set(windows.map(\.windowId))
+        titles = titles.filter { liveIds.contains($0.key) }
+        guard !windows.isEmpty else { return }
         titleTask = Task.startUnstructured { @MainActor [weak self] in
             var fresh: [UInt32: String] = [:]
             for window in windows {

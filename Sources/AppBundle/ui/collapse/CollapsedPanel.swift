@@ -53,12 +53,56 @@ final class CollapsedPanel: NSPanelHud {
 
 /// The app's colour and icon, or a dark tile lined with its splits
 private final class CollapsedTileView: NSView {
-    var tile: CollapsedTile? { didSet { needsDisplay = true } }
+    var tile: CollapsedTile? {
+        didSet {
+            updateAccessibilityAndTooltip()
+            needsDisplay = true
+        }
+    }
     weak var workspace: Workspace?
     var icon: NSImage?
     var tint: NSColor = .clear
+    private var hovered = false { didSet { needsDisplay = true } }
 
+    override func isAccessibilityElement() -> Bool { true }
     override func acceptsFirstMouse(for _: NSEvent?) -> Bool { true }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self))
+    }
+
+    override func mouseEntered(with _: NSEvent) { hovered = true }
+    override func mouseExited(with _: NSEvent) { hovered = false }
+
+    override func accessibilityPerformPress() -> Bool {
+        guard let tile, let workspace else { return false }
+        let clicks = switch tile.kind {
+            case .icon: 1
+            case .group: 2
+        }
+        CollapseController.shared.clicked(tile, in: workspace, clickCount: clicks)
+        return true
+    }
+
+    private func updateAccessibilityAndTooltip() {
+        setAccessibilityRole(.button)
+        guard let tile else {
+            setAccessibilityLabel(nil)
+            toolTip = nil
+            return
+        }
+        switch tile.kind {
+            case .icon(let windowId):
+                let appName = Window.get(byId: windowId)?.app.name ?? "window"
+                setAccessibilityLabel("Zoom to \(appName)")
+                toolTip = "Click to zoom to \(appName)"
+            case .group:
+                setAccessibilityLabel("Double-click to zoom in to collapsed group")
+                toolTip = "Double-click to zoom in"
+        }
+    }
 
     override func mouseDown(with event: NSEvent) {
         guard let tile, let workspace else { return }
@@ -68,13 +112,18 @@ private final class CollapsedTileView: NSView {
     override func draw(_: NSRect) {
         guard let tile else { return }
         tint.setFill()
-        NSBezierPath(roundedRect: bounds, xRadius: CollapsedPanel.cornerRadius, yRadius: CollapsedPanel.cornerRadius).fill()
+        let path = NSBezierPath(roundedRect: bounds, xRadius: CollapsedPanel.cornerRadius, yRadius: CollapsedPanel.cornerRadius)
+        path.fill()
+        if hovered {
+            NSColor.white.withAlphaComponent(0.14).setFill()
+            path.fill()
+        }
         switch tile.kind {
             case .icon:
                 let side = min(StageSupport.placeholderIconSize, bounds.width * 0.6, bounds.height * 0.6)
                 icon?.draw(in: NSRect(x: bounds.midX - side / 2, y: bounds.midY - side / 2, width: side, height: side))
             case .group(let lines):
-                NSColor.white.withAlphaComponent(0.35).setFill()
+                NSColor.white.withAlphaComponent(hovered ? 0.55 : 0.35).setFill()
                 for strip in lines {
                     let local = StageSupport.localFrame(strip, in: tile.rect)
                     // The middle of the gap, 1 pt wide, whatever the gap is

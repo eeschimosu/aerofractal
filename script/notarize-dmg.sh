@@ -46,6 +46,12 @@ fi
 
 if test "$skip_build" -eq 0; then
     ./build-release.sh --build-version "$build_version" --codesign-identity "$codesign_identity"
+else
+    actual_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' .release/AeroFractal.app/Contents/Info.plist 2>/dev/null || true)"
+    if test -n "$actual_version" && test "$actual_version" != "$build_version"; then
+        echo "Version mismatch with --skip-build: .release/AeroFractal.app is '$actual_version', expected '$build_version'" > /dev/stderr
+        exit 1
+    fi
 fi
 
 app_path=".release/AeroFractal.app"

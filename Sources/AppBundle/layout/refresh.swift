@@ -212,11 +212,12 @@ private func layoutWorkspaces() async throws {
     // to reduce flicker, first unhide visible workspaces, then hide invisible ones
     for monitor in monitors {
         let workspace = monitor.activeWorkspace
-        let windowsToPark = workspace.windowsToPark.toSet()
+        let geometry = workspace.layoutGeometry
+        let windowsToPark = workspace.windowsToPark(using: geometry).toSet()
         for window in workspace.allLeafWindowsRecursive where !windowsToPark.contains(window) {
             (window as! MacWindow).unhideFromCorner() // todo as!
         }
-        try await workspace.layoutWorkspace()
+        try await workspace.layoutWorkspace(geometry: geometry, parkedWindowIds: windowsToPark.map(\.windowId).toSet())
         let corner = monitorToOptimalHideCorner[monitor.rect.topLeftCorner] ?? .bottomRightCorner
         for window in windowsToPark {
             try await (window as! MacWindow).hideInCorner(corner) // todo as!

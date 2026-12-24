@@ -62,9 +62,21 @@ final class StateStore {
         load()
     }
 
-    /// A missing or corrupt file reads as an empty state. Never throws
+    /// A missing or corrupt file reads as an empty state. Corrupt files are quarantined to `.corrupt` rather than overwritten silently.
     func load() {
-        state = (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode(State.self, from: $0) } ?? State()
+        guard let data = try? Data(contentsOf: url) else {
+            state = State()
+            isDirty = false
+            return
+        }
+        if let decoded = try? JSONDecoder().decode(State.self, from: data) {
+            state = decoded
+        } else {
+            let corruptUrl = url.appendingPathExtension("corrupt")
+            try? FileManager.default.removeItem(at: corruptUrl)
+            try? FileManager.default.moveItem(at: url, to: corruptUrl)
+            state = State()
+        }
         isDirty = false
     }
 
@@ -84,7 +96,6 @@ final class StateStore {
 
     /// Writes now, synchronously and atomically: a 0600 temporary file in the 0700 directory, then a rename. Called on quit
     func flush() {
-        isDirty = false
         lastWrite = .now
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -97,6 +108,7 @@ final class StateStore {
         guard fileManager.createFile(atPath: temp.path, contents: data, attributes: [.posixPermissions: 0o600]) else { return }
         try? fileManager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: temp.path) // createFile applies the umask
         if unsafe rename(temp.path, url.path) == 0 {
+            isDirty = false
             writeCount += 1
         } else {
             try? fileManager.removeItem(at: temp)

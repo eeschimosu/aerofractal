@@ -145,6 +145,7 @@ private func group(_ node: TreeNode, with target: Window) {
 @MainActor
 private func dock(_ node: TreeNode, atRootOf workspace: Workspace, side: CardinalDirection) {
     if workspace.cameraNode.parentsWithSelf.contains(where: { $0 === node }) { workspace.setCamera(nil) }
+    if let desktop = workspace.cameraNode.parents.first(where: { $0 is Desktop }) { workspace.setCamera(desktop) }
     undock(node)
     let index = side.isPositive ? INDEX_BIND_LAST : 0
     switch workspace.cameraNode.tilingTreeNodeCasesOrDie() {

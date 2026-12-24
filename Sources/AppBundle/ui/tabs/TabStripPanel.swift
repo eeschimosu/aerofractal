@@ -83,38 +83,127 @@ final class TabStripPanel: NSPanelHud {
 }
 
 private final class TabStripView: NSView {
-    var model: TabStripModel? { didSet { needsDisplay = true } }
+    private enum StripControl: Equatable {
+        case toggleDock
+        case minimizeAll
+        case closeAll
+
+        var tooltip: String {
+            switch self {
+                case .toggleDock: "Float or dock group"
+                case .minimizeAll: "Minimise all"
+                case .closeAll: "Close all tabs"
+            }
+        }
+    }
+
+    var model: TabStripModel? {
+        didSet {
+            rebuildAccessibility()
+            needsDisplay = true
+        }
+    }
     weak var group: TilingContainer?
     private var icons: [String: NSImage] = [:]
+    private var hoveredControl: StripControl? {
+        didSet {
+            if hoveredControl != oldValue {
+                toolTip = hoveredControl?.tooltip
+                needsDisplay = true
+            }
+        }
+    }
+    private var pressedControl: StripControl? {
+        didSet {
+            if pressedControl != oldValue { needsDisplay = true }
+        }
+    }
+    private var axElements: [NSAccessibilityElement] = []
 
     override var isFlipped: Bool { true }
     override func acceptsFirstMouse(for _: NSEvent?) -> Bool { true }
 
-    private var layout: TabStripLayout { TabStripLayout(width: bounds.width, height: bounds.height, count: model?.tabs.count ?? 0) }
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self))
+    }
+
+    override func layout() {
+        super.layout()
+        rebuildAccessibility()
+    }
+
+    private var stripLayout: TabStripLayout { TabStripLayout(width: bounds.width, height: bounds.height, count: model?.tabs.count ?? 0) }
+
+    private func control(at point: CGPoint) -> StripControl? {
+        let layout = stripLayout
+        if layout.closeAll.contains(point) { return .closeAll }
+        if layout.minimizeAll.contains(point) { return .minimizeAll }
+        if layout.toggleDock.contains(point) { return .toggleDock }
+        return nil
+    }
+
+    private func rect(for control: StripControl, in layout: TabStripLayout) -> CGRect {
+        switch control {
+            case .toggleDock: layout.toggleDock
+            case .minimizeAll: layout.minimizeAll
+            case .closeAll: layout.closeAll
+        }
+    }
 
     private func window(at point: CGPoint) -> Window? {
-        guard let model, let index = layout.tabIndex(at: point) else { return nil }
+        guard let model, let index = stripLayout.tabIndex(at: point) else { return nil }
         return Window.get(byId: model.tabs[index].windowId)
+    }
+
+    override func mouseMoved(with event: NSEvent) {
+        let point = convert(event.locationInWindow, from: nil)
+        hoveredControl = control(at: point)
+    }
+
+    override func mouseExited(with _: NSEvent) {
+        hoveredControl = nil
     }
 
     override func mouseDown(with event: NSEvent) {
         let point = convert(event.locationInWindow, from: nil)
         guard let group, let panel = unsafe window as? TabStripPanel else { return }
-        if layout.closeAll.contains(point) { return TabActions.closeAll(group) }
-        if layout.minimizeAll.contains(point) { return TabActions.minimizeAll(group) }
-        if layout.toggleDock.contains(point) {
-            TabActions.toggleDock(group)
+        if let hit = control(at: point) {
+            pressedControl = hit
             return
         }
+        pressedControl = nil
         TabStripController.shared.press(self.window(at: point), group: group, panel: panel, at: mouseLocation)
     }
 
-    override func mouseDragged(with _: NSEvent) {
+    override func mouseDragged(with event: NSEvent) {
+        if pressedControl != nil {
+            let point = convert(event.locationInWindow, from: nil)
+            hoveredControl = control(at: point)
+            return
+        }
         TabStripController.shared.dragged(to: mouseLocation)
     }
 
-    override func mouseUp(with _: NSEvent) {
+    override func mouseUp(with event: NSEvent) {
+        if let pressed = pressedControl {
+            pressedControl = nil
+            let point = convert(event.locationInWindow, from: nil)
+            if control(at: point) == pressed, let group {
+                fire(pressed, on: group)
+            }
+            return
+        }
         TabStripController.shared.released(at: mouseLocation)
+    }
+
+    private func fire(_ control: StripControl, on group: TilingContainer) {
+        switch control {
+            case .closeAll: TabActions.closeAll(group)
+            case .minimizeAll: TabActions.minimizeAll(group)
+            case .toggleDock: TabActions.toggleDock(group)
+        }
     }
 
     override func rightMouseDown(with event: NSEvent) {
@@ -126,9 +215,42 @@ private final class TabStripView: NSView {
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
 
+    override func accessibilityChildren() -> [Any]? {
+        axElements
+    }
+
+    private func rebuildAccessibility() {
+        guard let model, let group else {
+            axElements = []
+            return
+        }
+        let layout = stripLayout
+        var elements: [NSAccessibilityElement] = []
+        for (tab, rect) in zip(model.tabs, layout.tabs) {
+            let elem = TabStripAccessibilityElement(role: .radioButton, label: tab.title, frameInParent: rect, parent: self) {
+                guard let window = Window.get(byId: tab.windowId), let token: RunSessionGuard = .isServerEnabled else { return false }
+                Task.startUnstructured {
+                    _ = try? await runLightSession(.globalObserver("tabStrip"), token) { TabActions.select(window) }
+                }
+                return true
+            }
+            elem.setAccessibilityValue(tab.isActive)
+            elements.append(elem)
+        }
+        for ctrl in [StripControl.toggleDock, .minimizeAll, .closeAll] {
+            let elem = TabStripAccessibilityElement(role: .button, label: ctrl.tooltip, frameInParent: rect(for: ctrl, in: layout), parent: self) { [weak self, weak group] in
+                guard let self, let group else { return false }
+                fire(ctrl, on: group)
+                return true
+            }
+            elements.append(elem)
+        }
+        axElements = elements
+    }
+
     override func draw(_: NSRect) {
         guard let model else { return }
-        let layout = layout
+        let layout = stripLayout
         let font = NSFont.systemFont(ofSize: 12)
         for (tab, rect) in zip(model.tabs, layout.tabs) {
             if tab.isActive {
@@ -146,17 +268,41 @@ private final class TabStripView: NSView {
             let textRect = CGRect(x: rect.minX + 30, y: rect.midY - 8, width: max(rect.width - 38, 0), height: 16)
             text.draw(with: textRect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine])
         }
-        drawSymbol("circle.fill", in: layout.toggleDock, color: .systemGreen)
-        drawSymbol("minus", in: layout.minimizeAll)
-        drawSymbol("xmark", in: layout.closeAll)
+        drawControl(.toggleDock, symbol: "circle.fill", in: layout.toggleDock, color: .systemGreen)
+        drawControl(.minimizeAll, symbol: "minus", in: layout.minimizeAll, color: .secondaryLabelColor)
+        drawControl(.closeAll, symbol: "xmark", in: layout.closeAll, color: .secondaryLabelColor)
     }
 
-    private func drawSymbol(_ name: String, in rect: CGRect, color: NSColor = .secondaryLabelColor) {
+    private func drawControl(_ control: StripControl, symbol: String, in rect: CGRect, color: NSColor) {
+        if hoveredControl == control || pressedControl == control {
+            let alpha: CGFloat = pressedControl == control ? 0.2 : 0.12
+            NSColor.labelColor.withAlphaComponent(alpha).setFill()
+            NSBezierPath(roundedRect: rect.insetBy(dx: 3, dy: 4), xRadius: 5, yRadius: 5).fill()
+        }
         // A template image drawn directly ignores the fill colour and comes out black, so the symbol carries its own
         let palette = NSImage.SymbolConfiguration(paletteColors: [color])
-        guard let image = NSImage(systemSymbolName: name, accessibilityDescription: nil)?.withSymbolConfiguration(palette) else { return }
+        guard let image = NSImage(systemSymbolName: symbol, accessibilityDescription: control.tooltip)?.withSymbolConfiguration(palette) else { return }
         let side: CGFloat = 11
         image.draw(in: CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side))
+    }
+}
+
+private final class TabStripAccessibilityElement: NSAccessibilityElement {
+    private let onPress: @Sendable @MainActor () -> Bool
+
+    @MainActor
+    init(role: NSAccessibility.Role, label: String, frameInParent: CGRect, parent: NSView, onPress: @escaping @Sendable @MainActor () -> Bool) {
+        self.onPress = onPress
+        super.init()
+        setAccessibilityRole(role)
+        setAccessibilityLabel(label)
+        setAccessibilityParent(parent)
+        setAccessibilityFrameInParentSpace(frameInParent)
+    }
+
+    override func accessibilityPerformPress() -> Bool {
+        let action = onPress
+        return MainActor.assumeIsolated { action() }
     }
 }
 

@@ -46,6 +46,25 @@ const PRESETS: { id: PresetId; label: string; hint: string }[] = [
 ];
 
 const TAB_HOLD_MS = 400;
+const DRAG_THRESHOLD_PX = 4;
+
+function nodeLabel(root: TileContainer, nodeId: string, windows: ComputedWindow[]): string {
+  if (nodeId === 'desktop') return 'Desktop';
+  const direct = windows.find((w) => w.window.id === nodeId);
+  if (direct) return direct.window.app;
+  const node = findNodeById(root, nodeId);
+  if (!node) return 'pane';
+  if (node.kind === 'desktop') return 'Desktop';
+  if (node.kind === 'window') return node.app;
+  const names: string[] = [];
+  const collect = (n: TileContainer['children'][number]) => {
+    if (n.kind === 'window') names.push(n.app);
+    else if (n.kind === 'desktop') names.push('Desktop');
+    else n.children.forEach(collect);
+  };
+  collect(node);
+  return names.length > 0 ? names.slice(0, 2).join(' + ') : 'group';
+}
 
 function resolveDropZone(
   point: { x: number; y: number },
@@ -667,6 +686,37 @@ export default function FractalWorkbench() {
   const stateRef = useRef(state);
   stateRef.current = state;
 
+  const pendingDragRef = useRef<{
+    windowId: string;
+    startClient: { x: number; y: number };
+    startStage: { x: number; y: number };
+  } | null>(null);
+
+  const startPendingDrag = useCallback(
+    (windowId: string, clientX: number, clientY: number) => {
+      const startStage = toStagePoint(clientX, clientY);
+      pendingDragRef.current = { windowId, startClient: { x: clientX, y: clientY }, startStage };
+      const onMove = (ev: PointerEvent) => {
+        const pending = pendingDragRef.current;
+        if (!pending || pending.windowId !== windowId) return;
+        const dist = Math.hypot(ev.clientX - pending.startClient.x, ev.clientY - pending.startClient.y);
+        if (dist < DRAG_THRESHOLD_PX) return;
+        cleanup();
+        setDragState({ windowId, pointer: toStagePoint(ev.clientX, ev.clientY), zone: null });
+      };
+      const cleanup = () => {
+        pendingDragRef.current = null;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', cleanup);
+        window.removeEventListener('pointercancel', cleanup);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', cleanup, { once: true });
+      window.addEventListener('pointercancel', cleanup, { once: true });
+    },
+    [toStagePoint],
+  );
+
   const isDragging = dragState !== null;
   const isSeamDragging = seamDrag !== null;
   const isFrameDragging = frameDrag !== null;
@@ -901,11 +951,19 @@ export default function FractalWorkbench() {
         e.preventDefault();
         flashKey('ArrowUp');
         handleZoomOut();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        flashKey('ArrowDown');
+        handleQuickAction('frame');
+      } else if (e.key === 'Enter' && e.target === e.currentTarget) {
+        e.preventDefault();
+        flashKey('ArrowDown');
+        handleQuickAction('frame');
       } else if (/^Digit[1-3]$/.test(e.code)) {
         handleSaveOrGotoView(Number(e.code.slice(-1)), e.shiftKey);
       }
     },
-    [frameModeArmed, frameDrag, flashKey, handleZoomOut, pushCamera, handleHistoryStep, handleToggleDesktop, handleSaveOrGotoView],
+    [frameModeArmed, frameDrag, flashKey, handleZoomOut, handleQuickAction, pushCamera, handleHistoryStep, handleToggleDesktop, handleSaveOrGotoView],
   );
 
   const pinchZoomRef = useRef(pinchZoom);
@@ -1156,8 +1214,8 @@ export default function FractalWorkbench() {
                         onPointerDown={(e) => {
                           if (frameModeArmed || (e.metaKey && e.shiftKey)) return;
                           if ((e.target as HTMLElement).closest('.win-lights')) return;
-                          e.preventDefault();
-                          setDragState({ windowId: id, pointer: toStagePoint(e.clientX, e.clientY), zone: null });
+                          setState((prev) => (prev.focusedWindowId === id ? prev : { ...prev, focusedWindowId: id }));
+                          startPendingDrag(id, e.clientX, e.clientY);
                         }}
                         className="win-bar cursor-grab touch-none active:cursor-grabbing"
                       >
@@ -1194,13 +1252,15 @@ export default function FractalWorkbench() {
             pinchZoom === null &&
             activeLayout.seams.map((seam) => {
               const isHoriz = seam.orientation === 'h';
+              const beforeName = nodeLabel(state.root, seam.beforeId, activeLayout.windows);
+              const afterName = nodeLabel(state.root, seam.afterId, activeLayout.windows);
               return (
                 <div
-                  key={seam.id}
+                  key={`${seam.id}-${activePreset ?? 'custom'}`}
                   role="separator"
                   tabIndex={0}
                   aria-orientation={isHoriz ? 'vertical' : 'horizontal'}
-                  aria-label="Resize the two tiles beside this gap"
+                  aria-label={`Resize ${beforeName} and ${afterName}`}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.round(isHoriz ? (seam.rect.x / viewport.w) * 100 : (seam.rect.y / viewport.h) * 100)}
@@ -1224,7 +1284,7 @@ export default function FractalWorkbench() {
                       startRoot: structuredClone(state.root),
                     });
                   }}
-                  className={`group absolute z-30 flex touch-none items-center justify-center rounded-full ${
+                  className={`group seam-handle absolute z-30 flex touch-none items-center justify-center rounded-full ${
                     isHoriz ? 'cursor-col-resize' : 'cursor-row-resize'
                   }`}
                   style={{
@@ -1295,12 +1355,22 @@ export default function FractalWorkbench() {
         <button type="button" className="control lg:ml-4" title="⌃⌥Space, or R here" data-on={activeKey === 'r'} onClick={() => pushCamera(null, null, 'Showing everything.')}>
           Show everything
         </button>
+        <button
+          type="button"
+          className="control"
+          title="⌃⌥↓ or ⌃⌥↩, or ↓ here"
+          aria-pressed={state.cameraNodeId === state.focusedWindowId}
+          data-on={activeKey === 'ArrowDown'}
+          onClick={() => handleQuickAction('frame')}
+        >
+          {state.cameraNodeId === state.focusedWindowId ? 'Exit window zoom' : 'Zoom to window'}
+        </button>
         <button type="button" className="control" title="⌃⌥↑, or ↑ here" data-on={activeKey === 'ArrowUp'} onClick={handleZoomOut}>
           Step out
         </button>
         <button
           type="button"
-          className="control hidden sm:inline-block"
+          className="control"
           title="⌃⌥[, or [ here"
           aria-label="Camera back"
           data-on={activeKey === '['}
@@ -1311,7 +1381,7 @@ export default function FractalWorkbench() {
         </button>
         <button
           type="button"
-          className="control hidden sm:inline-block"
+          className="control"
           title="⌃⌥], or ] here"
           aria-label="Camera forward"
           data-on={activeKey === ']'}
@@ -1322,7 +1392,7 @@ export default function FractalWorkbench() {
         </button>
         <button
           type="button"
-          className="control hidden sm:inline-block"
+          className="control"
           title="⌘⇧-drag, or F here"
           aria-pressed={frameModeArmed}
           onClick={() => {
@@ -1335,14 +1405,14 @@ export default function FractalWorkbench() {
         <button type="button" className="control" title="⌃⌥D, or D here" data-on={activeKey === 'd'} onClick={handleToggleDesktop}>
           {state.desktopHidden ? 'Show Desktop' : 'Hide Desktop'}
         </button>
-        <button type="button" className="control hidden sm:inline-block" onClick={handleArrange}>
+        <button type="button" className="control" onClick={handleArrange}>
           Arrange
         </button>
         <button type="button" className="control" title="T here" aria-expanded={showTree} onClick={() => setShowTree((v) => !v)}>
           Layout tree
         </button>
 
-        <div className="hidden items-center gap-2 xl:ml-auto xl:flex">
+        <div className="flex items-center gap-2 xl:ml-auto">
           <span className="text-[0.875rem] text-[var(--text-2)]">Views</span>
           {[1, 2, 3].map((slot) => {
             const saved = Boolean(state.savedViews[slot]);

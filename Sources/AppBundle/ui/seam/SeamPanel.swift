@@ -36,10 +36,18 @@ final class SeamPanel: NSPanelHud {
 
 /// The resize cursor, the site's white pill on hover (7 x 64 pt, `#fffffff2`), and the drag
 private final class SeamView: NSView {
-    var seam: Seam? { didSet { needsDisplay = true } }
+    var seam: Seam? {
+        didSet {
+            setAccessibilityRole(.splitter)
+            setAccessibilityOrientation(seam?.orientation == .v ? .horizontal : .vertical)
+            setAccessibilityLabel("Resize adjacent tiles")
+            needsDisplay = true
+        }
+    }
     weak var workspace: Workspace?
     private var hovered = false { didSet { needsDisplay = true } }
 
+    override func isAccessibilityElement() -> Bool { true }
     override func acceptsFirstMouse(for _: NSEvent?) -> Bool { true }
 
     override func updateTrackingAreas() {

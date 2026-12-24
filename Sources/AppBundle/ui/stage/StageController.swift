@@ -402,8 +402,16 @@ final class StageController {
     private func animate(_ workspace: Workspace, to targets: [UInt32: Rect], _ motion: Int) {
         let targets = targets.filter { !untracked.contains($0.key) }
         animated[ObjectIdentifier(workspace)] = targets
-        presenter?.animate(workspace.workspaceMonitor, to: targets, duration: duration) { [weak self] in
+        let motionDuration = duration
+        presenter?.animate(workspace.workspaceMonitor, to: targets, duration: motionDuration) { [weak self] in
             self?.finish(motion)
+        }
+        // Watchdog: if a display disappears mid-animation and never invokes completion, settle instead of freezing layout
+        Task.startUnstructured { @MainActor [weak self] in
+            let watchdogSeconds = max(motionDuration, 0) + 1.0
+            try? await Task.sleep(for: .milliseconds(Int((watchdogSeconds * 1000).rounded())))
+            guard let self, phase == .animating, motionId == motion else { return }
+            finish(motion)
         }
     }
 
@@ -457,23 +465,36 @@ final class StageController {
         let minSizesBefore = cache.all
         while !waiting.isEmpty {
             var next: [Window] = []
-            var refused: [(window: Window, target: Rect, actual: Rect)] = []
+            var refusedDocked: [(window: Window, target: Rect, actual: Rect)] = []
+            var refusedFloats: [(window: Window, actual: Rect)] = []
             for window in waiting {
                 guard let target = window.lastAppliedLayoutPhysicalRect else { continue }
                 let actual = try? await window.getAxRect(.nonCancellable)
                 if let actual, actual.isClose(to: target, tolerance: Self.settleTolerance) {
-                    if !window.isFloating { cache.record(bundleId: window.app.rawAppBundleId, target: target, actual: actual) }
+                    if window.isFloating {
+                        window.floatReadBackSize = nil
+                    } else {
+                        cache.record(bundleId: window.app.rawAppBundleId, target: target, actual: actual)
+                    }
                     continue
                 }
                 next.append(window)
-                if !window.isFloating, let actual { refused.append((window, target, actual)) }
-                if window.isFloating, let actual { window.floatReadBackSize = actual.size }
+                if let actual {
+                    if window.isFloating {
+                        refusedFloats.append((window, actual))
+                    } else {
+                        refusedDocked.append((window, target, actual))
+                    }
+                }
             }
             waiting = next
             if id != transitionId { return }
             if waiting.isEmpty || ContinuousClock.now >= deadline {
-                for (window, target, actual) in refused {
+                for (window, target, actual) in refusedDocked {
                     cache.record(bundleId: window.app.rawAppBundleId, target: target, actual: actual)
+                }
+                for (window, actual) in refusedFloats {
+                    window.floatReadBackSize = actual.size
                 }
                 if cache.all != minSizesBefore { requestLayoutAfterAbort() }
                 return
@@ -509,7 +530,11 @@ final class StagePanelPresenter: StagePresenter {
     }
 
     func animate(_ monitor: any Monitor, to targets: [UInt32: Rect], duration: TimeInterval, completion: @escaping @MainActor () -> Void) {
-        panels[monitor.monitorAppKitNsScreenScreensId]?.animate(to: targets, duration: duration, completion: completion)
+        guard let panel = panels[monitor.monitorAppKitNsScreenScreensId] else {
+            completion()
+            return
+        }
+        panel.animate(to: targets, duration: duration, completion: completion)
     }
 
     func retarget(_ monitor: any Monitor, to targets: [UInt32: Rect], preview: Rect?, thumbnail: (windowId: UInt32, rect: Rect)?, duration: TimeInterval) {

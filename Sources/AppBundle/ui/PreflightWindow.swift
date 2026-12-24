@@ -8,6 +8,7 @@ public let preflightWindowId = "\(aeroSpaceAppName).preflight"
 public struct PreflightCheck: Identifiable, Equatable, Sendable {
     public enum Status: Equatable, Sendable {
         case ok
+        case optional
         case actionNeeded
     }
 
@@ -124,7 +125,7 @@ public enum PreflightEvaluator {
             detail: screenRecordingGranted
                 ? "Granted. Windows glide as live snapshots during 460 ms camera motions."
                 : "Optional. Without it, moving windows render as dominant-colour app icon tiles.",
-            status: screenRecordingGranted ? .ok : .actionNeeded,
+            status: screenRecordingGranted ? .ok : .optional,
             settingsPane: "Privacy_ScreenCapture",
         ))
 
@@ -214,6 +215,7 @@ private struct PreflightDiagnosticsView: View {
     @State private var tab: Tab = .preflight
     @State private var checks: [PreflightCheck] = []
     @State private var copiedNote: String? = nil
+    @State private var copyClearTask: Task<Void, Never>? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -226,11 +228,12 @@ private struct PreflightDiagnosticsView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Picker("", selection: $tab) {
+                Picker("View", selection: $tab) {
                     ForEach(Tab.allCases) { item in
                         Text(item.rawValue).tag(item)
                     }
                 }
+                .labelsHidden()
                 .pickerStyle(.segmented)
                 .frame(width: 210)
             }
@@ -247,6 +250,9 @@ private struct PreflightDiagnosticsView: View {
         .padding(18)
         .frame(minWidth: 560, idealWidth: 620, minHeight: 440, idealHeight: 500)
         .onAppear(perform: reloadChecks)
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            reloadChecks()
+        }
     }
 
     private var preflightBody: some View {
@@ -266,8 +272,7 @@ private struct PreflightDiagnosticsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(checks) { item in
                         HStack(alignment: .top, spacing: 10) {
-                            Image(systemName: item.status == .ok ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-                                .foregroundStyle(item.status == .ok ? Color.green : Color.orange)
+                            statusIcon(for: item.status)
                                 .font(.title3)
                                 .padding(.top, 1)
                             VStack(alignment: .leading, spacing: 3) {
@@ -279,7 +284,7 @@ private struct PreflightDiagnosticsView: View {
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                             Spacer()
-                            if item.status == .actionNeeded, let pane = item.settingsPane {
+                            if item.status != .ok, let pane = item.settingsPane {
                                 Button("Open Settings") {
                                     if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)") {
                                         NSWorkspace.shared.open(url)
@@ -361,9 +366,31 @@ private struct PreflightDiagnosticsView: View {
         )
     }
 
+    private func statusIcon(for status: PreflightCheck.Status) -> some View {
+        switch status {
+            case .ok:
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Color.green)
+                    .accessibilityLabel("OK")
+            case .optional:
+                Image(systemName: "info.circle.fill")
+                    .foregroundStyle(Color.secondary)
+                    .accessibilityLabel("Optional")
+            case .actionNeeded:
+                Image(systemName: "exclamationmark.circle.fill")
+                    .foregroundStyle(Color.orange)
+                    .accessibilityLabel("Needs attention")
+        }
+    }
+
     private func copy(_ text: String, label: String) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
         copiedNote = label
+        copyClearTask?.cancel()
+        copyClearTask = Task.startUnstructured { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            if copiedNote == label { copiedNote = nil }
+        }
     }
 }

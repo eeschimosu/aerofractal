@@ -3,10 +3,24 @@ import { COMMANDS, URL_ACTIONS, buildAllowlistedUrl, type UrlActionId } from '..
 
 const CATEGORIES = ['All', 'Camera', 'Desktop & Layout', 'Views & Finder', 'Tree & Diagnostics'] as const;
 
+function renderSummaryWithFlags(summary: string) {
+  const parts = summary.split(/(--[a-z-]+(?:\s+<[^>]+>)?)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('--') ? (
+      <code key={idx} className="whitespace-nowrap">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default function CommandExplorer() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
-  const [copied, setCopied] = useState<string | null>(null);
+  const [copyState, setCopyState] = useState<{ text: string; ok: boolean } | null>(null);
+  const [liveMsg, setLiveMsg] = useState('');
   const [urlAction, setUrlAction] = useState<UrlActionId>('view');
   const [viewSlot, setViewSlot] = useState<number>(1);
   const copyTimerRef = useRef<number | null>(null);
@@ -37,19 +51,30 @@ export default function CommandExplorer() {
     });
   }, [query, category]);
 
-  const copyText = async (text: string) => {
-    try {
-      if (!navigator.clipboard?.writeText) return;
-      await navigator.clipboard.writeText(text);
-      setCopied(text);
+  const copyText = async (text: string, label: string) => {
+    const scheduleClear = () => {
       if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => {
         copyTimerRef.current = null;
-        setCopied((prev) => (prev === text ? null : prev));
+        setCopyState((prev) => (prev?.text === text ? null : prev));
       }, 1800);
+    };
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(text);
+      setCopyState({ text, ok: true });
+      setLiveMsg(`Copied ${label} to clipboard.`);
+      scheduleClear();
     } catch {
-      // Clipboard write unavailable or denied; do not show false "Copied" state
+      setCopyState({ text, ok: false });
+      setLiveMsg(`Could not copy ${label} to clipboard.`);
+      scheduleClear();
     }
+  };
+
+  const copyLabel = (text: string) => {
+    if (copyState?.text !== text) return 'Copy';
+    return copyState.ok ? 'Copied' : 'Couldn’t copy';
   };
 
   return (
@@ -148,20 +173,29 @@ export default function CommandExplorer() {
                   </td>
                   <td className="sm:px-6 sm:py-4 sm:align-top whitespace-nowrap">
                     {cmd.chord ? (
-                      <span className="kbd-key">{cmd.chord}</span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {cmd.chord.split(' / ').map((key) => (
+                          <span key={key} className="kbd-key">
+                            {key}
+                          </span>
+                        ))}
+                      </div>
                     ) : (
                       <span className="font-mono text-[0.8125rem] text-[var(--text-3)]">No shortcut</span>
                     )}
                   </td>
-                  <td className="max-w-[46ch] sm:px-6 sm:py-4 sm:align-top text-[0.9375rem] text-[var(--text-2)]">{cmd.summary}</td>
+                  <td className="max-w-[46ch] sm:px-6 sm:py-4 sm:align-top text-[0.9375rem] text-[var(--text-2)]">
+                    {renderSummaryWithFlags(cmd.summary)}
+                  </td>
                   <td className="sm:px-6 sm:py-4 sm:align-top sm:text-right whitespace-nowrap">
                     <button
                       type="button"
-                      onClick={() => void copyText(cmd.example)}
+                      onClick={() => void copyText(cmd.example, cmd.name)}
                       className="control"
-                      aria-label={`Copy ${cmd.name}`}
+                      title={`Copy ${cmd.example}`}
                     >
-                      {copied === cmd.example ? 'Copied' : 'Copy'}
+                      {copyLabel(cmd.example)}
+                      <span className="sr-only"> {cmd.name}</span>
                     </button>
                   </td>
                 </tr>
@@ -178,45 +212,81 @@ export default function CommandExplorer() {
           Pick an action and copy the command into Raycast, Stream Deck, Shortcuts or a shell alias.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <select
-            aria-label="Select URL action"
-            value={urlAction}
-            onChange={(e) => setUrlAction(e.target.value as UrlActionId)}
-            className="min-h-[44px] rounded-[11px] border border-[var(--line-2)] bg-[var(--surface)] px-3 text-[1rem] text-[var(--text)]"
-          >
-            {URL_ACTIONS.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.label}
-              </option>
-            ))}
-          </select>
-
-          {urlAction === 'view' && (
+          <div className="relative">
             <select
-              aria-label="Select saved view slot"
-              value={viewSlot}
-              onChange={(e) => setViewSlot(Number(e.target.value))}
-              className="min-h-[44px] rounded-[11px] border border-[var(--line-2)] bg-[var(--surface)] px-3 text-[1rem] text-[var(--text)]"
+              aria-label="Select URL action"
+              value={urlAction}
+              onChange={(e) => setUrlAction(e.target.value as UrlActionId)}
+              className="min-h-[44px] w-full appearance-none rounded-[11px] border border-[var(--line-2)] bg-[var(--surface)] pl-3.5 pr-10 text-[1rem] text-[var(--text)]"
             >
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((slot) => (
-                <option key={slot} value={slot}>
-                  Slot {slot}
+              {URL_ACTIONS.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.label}
                 </option>
               ))}
             </select>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[var(--text-2)]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </div>
+
+          {urlAction === 'view' && (
+            <div className="relative">
+              <select
+                aria-label="Select saved view slot"
+                value={viewSlot}
+                onChange={(e) => setViewSlot(Number(e.target.value))}
+                className="min-h-[44px] w-full appearance-none rounded-[11px] border border-[var(--line-2)] bg-[var(--surface)] pl-3.5 pr-10 text-[1rem] text-[var(--text)]"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((slot) => (
+                  <option key={slot} value={slot}>
+                    Slot {slot}
+                  </option>
+                ))}
+              </select>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-[var(--text-2)]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </div>
           )}
 
-          <div className="flex flex-1 items-center justify-between gap-3 rounded-[11px] bg-[var(--surface-2)] py-1 pr-1 pl-4 min-w-0">
-            <code className="truncate">{builtCommand}</code>
+          <div className="flex flex-1 items-center justify-between gap-3 rounded-[11px] bg-[var(--surface-2)] py-1.5 pr-1.5 pl-4 min-w-0">
+            <code className="break-all sm:truncate">{builtCommand}</code>
             <button
               type="button"
-              onClick={() => void copyText(builtCommand)}
+              onClick={() => void copyText(builtCommand, 'URL command')}
               className="control"
             >
-              {copied === builtCommand ? 'Copied' : 'Copy'}
+              {copyLabel(builtCommand)}
             </button>
           </div>
         </div>
+      </div>
+
+      <div role="status" aria-live="polite" className="sr-only">
+        {liveMsg}
       </div>
     </div>
   );

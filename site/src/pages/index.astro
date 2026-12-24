@@ -7,7 +7,8 @@ import Wallpaper from '../components/Wallpaper';
 import { COMPARISON, RELEASE, SHORTCUTS } from '../content';
 import { createInitialWindows } from '../engine/fractalLayout';
 
-const [arc, ghostty, finder, notes] = createInitialWindows().map((w) => w.accent);
+const [arc, _ghosttyRaw, finder, notes] = createInitialWindows().map((w) => w.accent);
+const ghostty = 'var(--ghostty-accent)';
 
 const MENU_CAMERA = [
   ['Show Everything', '⌃⌥Space'],
@@ -39,7 +40,7 @@ const CHECKS = [
       </p>
       <div class="flex shrink-0 items-center gap-4">
         <a href="#install" class="btn">How to get it</a>
-        <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later.<br />Not public yet.</span>
+        <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later. Source is public.<br />Signed download coming soon.</span>
       </div>
     </div>
     <FractalWorkbench client:load />
@@ -157,6 +158,34 @@ const CHECKS = [
       </article>
 
       <article class="panel tile-f">
+        <div class="tile-figure">
+          <LayoutFigure label="Nine saved view slots with view 1 highlighted" tiles={[]}>
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((slot) => {
+              const col = slot % 3;
+              const row = Math.floor(slot / 3);
+              const x = 14 + col * 46;
+              const y = 8 + row * 29;
+              const active = slot === 0;
+              return (
+                <g>
+                  <rect
+                    x={x}
+                    y={y}
+                    width="40"
+                    height="24"
+                    rx="3.5"
+                    fill={active ? 'var(--action-wash)' : 'var(--win)'}
+                    stroke={active ? 'var(--camera)' : 'var(--win-edge)'}
+                    stroke-width={active ? '1.6' : '0.6'}
+                  />
+                  <rect x={x + 4} y={y + 4} width="12" height="16" rx="1.5" fill={active ? arc : 'var(--win-fill)'} opacity={active ? '0.85' : '1'} />
+                  <rect x={x + 19} y={y + 4} width="17" height="7" rx="1.5" fill={active ? notes : 'var(--win-fill)'} opacity={active ? '0.85' : '1'} />
+                  <rect x={x + 19} y={y + 13} width="17" height="7" rx="1.5" fill={active ? finder : 'var(--win-fill)'} opacity={active ? '0.85' : '1'} />
+                </g>
+              );
+            })}
+          </LayoutFigure>
+        </div>
         <div class="tile-text">
           <h3>Come back to the same place</h3>
           <p>
@@ -180,7 +209,12 @@ const CHECKS = [
       <Wallpaper />
       <div class="mac-menubar" aria-hidden="true">
         <span class="font-bold">aerofractal</span>
-        <span class="rounded-[5px] bg-[var(--action)] px-2 py-0.5 text-[var(--action-ink)]">Arc + 1</span>
+        <span class="inline-flex items-center rounded-[5px] bg-[var(--action)] px-1.5 py-1 text-[var(--action-ink)]">
+          <svg viewBox="0 0 18 12" width="16" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <rect x="1" y="1" width="16" height="10" rx="2" />
+            <path d="M6.5 1v10M11.5 1v10" />
+          </svg>
+        </span>
       </div>
       <div class="native-stage" aria-hidden="true">
         <div class="win native-setup" data-float="true">
@@ -252,7 +286,7 @@ const CHECKS = [
   <section class="wrap pt-24 sm:pt-32">
     <h2>How it compares</h2>
     <div class="panel mt-8 overflow-x-auto" tabindex="0" role="region" aria-label="Comparison table">
-      <table class="w-full min-w-[680px] border-collapse text-left text-[1rem] leading-snug">
+      <table class="compare-table w-full min-w-[680px] border-collapse text-left text-[1rem] leading-snug">
         <thead>
           <tr class="text-[var(--text-2)]">
             <td class="px-5 py-4"></td>
@@ -265,9 +299,9 @@ const CHECKS = [
           {COMPARISON.map((row) => (
             <tr class="border-t border-[var(--line)]">
               <th scope="row" class="px-5 py-4 font-semibold">{row.capability}</th>
-              <td class="bg-[var(--action-wash)] px-5 py-4 text-[var(--text)]">{row.aerofractal}</td>
-              <td class="px-5 py-4 text-[var(--text-2)]">{row.snap}</td>
-              <td class="px-5 py-4 text-[var(--text-2)]">{row.tiler}</td>
+              <td data-label="aerofractal" class="bg-[var(--action-wash)] px-5 py-4 text-[var(--text)]">{row.aerofractal}</td>
+              <td data-label="Snapping tools" class="px-5 py-4 text-[var(--text-2)]">{row.snap}</td>
+              <td data-label="Tiling managers" class="px-5 py-4 text-[var(--text-2)]">{row.tiler}</td>
             </tr>
           ))}
         </tbody>
@@ -281,11 +315,14 @@ const CHECKS = [
   <section id="install" class="wrap pt-24 pb-24 sm:pt-32 sm:pb-32">
     <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="min-w-0">
-        <h2>Version {RELEASE.version.slice(0, 3)} is built. The download isn’t public yet.</h2>
+        <h2>Source is public. Signed download coming soon.</h2>
         <p class="mt-5 max-w-[56ch]">
-          The app is signed, notarized by Apple, and runs on Apple silicon and Intel. The download will be linked here when it opens. Until then, the playground at the top follows the same layout rules in your browser.
+          aerofractal {RELEASE.version.slice(0, 3)} is MIT open source and runs on Apple silicon and Intel (macOS 14+). The signed, notarized universal DMG will be linked here on release; until then, build it from source or test every layout rule in the playground above.
         </p>
-        <p class="mt-6"><a href="/guide" class="btn">Read the setup guide</a></p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="https://github.com/eeschimosu/aerofractal" class="btn">View on GitHub</a>
+          <a href="/guide" class="control inline-flex min-h-[46px] items-center px-5 no-underline">Read the setup guide</a>
+        </div>
       </div>
 
       <div class="min-w-0">
@@ -306,8 +343,8 @@ const CHECKS = [
             <dd class="m-0"><button type="button" class="control" data-copy-text={RELEASE.sha256}>Copy</button></dd>
           </div>
         </dl>
-        <h3 class="mt-9">If you have access to the repository</h3>
-        <pre class="code-block mt-4"><code>git clone git@github.com:eeschimosu/aerofractal.git
+        <h3 class="mt-9">Build it from source</h3>
+        <pre class="code-block mt-4"><code>git clone https://github.com/eeschimosu/aerofractal.git
 cd aerofractal
 ./build-debug.sh
 swift test</code></pre>
@@ -378,23 +415,10 @@ swift test</code></pre>
     .tile-f { grid-area: f; }
 
     .tile-b .tile-figure,
-    .tile-e .tile-figure { height: 250px; flex: none; }
+    .tile-e .tile-figure,
+    .tile-f .tile-figure { height: 250px; flex: none; }
     .tile-c .tile-figure,
     .tile-d .tile-figure { height: 190px; flex: none; }
-
-    .tile-f .tile-text {
-      padding: 36px 40px;
-    }
-
-    .tile-f h3 {
-      font-size: 1.75rem;
-    }
-
-    .tile-f p {
-      margin-top: 0.9rem;
-      font-size: 1.0625rem;
-      line-height: 1.75;
-    }
   }
 
   .native-stage {

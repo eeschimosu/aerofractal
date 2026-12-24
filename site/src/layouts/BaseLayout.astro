@@ -15,9 +15,10 @@ const canonicalUrl = new URL(currentPath, siteOrigin).toString();
 const ogImage = new URL('/og-image.png', siteOrigin).toString();
 
 const NAV = [
-  { href: '/#workbench', label: 'Playground', path: '/' },
-  { href: '/guide', label: 'Guide', path: '/guide' },
-  { href: '/commands', label: 'Commands', path: '/commands' },
+  { href: '/#workbench', label: 'Playground', path: '/', external: false },
+  { href: '/guide', label: 'Guide', path: '/guide', external: false },
+  { href: '/commands', label: 'Commands', path: '/commands', external: false },
+  { href: 'https://github.com/eeschimosu/aerofractal', label: 'GitHub', path: '', external: true },
 ];
 
 const structuredData = {
@@ -105,18 +106,18 @@ const structuredData = {
   <body>
     <a href="#main" class="skip">Skip to content</a>
     <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--ground)]">
-      <div class="wrap flex h-16 items-center justify-between gap-3">
-        <a href="/" class="flex shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline">
+      <div class="wrap flex h-16 items-center justify-between gap-1.5 sm:gap-3">
+        <a href="/" class="flex shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline" aria-label="aerofractal home">
           <img src="/favicon.svg" alt="" width="28" height="28" class="app-mark" />
-          aerofractal
+          <span class="brand-name">aerofractal</span>
         </a>
 
-        <div class="flex items-center gap-1 sm:gap-2">
+        <div class="flex items-center gap-0.5 sm:gap-2">
           <nav aria-label="Primary" class="flex items-center">
             {NAV.map((item) => (
               <a
                 href={item.href}
-                aria-current={currentPath === item.path && item.path !== '/' ? 'page' : undefined}
+                aria-current={!item.external && currentPath === item.path && item.path !== '/' ? 'page' : undefined}
                 class:list={['nav-link', item.path === '/' && 'nav-play']}
               >
                 {item.label}
@@ -147,12 +148,14 @@ const structuredData = {
           <a href="/guide">Guide</a>
           <a href="/commands">Commands</a>
           <a href="/privacy">Privacy</a>
+          <a href="https://github.com/eeschimosu/aerofractal">GitHub</a>
           <a href="/openapi.json">OpenAPI</a>
           <a href="/llms.txt">llms.txt</a>
           <a href="https://github.com/nikitabobko/AeroSpace">Built on AeroSpace</a>
         </nav>
       </div>
     </footer>
+    <div id="live-status" role="status" aria-live="polite" class="sr-only"></div>
 
     <style>
       .skip {
@@ -185,6 +188,23 @@ const structuredData = {
       @media (max-width: 639px) {
         .nav-play {
           display: none;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .nav-link {
+          padding-inline: 0.42rem;
+          font-size: 0.9375rem;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .brand-name {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
         }
       }
 
@@ -262,13 +282,24 @@ const structuredData = {
         if (e.key === 'theme') setTheme(e.newValue);
       });
 
+      const liveStatus = document.getElementById('live-status');
+      const announce = (msg: string) => {
+        if (!liveStatus) return;
+        liveStatus.textContent = '';
+        requestAnimationFrame(() => {
+          liveStatus.textContent = msg;
+        });
+      };
+
       const copyWithFeedback = (btn: HTMLButtonElement, text: string) => {
         btn.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(text);
             btn.textContent = 'Copied';
+            announce('Copied to clipboard');
           } catch {
             btn.textContent = 'Couldn’t copy';
+            announce('Could not copy to clipboard');
           }
           window.setTimeout(() => {
             btn.textContent = 'Copy';
@@ -282,13 +313,15 @@ const structuredData = {
 
       // The button sits beside the block, not in it, so a long line can scroll without passing under the button
       document.querySelectorAll<HTMLPreElement>('main pre.code-block:not(#workbench pre)').forEach((pre) => {
+        if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
+        if (!pre.hasAttribute('role')) pre.setAttribute('role', 'region');
+        if (!pre.hasAttribute('aria-label')) pre.setAttribute('aria-label', 'Code example');
         const row = document.createElement('div');
         row.className = 'mt-2 flex justify-end';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'control';
         btn.textContent = 'Copy';
-        btn.setAttribute('aria-label', 'Copy this code');
         copyWithFeedback(btn, (pre.textContent ?? '').trim());
         row.append(btn);
         pre.after(row);

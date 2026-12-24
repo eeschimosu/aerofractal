@@ -53,6 +53,7 @@ func resizeWithMouse(_ window: Window) async throws {
         case .unbound: return
         case .desktop:
             window.placeFloat(at: try await window.getAxRect(.cancellable))
+            currentlyManipulatedWithMouseWindowId = window.windowId
         case .macosMinimizedWindowsContainer, .macosFullscreenWindowsContainer,
              .macosPopupWindowsContainer, .macosHiddenAppsWindowsContainer:
             return // Nothing to do for unconventional windows
@@ -79,19 +80,27 @@ func resizeWithMouse(_ window: Window) async throws {
                 (.up, lastAppliedLayoutRect.minY - rect.minY, uParent, uOwnIndex.map { $0 - 1 }),
                 (.right, rect.maxX - lastAppliedLayoutRect.maxX, rParent, rOwnIndex.map { $0 + 1 }),
             ]
-            for (side, diff, parent, siblingIndex) in table {
+            for (side, rawDiff, parent, siblingIndex) in table {
                 // 5 pixels should be enough to fight with accumulated floating precision error
-                guard let parent, let siblingIndex, parent.children.indices.contains(siblingIndex), abs(diff) > 5 else { continue }
+                guard let parent, let siblingIndex, parent.children.indices.contains(siblingIndex), abs(rawDiff) > 5 else { continue }
                 let orientation = parent.orientation
-                window.parentsWithSelf.lazy
+                let chain = window.parentsWithSelf
                     .prefix(while: { $0 != parent })
                     .filter {
-                        let parent = $0.parent as? TilingContainer
-                        return parent?.orientation == orientation && parent?.layout == .tiles
+                        let p = $0.parent as? TilingContainer
+                        return p?.orientation == orientation && p?.layout == .tiles
                     }
-                    .forEach { $0.setWeight(orientation, $0.getWeightBeforeResize(orientation) + diff) }
                 let sibling = parent.children[siblingIndex]
-                sibling.setWeight(orientation, sibling.getWeightBeforeResize(orientation) - diff)
+                let siblingBefore = sibling.getWeightBeforeResize(orientation)
+                let siblingFloor = min(SeamDrag.minLength, siblingBefore)
+                let maxGrow = max(0, siblingBefore - siblingFloor)
+                let maxShrink = chain.map { node in
+                    let before = node.getWeightBeforeResize(orientation)
+                    return max(0, before - min(SeamDrag.minLength, before))
+                }.min() ?? 0
+                let diff = min(max(rawDiff, -maxShrink), maxGrow)
+                chain.forEach { $0.setWeight(orientation, $0.getWeightBeforeResize(orientation) + diff) }
+                sibling.setWeight(orientation, siblingBefore - diff)
                 dockLog.notice("resize \(window.windowId): \(side.rawValue, privacy: .public) edge \(Int(diff)) pt, adjacent sibling gives it")
             }
             currentlyManipulatedWithMouseWindowId = window.windowId

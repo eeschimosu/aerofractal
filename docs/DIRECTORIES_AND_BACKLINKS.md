@@ -171,7 +171,7 @@
 
 ## 8. Draft PR for `awesome-macos` (e.g., `jaywcjlove/awesome-mac` / `iCHAIT/awesome-macOS`)
 
-*Draft only — do not open an external PR until `v0.5.0` release binaries are published and Eduard gives the go.*
+*Draft only — do not open an external PR until `v0.5.0` release binaries are published.*
 
 **PR Title:**
 `Add aerofractal under Window Management`
@@ -192,7 +192,7 @@
 
 ## 9. Draft Post for AeroSpace Ecosystem Discussions (`nikitabobko/AeroSpace` Discussions — Show and Tell)
 
-*Draft only — respectful downstream community share. Never post without Eduard's approval.*
+*Draft only — respectful downstream community share for release day.*
 
 **Title:**
 `aerofractal: a mouse-first spatial Desktop & zooming camera fork of AeroSpace (MIT)`
@@ -222,4 +222,4 @@
 - [ ] `https://aerofractal.iglustar.io` homepage updated with the live DMG download link & Homebrew Cask install snippet.
 - [ ] `https://aerofractal.iglustar.io/privacy`, `/guide`, `/commands`, `/llms.txt`, `/openapi.json`, and `/.well-known/mcp.json` all return HTTP `200`.
 - [ ] 45–60 s crisp 60 fps silent macOS screen recording captured on real windows for Show HN / X / `r/macapps`.
-- [ ] External submissions executed only after Eduard's explicit go.
+- [ ] Final review completed before external submissions.

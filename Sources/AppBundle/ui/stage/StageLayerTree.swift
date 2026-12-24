@@ -109,6 +109,8 @@ final class StageLayerTree {
         root.masksToBounds = true
         backdrop.contentsGravity = .resizeAspectFill
         preview.backgroundColor = NSColor.white.withAlphaComponent(0.12).cgColor
+        preview.borderWidth = 2
+        preview.borderColor = NSColor.controlAccentColor.cgColor
         preview.cornerRadius = 10
         preview.masksToBounds = true
         preview.backgroundFilters = CIFilter(name: "CIGaussianBlur", parameters: [kCIInputRadiusKey: 24]).map { [$0] }
@@ -148,6 +150,7 @@ final class StageLayerTree {
             layer.frame = local
             layer.contentsGravity = .resize
             layer.contentsScale = scale
+            layer.cornerRadius = CollapsedPanel.cornerRadius
             layer.masksToBounds = true
             var strip: CALayer? = nil
             if case .active(let tabs) = role {
@@ -156,7 +159,7 @@ final class StageLayerTree {
                 strip = stripLayer(tabs, width: local.width, above: local.height, scale: scale, icon: appIcon)
             }
             let iconImage = appIcon(tile.bundleId)
-            layer.backgroundColor = StageSupport.tileColor(for: tile.bundleId, icon: iconImage, fallbackKey: String(tile.windowId)).cgColor
+            layer.backgroundColor = StageSupport.tileColor(for: tile.bundleId, icon: iconImage, fallbackKey: String(tile.windowId), alpha: 1).cgColor
 
             let icon = CALayer()
             icon.bounds = CGRect(x: 0, y: 0, width: Self.iconSize, height: Self.iconSize)
@@ -182,6 +185,10 @@ final class StageLayerTree {
         CATransaction.setDisableActions(true)
         layers.tile.contents = image
         layers.icon.isHidden = image != nil
+        if image != nil {
+            layers.tile.backgroundColor = nil
+            layers.tile.cornerRadius = 0
+        }
         CATransaction.commit()
         return true
     }
@@ -240,6 +247,32 @@ final class StageLayerTree {
         }
     }
 
+    /// Reduce Motion path: places tiles directly at their targets and plays a brief opacity cross-fade instead of springing
+    func crossFade(to targets: [UInt32: Rect], duration: TimeInterval) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        for (id, rect) in targets {
+            guard let layers = tileLayers[id] else { continue }
+            let target = StageSupport.localFrame(rect, in: frame)
+            layers.tile.removeAllAnimations()
+            layers.icon.removeAllAnimations()
+            layers.tile.frame = target
+            layers.icon.position = CGPoint(x: target.width / 2, y: target.height / 2)
+            if let strip = layers.strip {
+                strip.removeAllAnimations()
+                strip.frame = Self.stripFrame(width: target.width, above: target.height)
+            }
+            let fade = CABasicAnimation(keyPath: "opacity")
+            fade.fromValue = 0.65
+            fade.toValue = 1.0
+            fade.duration = duration
+            layers.tile.opacity = 1
+            layers.tile.add(fade, forKey: "opacity")
+            motions[id] = nil
+        }
+        CATransaction.commit()
+    }
+
     /// Puts a tile at `rect` at once, on top of every other tile and the preview: the dragged window's thumbnail
     func place(_ windowId: UInt32, at rect: Rect) {
         guard let layers = tileLayers[windowId] else { return }
@@ -267,6 +300,7 @@ final class StageLayerTree {
             preview.removeFromSuperlayer()
             return
         }
+        preview.borderColor = NSColor.controlAccentColor.cgColor
         preview.frame = StageSupport.localFrame(rect, in: frame)
         if let windowId, let tile = tileLayers[windowId]?.tile, tile.superlayer === root {
             root.insertSublayer(preview, below: tile)
@@ -312,6 +346,22 @@ final class StageLayerTree {
             title.foregroundColor = ink.withAlphaComponent(index == tabs.activeIndex ? 0.9 : 0.65).cgColor
             tab.addSublayer(title)
             strip.addSublayer(tab)
+        }
+        let controls: [(String, CGRect, NSColor)] = [
+            ("circle.fill", layout.toggleDock, .systemGreen),
+            ("minus", layout.minimizeAll, ink.withAlphaComponent(0.6)),
+            ("xmark", layout.closeAll, ink.withAlphaComponent(0.6)),
+        ]
+        for (symbolName, rect, color) in controls {
+            let palette = NSImage.SymbolConfiguration(paletteColors: [color])
+            guard let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: nil)?.withSymbolConfiguration(palette) else { continue }
+            let side: CGFloat = 11
+            let controlLayer = CALayer()
+            controlLayer.frame = CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side)
+            controlLayer.contents = image
+            controlLayer.contentsGravity = .resizeAspect
+            controlLayer.contentsScale = scale
+            strip.addSublayer(controlLayer)
         }
         return strip
     }

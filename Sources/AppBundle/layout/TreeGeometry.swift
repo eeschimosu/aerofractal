@@ -140,12 +140,23 @@ struct TreeGeometry {
         var point = point
         var virtualPoint = virtual.topLeftCorner
 
-        guard let delta = ((orientation == .h ? width : height) - CGFloat(children.sumOfDouble { $0.weight }))
+        let available = orientation == .h ? width : height
+        guard let delta = (available - CGFloat(children.sumOfDouble { $0.weight }))
             .div(children.count) else { return }
+
+        let additiveWeights = children.map { $0.weight + delta }
+        let resolvedWeights: [CGFloat]
+        if available > 0, additiveWeights.contains(where: { $0 <= 0 }) {
+            let positive = children.map { max($0.weight, 1) }
+            let sum = positive.reduce(0, +)
+            resolvedWeights = positive.map { available * ($0 / sum) }
+        } else {
+            resolvedWeights = additiveWeights
+        }
 
         let lastIndex = children.indices.last
         for (i, child) in children.enumerated() {
-            let weight = child.weight + delta
+            let weight = resolvedWeights[i]
             setWeight(child, weight)
             let rawGap = innerGaps.get(orientation).toDouble()
             // Gaps. Consider 4 cases:

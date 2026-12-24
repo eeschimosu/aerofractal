@@ -100,7 +100,29 @@ private let outerParser: [String: any ParserProtocol<Gaps.Outer>] = [
 ]
 
 private func parseIntDynamicValue(_ raw: OrderedJson, _ backtrace: ConfigBacktrace, _ c: inout ConfigParserContext) -> DynamicConfigValue<Int> {
-    parseDynamicValue(raw, ofType: Int.self, 0, backtrace, &c)
+    let parsed = parseDynamicValue(raw, ofType: Int.self, 0, backtrace, &c)
+    switch parsed {
+        case .constant(let value) where value < 0:
+            c.errors.append(.init(backtrace, "Gap value must be non-negative, got \(value)"))
+            return .constant(0)
+        case .perMonitor(let cases, let defaultValue):
+            var sanitizedCases: [PerMonitorValue<Int>] = []
+            for item in cases {
+                if item.value < 0 {
+                    c.errors.append(.init(backtrace, "Gap value must be non-negative, got \(item.value)"))
+                    sanitizedCases.append(PerMonitorValue(description: item.description, value: 0))
+                } else {
+                    sanitizedCases.append(item)
+                }
+            }
+            if defaultValue < 0 {
+                c.errors.append(.init(backtrace, "Gap default value must be non-negative, got \(defaultValue)"))
+                return .perMonitor(sanitizedCases, default: 0)
+            }
+            return .perMonitor(sanitizedCases, default: defaultValue)
+        default:
+            return parsed
+    }
 }
 
 func parseGaps(_ raw: OrderedJson, _ backtrace: ConfigBacktrace, _ c: inout ConfigParserContext) -> Gaps {

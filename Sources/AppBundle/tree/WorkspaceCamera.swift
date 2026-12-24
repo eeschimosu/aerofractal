@@ -7,10 +7,14 @@ extension Workspace {
     /// tab of every group the camera shows and collapsed windows (plan v0.5). Under a rect camera the windows laid out
     /// wholly off the screen; one partly on screen keeps its frame, which macOS accepts
     @MainActor var windowsToPark: [Window] {
+        windowsToPark(using: nil)
+    }
+
+    @MainActor func windowsToPark(using precomputedGeometry: TreeGeometry?) -> [Window] {
         let hiddenFloats = children.lazy.compactMap { $0 as? Desktop }.first?.floatWindowsRecursive ?? []
         let behindTabs = cameraNode.parkedTabWindowsRecursive
         // Compute layout geometry once for both collapse evaluation and rect-camera off-screen filtering
-        let geometry: TreeGeometry? = (cameraRect != nil || cameraNode is TilingContainer) ? layoutGeometry : nil
+        let geometry: TreeGeometry? = precomputedGeometry ?? ((cameraRect != nil || cameraNode is TilingContainer) ? layoutGeometry : nil)
         // A tab behind the active one inside a collapsed group is both a parked tab and a collapsed window
         let behindTabSet = behindTabs.toSet()
         let collapsed = geometry.map { collapsedWindows(using: $0) } ?? []
@@ -54,11 +58,12 @@ extension Workspace {
         return true
     }
 
-    @MainActor func widenCamera(toInclude window: Window) {
+    @MainActor func widenCamera(toInclude window: Window, uncollapse: Bool = true) {
         guard window.nodeWorkspace === self else { return }
         // Focusing a collapsed window from outside (e.g. Cmd-Tab or the Dock) must bring it on screen rather than
-        // leaving it parked under an icon tile and swallowing keystrokes (v0.5 gap)
-        if collapsedWindows.contains(window) {
+        // leaving it parked under an icon tile and swallowing keystrokes (v0.5 gap). Skipped during validateCamera
+        // so zooming out past a collapsed window does not snap straight back into it.
+        if uncollapse && collapsedWindows.contains(window) {
             let target: TreeNode = window.tabGroup ?? window
             if cameraNode !== target {
                 _ = changeCameraWithHistory {
@@ -92,7 +97,7 @@ extension Workspace {
             }
             let focus = focus
             if focus.workspace === self, let window = focus.windowOrNil {
-                widenCamera(toInclude: window)
+                widenCamera(toInclude: window, uncollapse: false)
             }
             return
         }
@@ -104,7 +109,7 @@ extension Workspace {
         }
         let focus = focus
         if focus.workspace === self, let window = focus.windowOrNil {
-            widenCamera(toInclude: window)
+            widenCamera(toInclude: window, uncollapse: false)
         }
     }
 }

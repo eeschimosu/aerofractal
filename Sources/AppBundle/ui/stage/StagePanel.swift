@@ -7,10 +7,12 @@ import QuartzCore
 /// never key, and clicks pass through so a native title-bar drag continues underneath
 final class StagePanel: NSPanel {
     static let fadeDuration: TimeInterval = 0.09
+    static let reducedMotionDuration: TimeInterval = 0.12
     static let stageLevel = NSWindow.Level(rawValue: NSWindow.Level.screenSaver.rawValue - 1)
 
     let tree: StageLayerTree
     private let after: (TimeInterval, @escaping @MainActor () -> Void) -> Void
+    private let reduceMotion: @MainActor () -> Bool
     /// Bumped by every show/animate/fade so a superseded completion never fires
     private var generation = 0
 
@@ -20,9 +22,11 @@ final class StagePanel: NSPanel {
         after: @escaping (TimeInterval, @escaping @MainActor () -> Void) -> Void = { delay, body in
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { MainActor.assumeIsolated { body() } }
         },
+        reduceMotion: @escaping @MainActor () -> Bool = { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion },
     ) {
         self.tree = tree
         self.after = after
+        self.reduceMotion = reduceMotion
         super.init(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         level = Self.stageLevel
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
@@ -56,6 +60,14 @@ final class StagePanel: NSPanel {
     func animate(to targets: [UInt32: Rect], duration: TimeInterval = StageSpring.defaultDuration, completion: @escaping @MainActor () -> Void = {}) {
         generation += 1
         let current = generation
+        if reduceMotion() {
+            let effective = min(duration, Self.reducedMotionDuration)
+            tree.crossFade(to: targets, duration: effective)
+            after(effective) { [weak self] in
+                if self?.generation == current { completion() }
+            }
+            return
+        }
         tree.animate(to: targets, duration: duration)
         after(duration) { [weak self] in
             if self?.generation == current { completion() }

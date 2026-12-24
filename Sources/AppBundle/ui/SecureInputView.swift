@@ -47,32 +47,35 @@ struct SecureInputView: View {
     @State var isMinimized: Bool = true
 
     var body: some View {
-        ZStack(alignment: .center) {
-            Rectangle()
-                .fill(.regularMaterial)
-            if isMinimized {
-                Image(systemName: "lock.shield.fill")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .padding(6)
-            } else {
-                Text("\(aeroSpaceAppName) cannot respond to keyboard shortcuts while **Secure Input** is active. **Secure Input** is a macOS security feature that prevents applications from reading keyboard events.")
-                    .font(.title3)
-                    .padding(10)
-            }
-        }
-        .foregroundStyle(.primary)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .onTapGesture {
+        Button {
             if !isMinimized {
                 SecureInputPanel.shared.refresh()
             }
             isMinimized.toggle()
             SecureInputPanel.shared.updateFrame(isMinimized: isMinimized)
+        } label: {
+            ZStack(alignment: .center) {
+                Rectangle()
+                    .fill(.regularMaterial)
+                if isMinimized {
+                    Image(systemName: "lock.shield.fill")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .padding(6)
+                } else {
+                    Text("\(aeroSpaceAppName) cannot respond to keyboard shortcuts while **Secure Input** is active. **Secure Input** is a macOS security feature that prevents applications from reading keyboard events.")
+                        .font(.title3)
+                        .padding(10)
+                }
+            }
+            .foregroundStyle(.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .frame(
+                width: isMinimized ? iconSize.width : textSize.width,
+                height: isMinimized ? iconSize.height : textSize.height,
+            )
         }
-        .frame(
-            width: isMinimized ? iconSize.width : textSize.width,
-            height: isMinimized ? iconSize.height : textSize.height,
-        )
+        .buttonStyle(.plain)
+        .accessibilityLabel(isMinimized ? "Secure Input active, expand details" : "Secure Input active, collapse details")
     }
 }

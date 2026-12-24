@@ -121,12 +121,28 @@
 .win[data-focused="true"] {
   box-shadow:
     0 0 0 2.5px var(--camera),
+    0 0 0 3.75px rgba(255, 255, 255, 0.9),
     var(--win-shadow);
 }
 
 .win[data-focused="true"][data-float="true"] {
   box-shadow:
     0 0 0 2.5px var(--camera),
+    0 0 0 3.75px rgba(255, 255, 255, 0.9),
+    var(--float-shadow);
+}
+
+:root[data-theme="dark"] .win[data-focused="true"] {
+  box-shadow:
+    0 0 0 2.5px var(--camera),
+    0 0 0 3.75px rgba(17, 26, 43, 0.85),
+    var(--win-shadow);
+}
+
+:root[data-theme="dark"] .win[data-focused="true"][data-float="true"] {
+  box-shadow:
+    0 0 0 2.5px var(--camera),
+    0 0 0 3.75px rgba(17, 26, 43, 0.85),
     var(--float-shadow);
 }
 
@@ -466,8 +482,25 @@
     opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes seam-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.seam-handle {
+  animation: seam-reveal 160ms ease 420ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage-move {
     transition: none;
+  }
+
+  .seam-handle {
+    animation: none;
   }
 }

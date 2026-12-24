@@ -77,7 +77,7 @@ cat .release/SHA256SUMS.txt
 
 Tag only from a clean, verified `main` commit:
 
-```bash
+````bash
 git tag -a "v${VERSION}" -m "aerofractal v${VERSION}"
 git push origin "v${VERSION}"
 
@@ -114,7 +114,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 Full setup guide & interactive browser playground: https://aerofractal.iglustar.io
 EOF
-```
+````
 
 Inspect the draft release in GitHub UI, verify assets and SHA-256 sums, then publish.
 
@@ -134,15 +134,15 @@ cask "aerofractal" do
   url "https://github.com/eeschimosu/aerofractal/releases/download/v#{version}/AeroFractal-v#{version}.dmg",
       verified: "github.com/eeschimosu/aerofractal/"
   name "aerofractal"
-  desc "Spatial window manager for macOS with a living Desktop tile and zooming camera"
-  homepage "https://aerofractal.iglustar.io"
+  desc "Spatial window manager with a living Desktop tile and zooming camera"
+  homepage "https://aerofractal.iglustar.io/"
 
   livecheck do
     url :url
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "AeroFractal.app"
   binary "#{staged_path}/bin/aerofractal"
@@ -153,16 +153,20 @@ cask "aerofractal" do
     "~/Library/Application Support/be.ichim.aerofractal",
     "~/Library/Preferences/be.ichim.aerofractal.plist",
     "~/Library/Saved Application State/be.ichim.aerofractal.savedState",
+    "~/.aerofractal.toml",
+    "~/.config/aerofractal",
   ]
 end
 ```
 
-### Local Cask Audit & Install Test (Before Pushing Tap)
+### Local Cask Audit & Install Test (Via Tap)
+
+Add `Casks/aerofractal.rb` to your local tap checkout (`$(brew --repository eeschimosu/tap)`), then audit and test via the tap token (Homebrew disables auditing raw file paths):
 
 ```bash
-brew audit --cask --strict ./Casks/aerofractal.rb
-brew style ./Casks/aerofractal.rb
-brew install --cask ./Casks/aerofractal.rb
+brew audit --cask --strict eeschimosu/tap/aerofractal
+brew style eeschimosu/tap/aerofractal
+brew install --cask eeschimosu/tap/aerofractal
 aerofractal --version
 brew uninstall --cask aerofractal
 ```

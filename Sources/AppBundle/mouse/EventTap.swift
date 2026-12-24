@@ -53,6 +53,8 @@ final class EventTap {
     /// The mask and mode the installed tap has. Nil: no tap
     private(set) var installed: (mask: CGEventMask, active: Bool)?
     private var lastLog: ContinuousClock.Instant?
+    private var retryTask: Task<Void, Never>?
+    private var retryAttempt = 0
     var now: @MainActor () -> ContinuousClock.Instant = { ContinuousClock.now }
 
     init(source: any EventTapSource) {
@@ -89,16 +91,34 @@ final class EventTap {
             )
             : nil
         if wanted?.mask == installed?.mask && wanted?.active == installed?.active { return }
+        retryTask?.cancel()
+        retryTask = nil
         if installed != nil {
             source.uninstall()
             installed = nil
             interrupt()
         }
-        guard let wanted else { return }
+        guard let wanted else {
+            retryAttempt = 0
+            return
+        }
         if source.install(mask: wanted.mask, active: wanted.active, callback: { [weak self] type, event in self?.handle(type, event) ?? false }) {
             installed = wanted
+            retryAttempt = 0
         } else {
             log("tap refused: no Accessibility permission?")
+            scheduleRetry()
+        }
+    }
+
+    private func scheduleRetry() {
+        retryTask?.cancel()
+        let delaySeconds = min(30, 2 << min(retryAttempt, 4))
+        retryAttempt += 1
+        retryTask = Task.startUnstructured { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(delaySeconds))
+            guard let self, !Task.isCancelled, installed == nil else { return }
+            sync()
         }
     }
 

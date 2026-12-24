@@ -38,16 +38,23 @@ struct ResizeCommand: Command {
         }
         guard let orientation else { return .fail }
         guard let node else { return .fail }
-        let diff: CGFloat = switch args.units.val {
+        let rawDiff: CGFloat = switch args.units.val {
             case .set(let unit): CGFloat(unit) - node.getWeight(orientation)
             case .add(let unit): CGFloat(unit)
             case .subtract(let unit): -CGFloat(unit)
         }
 
-        guard let childDiff = diff.div(parent.children.count - 1) else { return .fail }
-        parent.children.lazy
-            .filter { $0 != node }
-            .forEach { $0.setWeight(parent.orientation, $0.getWeight(parent.orientation) - childDiff) }
+        let siblings = parent.children.filter { $0 != node }
+        guard !siblings.isEmpty else { return .fail }
+        let minWeight: CGFloat = parent.children.allSatisfy { $0.getWeight(orientation) >= SeamDrag.minLength }
+            ? SeamDrag.minLength
+            : 1
+        let maxGrow = siblings.map { max(0, $0.getWeight(orientation) - minWeight) }.min().map { $0 * CGFloat(siblings.count) } ?? 0
+        let maxShrink = max(0, node.getWeight(orientation) - minWeight)
+        let diff = min(max(rawDiff, -maxShrink), maxGrow)
+
+        guard let childDiff = diff.div(siblings.count) else { return .fail }
+        siblings.forEach { $0.setWeight(parent.orientation, $0.getWeight(parent.orientation) - childDiff) }
 
         node.setWeight(orientation, node.getWeight(orientation) + diff)
         return .succ

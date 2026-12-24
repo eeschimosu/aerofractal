@@ -52,6 +52,7 @@ export function initScrollFilm(): void {
   const screen = byId('film-screen');
   const desktop = byId('film-desktop');
   const strip = byId('film-tabstrip');
+  const stepEl = byId('film-step');
   const title = byId('film-title');
   const body = byId('film-body');
   const chord = byId('film-chord');
@@ -126,6 +127,7 @@ export function initScrollFilm(): void {
 
     if (index !== shown) {
       shown = index;
+      stepEl.textContent = `${index + 1} / ${FILM_STEPS.length}`;
       title.textContent = step.title;
       body.textContent = step.body;
       chord.textContent = step.chord;

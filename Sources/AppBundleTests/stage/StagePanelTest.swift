@@ -73,11 +73,13 @@ final class StagePanelTest: XCTestCase {
         assertEquals(ghostty.tile.contentsScale, 2)
         XCTAssertTrue((ghostty.tile.contents as! CGImage) === StageFixture.image)
         XCTAssertTrue(ghostty.icon.isHidden)
+        XCTAssertNil(ghostty.tile.backgroundColor)
 
         let chrome = tree.tileLayers[2]!
         XCTAssertNil(chrome.tile.contents)
         XCTAssertFalse(chrome.icon.isHidden) // no picture: colour + icon
-        assertEquals(chrome.tile.backgroundColor, StageSupport.fallbackColor(for: "com.google.Chrome").cgColor)
+        assertEquals(chrome.tile.backgroundColor, StageSupport.tileColor(for: "com.google.Chrome", icon: nil, alpha: 1).cgColor)
+        assertEquals(chrome.tile.cornerRadius, CollapsedPanel.cornerRadius)
         assertEquals(chrome.icon.position, CGPoint(x: 480, y: 527.5))
         assertEquals(tree.tileLayers[3]!.tile.frame, CGRect(x: 700, y: 480, width: 400, height: 300))
         assertEquals(iconLoads.count, 3)

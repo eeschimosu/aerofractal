@@ -28,6 +28,8 @@ final class Desktop: TreeNode, NonLeafTreeNodeObject {
                 group.unbindFromParent()
             } else if let tab = group.children.singleOrNil() as? Window {
                 let placement = group.floatPlacement
+                let workspace = nodeWorkspace
+                let wasCamera = workspace?.cameraRoot === group
                 tab.unbindFromParent()
                 group.unbindFromParent()
                 tab.bind(to: self, adaptiveWeight: WEIGHT_AUTO, index: INDEX_BIND_LAST)
@@ -35,6 +37,7 @@ final class Desktop: TreeNode, NonLeafTreeNodeObject {
                 tab.floatReadBackSize = nil
                 tab.lastAppliedLayoutPhysicalRect = nil
                 tab.lastAppliedLayoutVirtualRect = nil
+                if wasCamera { workspace?.setCamera(tab) }
             }
         }
     }

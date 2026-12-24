@@ -326,6 +326,14 @@ private final class PlanTree {
 
     private func dock(_ window: PlanNode, atCameraWith side: CardinalDirection, layoutSize: CGSize) {
         if let camera, camera.isUnder(window) { self.camera = nil }
+        var ancestor = cameraNode.parent
+        while let current = ancestor {
+            if current.isDesktop {
+                self.camera = current
+                break
+            }
+            ancestor = current.parent
+        }
         undock(window)
         let index = side.isPositive ? INDEX_BIND_LAST : 0
         let node = cameraNode

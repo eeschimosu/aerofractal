@@ -162,7 +162,8 @@ final class V05GapFixesTest: XCTestCase {
                 symbolicHotkey61Enabled: true,
             ),
         )
-        assertEquals(dirty.count { $0.status == .actionNeeded }, 7)
+        assertEquals(dirty.count { $0.status == .actionNeeded }, 6)
+        assertEquals(dirty.first { $0.id == "screen-recording" }?.status, .optional)
 
         let clean = PreflightEvaluator.evaluate(
             accessibilityGranted: true,

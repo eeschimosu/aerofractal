@@ -121,9 +121,13 @@ extension Monitor {
         }
         // What if monitor configuration changed? (frame.origin is changed)
         rearrangeWorkspacesOnMonitors()
-        // Normally, recursion should happen only once more because we must take the value from the cache
-        // (Unless, monitor configuration data race happens)
-        return self.activeWorkspace
+        if let existing = screenPointToVisibleWorkspace[rect.topLeftCorner] {
+            return existing
+        }
+        let nearest = rect.topLeftCorner.monitorApproximation.rect.topLeftCorner
+        return screenPointToVisibleWorkspace[nearest]
+            ?? screenPointToVisibleWorkspace.values.first
+            ?? Workspace.get(byName: "1")
     }
 
     @MainActor

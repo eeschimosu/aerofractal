@@ -14,10 +14,11 @@ concurrency:
 jobs:
 
   mac:
-    # Same-repo PRs and manual runs only: code from a fork must never run on the Mac.
+    # Same-repo non-Dependabot PRs and manual runs only: code from a fork or Dependabot must never run on the self-hosted Mac.
     if: >-
       github.event_name == 'workflow_dispatch'
       || (github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
       && !startsWith(github.head_ref, 'lane/'))
     name: mac (self-hosted)
     runs-on: [self-hosted, macOS]

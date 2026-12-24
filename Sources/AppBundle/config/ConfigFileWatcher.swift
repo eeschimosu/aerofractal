@@ -35,6 +35,7 @@ private let debounceDelay: Duration = .milliseconds(200)
         debounceTask?.cancel()
         debounceTask = Task.startUnstructured {
             try await Task.sleep(for: debounceDelay)
+            defer { syncConfigFileWatcher() }
             if let token: RunSessionGuard = .isServerEnabled {
                 try await runLightSession(.configAutoReload, token) {
                     _ = await reloadConfig_nonCancellable()
