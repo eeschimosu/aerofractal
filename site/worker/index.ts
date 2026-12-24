@@ -142,6 +142,32 @@ function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, 
   });
 }
 
+/**
+ * Safari only plays a video whose server answers byte ranges. The asset binding may send the whole file, so cut the
+ * range here. Clips are a few megabytes, and a header this can't read gets the whole file, as RFC 9110 allows.
+ */
+async function withByteRange(request: Request, res: Response): Promise<Response> {
+  if (res.status !== 200) return res;
+  const headers = new Headers(res.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const [, from = '', to = ''] = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') ?? '') ?? [];
+  if (request.method !== 'GET' || (!from && !to)) return new Response(res.body, { status: 200, headers });
+
+  const body = await res.arrayBuffer();
+  const size = body.byteLength;
+  const start = from ? Number(from) : Math.max(0, size - Number(to));
+  const end = from && to ? Math.min(Number(to), size - 1) : size - 1;
+  if (from && to && Number(to) < start) return new Response(body, { status: 200, headers });
+  if (start >= size) {
+    headers.delete('Content-Length');
+    headers.set('Content-Range', `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(body.slice(start, end + 1), { status: 206, headers });
+}
+
 function withSecurityHeaders(res: Response): Response {
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
@@ -776,12 +802,14 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
   }
 
   if (env?.ASSETS) {
-    const assetResponse = await env.ASSETS.fetch(request);
+    const isVideo = pathname.endsWith('.mp4');
+    const found = await env.ASSETS.fetch(request);
+    const assetResponse = isVideo ? await withByteRange(request, found) : found;
     const secured = withSecurityHeaders(assetResponse);
-    if (secured.status === 200) {
+    if (secured.status === 200 || secured.status === 206) {
       if (pathname.startsWith('/_astro/')) {
         secured.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-      } else if (pathname === '/favicon.svg' || pathname === '/icon.png' || pathname === '/og-image.png' || pathname === '/og-image.webp') {
+      } else if (pathname.startsWith('/samples/') || pathname === '/favicon.svg' || pathname === '/icon.png' || pathname === '/og-image.png' || pathname === '/og-image.webp') {
         secured.headers.set('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
       }
     }

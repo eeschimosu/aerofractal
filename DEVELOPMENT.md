@@ -41,6 +41,7 @@ pnpm typecheck    # astro check + tsc --noEmit
 pnpm lint         # oxlint
 pnpm test         # Vitest unit & worker contract tests
 pnpm build        # Production static + worker bundle
+pnpm media        # Re-render the demo video and launch gallery (see docs/launch-gallery/README.md)
 ```
 
 ## Running the dev build alongside AeroSpace

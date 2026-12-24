@@ -1,0 +1,142 @@
+---
+import '@fontsource-variable/inter';
+import '../src/styles/global.css';
+import Card from './Card.astro';
+import Display from './Display.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Launch gallery</title></head>
+  <body>
+    <section id="1-float-until-you-dock" data-slide data-time="2.85" data-depth="8.75">
+      <div class="cover">
+        <div class="scene">
+          <canvas width="1800" height="1013"></canvas>
+          <div data-holder><Display /></div>
+        </div>
+        <Card />
+      </div>
+    </section>
+
+    <section id="2-desktop-in-between" data-slide data-time="5.79">
+      <h2>Dock two windows. The Desktop stays between them.</h2>
+      <p>A preview shows where the window lands before you let go.</p>
+      <div class="shot shot-wide"><Display /></div>
+    </section>
+
+    <section id="3-tabs-and-icons" data-slide data-time="10.2">
+      <div class="side">
+        <h2>Tabs across apps. Icons when it’s tight.</h2>
+        <p>Hold one window over another to share a space. A tile too small to read shows its app icon.</p>
+      </div>
+      <div class="shot shot-side"><Display /></div>
+    </section>
+
+    <section id="4-step-in" data-slide data-theme="dark" data-time="12.3">
+      <h2>One layout. A camera that steps in.</h2>
+      <div class="steps">
+        <div>
+          <div class="shot shot-small"><Display /><i class="aim"></i></div>
+          <p><kbd>⌃⌥Space</kbd> everything</p>
+          <p><kbd>⌃⌥↓</kbd> step in</p>
+          <p><kbd>⌃⌥↑</kbd> step out</p>
+        </div>
+        <div class="shot shot-zoom"><Display /></div>
+      </div>
+    </section>
+
+    <section id="5-bring-your-config" data-slide data-time="0">
+      <h2>Bring your AeroSpace, yabai or skhd config.</h2>
+      <p>It converts in your browser and lists every line it changed or left out.</p>
+      <div class="page"><iframe src="/config" title="Config converter"></iframe></div>
+    </section>
+
+    <script>
+      import { placeDisplay } from './film';
+      import { drawRelief } from './relief';
+      import { poseStage } from './stage';
+
+      const slides = [...document.querySelectorAll<HTMLElement>('[data-slide]')];
+      const show = (id: string) => {
+        const slide = slides.find((s) => s.id === id)!;
+        document.documentElement.dataset.theme = slide.dataset.theme ?? 'light';
+        for (const s of slides) s.hidden = s !== slide;
+        slide.querySelectorAll<HTMLElement>('[data-stage]').forEach((stage) => {
+          const whole = stage.parentElement!.classList.contains('shot-small');
+          poseStage(stage, whole ? 10.2 : Number(slide.dataset.time));
+        });
+        const aim = slide.querySelector<HTMLElement>('.aim');
+        if (aim) {
+          // The camera frame goes around the corner that the large display is zoomed into
+          const box = aim.parentElement!.getBoundingClientRect();
+          const rects = ['ghostty', 'xcode', 'mail'].map((id) => aim.parentElement!.querySelector(`[data-win="${id}"]`)!.getBoundingClientRect());
+          const [x, y] = [Math.min(...rects.map((r) => r.left)), Math.min(...rects.map((r) => r.top))];
+          aim.style.left = `${x - box.left - 3}px`;
+          aim.style.top = `${y - box.top - 3}px`;
+          aim.style.width = `${Math.max(...rects.map((r) => r.right)) - x + 6}px`;
+          aim.style.height = `${Math.max(...rects.map((r) => r.bottom)) - y + 6}px`;
+        }
+        const depth = Number(slide.dataset.depth);
+        if (depth) {
+          drawRelief(slide.querySelector('canvas')!, depth);
+          placeDisplay(slide.querySelector<HTMLElement>('[data-holder]')!, depth);
+        }
+      };
+      const frame = document.querySelector('iframe')!;
+      const trim = () => {
+        const doc = frame.contentDocument!;
+        doc.documentElement.style.setProperty('scrollbar-width', 'none');
+        doc.querySelector('header')!.style.display = 'none';
+        const section = [...doc.querySelectorAll('h2')].find((h) => h.textContent === 'What changed')!;
+        frame.contentWindow!.scrollTo({ top: section.getBoundingClientRect().top + frame.contentWindow!.scrollY - 28, behavior: 'instant' });
+      };
+      const start = () => {
+        trim();
+        show(slides[0].id);
+        Object.assign(window, { show, ready: true });
+      };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start);
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root { --font-mac: 'Inter Variable', sans-serif; }
+  html, body { margin: 0; overflow: hidden; }
+  [data-slide] { position: relative; width: 1270px; height: 760px; overflow: hidden; background: var(--ground); padding: 48px 56px; }
+  [data-slide][hidden] { display: none; }
+  [data-slide] > h2, .side h2 { margin: 0; color: var(--text); font-size: 47px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; }
+  [data-slide] > p, .side p, .steps p { margin: 12px 0 0; color: var(--text-2); font-size: 25px; font-weight: 500; line-height: 1.32; max-width: none; }
+
+  .cover { position: absolute; top: 0; left: 0; width: 1200px; height: 675px; transform: scale(1.1262); transform-origin: 0 0; }
+  /* Pushed right and enlarged, so the display clears the headline window */
+  .scene { position: absolute; inset: 0; transform: scale(1.24); transform-origin: 0 40%; }
+  .cover canvas { position: absolute; inset: 0; width: 1200px; height: 675px; }
+  .cover [data-holder] { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+  .shot { position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 1px var(--win-edge), var(--float-shadow); }
+  .shot .stage { transform-origin: 0 0; }
+  #\32 -desktop-in-between { background: #c3daf5; }
+  .shot-wide { width: 1158px; height: 651px; margin-top: 30px; }
+  .shot-wide .stage { transform: scale(0.965); }
+
+  #\33 -tabs-and-icons { display: flex; align-items: center; background: #dbe9f8; padding-right: 0; }
+  .side { width: 330px; flex: none; }
+  .side p { margin-top: 20px; }
+  .shot-side { width: 800px; height: 450px; flex: none; margin-left: 36px; }
+  .shot-side .stage { transform: scale(0.6667); }
+
+  .steps { display: grid; grid-template-columns: 336px 1fr; gap: 32px; margin-top: 72px; }
+  .steps p { margin-top: 18px; }
+  .steps kbd { display: inline-block; border-radius: 8px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line-2); color: var(--text); padding: 2px 10px; font: 600 21px/1.4 'Inter Variable', sans-serif; }
+  .shot-small { width: 336px; height: 189px; margin-bottom: 34px; }
+  .shot-small .stage { transform: scale(0.28); }
+  .shot-zoom { width: 790px; height: 444px; box-shadow: 0 0 0 4px var(--camera), var(--float-shadow); }
+  .shot-zoom .stage { transform: scale(0.6584); }
+  .aim { position: absolute; border: 4px solid var(--camera); border-radius: 7px; }
+
+  .page { width: 1158px; height: 600px; margin-top: 30px; overflow: hidden; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 1px var(--win-edge), var(--float-shadow); }
+  .page iframe { display: block; width: 1280px; height: 664px; border: 0; transform: scale(0.9047); transform-origin: 0 0; }
+</style>

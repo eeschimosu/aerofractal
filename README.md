@@ -42,6 +42,14 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="site/public/samples/demo.mp4">
+    <img src="site/public/samples/demo-poster.webp" alt="Play the demo: the camera zooms through nested panes to a Mac desktop" width="820" />
+  </a>
+  <br />
+  <a href="site/public/samples/demo.mp4"><strong>&#9654; Watch the 15-second demo</strong></a> (an animation drawn with the playground's layout engine)
+</p>
+
 ---
 
 ## Why aerofractal?

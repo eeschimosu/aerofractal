@@ -165,6 +165,36 @@ describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
     }
   });
 
+  it('answers byte ranges for the demo video, which Safari needs to play it', async () => {
+    const ASSETS = { fetch: async () => new Response('0123456789', { headers: { 'Content-Type': 'video/mp4' } }) };
+    const get = (range?: string) =>
+      handleRequest(
+        new Request('https://aerofractal.iglustar.io/samples/demo.mp4', { headers: range ? { Range: range } : {} }),
+        { ASSETS },
+      );
+    for (const [range, body, contentRange] of [
+      ['bytes=0-1', '01', 'bytes 0-1/10'],
+      ['bytes=4-', '456789', 'bytes 4-9/10'],
+      ['bytes=8-99', '89', 'bytes 8-9/10'],
+      ['bytes=-3', '789', 'bytes 7-9/10'],
+    ]) {
+      const res = await get(range);
+      expect(res.status, range).toBe(206);
+      expect(res.headers.get('content-range')).toBe(contentRange);
+      expect(res.headers.get('content-type')).toBe('video/mp4');
+      expect(res.headers.get('cache-control')).toContain('max-age=86400');
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(await res.text()).toBe(body);
+    }
+    expect((await get('bytes=10-')).status).toBe(416);
+    for (const range of [undefined, 'bytes=5-2', 'bytes=0-1,4-5']) {
+      const res = await get(range);
+      expect(res.status).toBe(200);
+      expect(res.headers.get('accept-ranges')).toBe('bytes');
+      expect(await res.text()).toBe('0123456789');
+    }
+  });
+
   it('redirects legacy aerofractal.ichim.me requests to canonical https://aerofractal.iglustar.io', async () => {
     const getRes = await handleRequest(new Request('https://aerofractal.ichim.me/guide?tab=cli'));
     expect(getRes.status).toBe(301);

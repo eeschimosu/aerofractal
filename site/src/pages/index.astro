@@ -48,6 +48,28 @@ const CHECKS = [
     <FractalWorkbench client:load />
   </section>
 
+  <section id="demo" class="wrap pb-20 sm:pb-28" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">See it in 15 seconds</h2>
+    <p class="mt-4 max-w-[66ch]">
+      Dock two windows, split one, make a tab, then step into a corner of the layout and back out. This is an animation drawn with the playground’s layout engine, not a recording of a Mac.
+    </p>
+    {/* Nothing downloads until play is pressed. The soundtrack is music only */}
+    <video
+      class="demo-video mt-8"
+      controls
+      loop
+      playsinline
+      preload="none"
+      width="1920"
+      height="1080"
+      poster="/samples/demo-poster.webp"
+      aria-label="Demo of aerofractal: windows dock, split and share a tab, and the camera zooms into the layout and back out"
+    >
+      <source src="/samples/demo.mp4" type="video/mp4" />
+      <a href="/samples/demo.mp4">Download the demo video</a>
+    </video>
+  </section>
+
   <ScrollFilm />
 
   <section class="wrap pt-20 sm:pt-28">
@@ -376,6 +398,18 @@ swift test</code></pre>
 </BaseLayout>
 
 <style>
+  .demo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    background-color: var(--wp-1);
+    box-shadow:
+      0 0 0 1px var(--win-edge),
+      var(--float-shadow);
+  }
+
   .install-art {
     position: relative;
     border-radius: 18px;

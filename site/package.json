@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "typecheck": "astro check && tsc --noEmit",
     "test": "vitest run",
-    "lint": "oxlint src/components/*.tsx src/engine src/keys src/data src/content.ts worker"
+    "lint": "oxlint src/components/*.tsx src/engine src/keys src/data src/content.ts worker media/*.ts media/*.mjs",
+    "media": "node media/render.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
@@ -24,9 +25,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@fontsource-variable/inter": "^5.3.2",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "oxlint": "^0.16.12",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.8.3",
     "vitest": "^3.1.2"
   }

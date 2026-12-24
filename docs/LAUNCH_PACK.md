@@ -171,7 +171,7 @@ aerofractal is a free, open-source window manager for the Mac. It moves nothing 
 >
 > You can try all of it in the browser before you install. I’d like to know which app misbehaves first on your Mac.
 
-**Gallery (1270 × 760, three or more):** docked columns with the Desktop between them; a tab group; the camera zoomed into one column; the converter with a pasted AeroSpace file.
+**Gallery (1270 × 760, three or more):** five slides are ready in [launch-gallery](launch-gallery/README.md), with their order and alt text: the headline, docking with the Desktop between, tabs and icons, the camera, and the converter. The same page covers the 15-second demo video.
 
 ## 7. Reddit
 

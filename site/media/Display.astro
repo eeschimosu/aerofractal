@@ -1,0 +1,60 @@
+---
+// One Mac display with every demo window in it. stage.ts places them.
+import { AppContent, AppIcon } from '../src/components/AppWindow';
+import Wallpaper from '../src/components/Wallpaper';
+import { collectWindows, createFilmNestedStates } from '../src/engine/fractalLayout';
+
+const windows = collectWindows(createFilmNestedStates().nested.root);
+const tabs = ['finder', 'notes'].map((id) => windows.find((w) => w.id === id)!);
+---
+
+<div class="display stage" data-stage>
+  <Wallpaper />
+  <div class="mac-menubar">
+    <span class="font-bold">aerofractal</span>
+    <span class="flex items-center gap-1.5">
+      <span class="h-2.5 w-3.5 rounded-[3px] border-2 border-[var(--camera)]"></span>
+      <span data-part="camera">In: Everything</span>
+    </span>
+  </div>
+  <div class="stage-screen">
+    <div class="desktop-tile" data-part="desktop"><span>Desktop</span></div>
+    <div class="tabstrip" data-part="strip">
+      {tabs.map((w) => (
+        <span class="tab" data-active={String(w.id === 'notes')}>
+          <span class="h-2 w-2 shrink-0 rounded-[3px]" style={`background-color:${w.accent}`}></span>
+          <span class="truncate">{w.app}</span>
+        </span>
+      ))}
+    </div>
+    {windows.map((w) => (
+      <div class="win" data-win={w.id}>
+        <div class="win-frame">
+          <div class="win-bar">
+            <span class="win-lights"><i></i><i></i><i></i></span>
+            <span class="win-title">{w.app} <span>{w.title}</span></span>
+          </div>
+          <div class="win-body"><AppContent id={w.id} /></div>
+        </div>
+        <div class="win-icon stage-icon" style={`background-color:${w.accent}`}><AppIcon id={w.id} color={w.accent} size={52} /></div>
+      </div>
+    ))}
+    <div class="stage-preview" data-part="preview"></div>
+    <svg class="stage-cursor" data-part="cursor" width="30" height="38" viewBox="0 0 15 19" aria-hidden="true">
+      <path d="M1 1v14.2l3.6-3.3 2.4 5.6 2.6-1.1-2.4-5.5 5-.4z" fill="#0f1b2d" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+</div>
+
+<style is:global>
+  .stage { width: 1200px; height: 675px; flex: none; }
+  .stage *, .stage { transition: none !important; animation: none !important; }
+  .stage-screen { position: relative; height: 641px; overflow: hidden; }
+  .stage-icon { position: absolute; inset: 0; }
+  .stage-preview {
+    position: absolute; top: 0; left: 0; z-index: 25;
+    border: 2px solid var(--action); border-radius: 12px;
+    background: color-mix(in srgb, var(--action) 20%, rgba(255, 255, 255, 0.45));
+  }
+  .stage-cursor { position: absolute; top: 0; left: 0; z-index: 40; filter: drop-shadow(0 2px 3px rgba(15, 35, 70, 0.4)); }
+</style>

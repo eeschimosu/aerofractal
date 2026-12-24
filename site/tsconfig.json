@@ -7,5 +7,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": [".astro/types.d.ts", "src/**/*", "worker/**/*"]
+  "include": [".astro/types.d.ts", "src/**/*", "worker/**/*", "media/**/*"]
 }
