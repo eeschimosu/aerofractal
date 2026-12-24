@@ -31,6 +31,6 @@
     "oxlint": "^0.16.12",
     "playwright-core": "^1.66.1",
     "typescript": "^5.8.3",
-    "vitest": "^3.1.2"
+    "vitest": "^4.1.11"
   }
 }
