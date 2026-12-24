@@ -80,6 +80,19 @@ function buildLlmsTxt(siteOrigin: string): string {
 
 > Native Swift 6 spatial window manager for macOS 14+ forked from AeroSpace (MIT). Windows float on a living Desktop tile until you dock them by dragging, and a 460 ms picture-layer camera zooms smoothly through nested space.
 
+## Install from source
+
+MIT open source: https://github.com/eeschimosu/aerofractal. There is no prebuilt download; you build it on your own Mac. Needs macOS 14 or later (Apple silicon or Intel), Xcode with Swift 6, and Bash 5.
+
+\`\`\`bash
+git clone https://github.com/eeschimosu/aerofractal.git
+cd aerofractal
+./build-debug.sh
+.debug/AeroFractalApp
+\`\`\`
+
+macOS asks for the Accessibility permission on first start. For a universal app bundle in \`.release/AeroFractal.app\`, run \`./build-release.sh --codesign-identity -\` (also needs Ruby with Bundler, fish and xcbeautify).
+
 ## Canonical URLs
 
 - Homepage & Interactive Workbench: ${siteOrigin}/
@@ -195,6 +208,26 @@ export function buildOpenApiSpec(siteOrigin = DEFAULT_SITE_ORIGIN) {
     },
     servers: [{ url: siteOrigin, description: 'Production Cloudflare Workers edge' }],
     paths: {
+      '/api/health': {
+        get: {
+          operationId: 'getHealth',
+          summary: 'Liveness check',
+          responses: {
+            '200': {
+              description: 'The Worker is answering',
+              content: {
+                'application/json': {
+                  schema: {
+                    type: 'object',
+                    required: ['ok', 'service'],
+                    properties: { ok: { type: 'boolean', const: true }, service: { type: 'string', const: 'aerofractal' } },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
       '/api/commands': {
         get: {
           operationId: 'listCommands',
@@ -727,6 +760,13 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
       return jsonResponse({ error: 'method_not_allowed' }, 405, { Allow: 'GET, HEAD' });
     }
     return jsonResponse(buildMcpDiscovery(siteOrigin), 200);
+  }
+
+  if (pathname === '/api/health') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return jsonResponse({ error: 'method_not_allowed' }, 405, { Allow: 'GET, HEAD' });
+    }
+    return jsonResponse({ ok: true, service: 'aerofractal' }, 200, { 'Cache-Control': 'no-store' });
   }
 
   if (pathname === '/api/commands') {

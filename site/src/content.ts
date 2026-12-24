@@ -1,9 +1,4 @@
-export const RELEASE = {
-  version: '0.5.0',
-  file: 'AeroFractal-v0.5.0.dmg',
-  size: '10.4 MB',
-  sha256: '3deeea5341e83ff8c272ce4332b8925769b3141df7db133fcf668825795925b0',
-} as const;
+export const VERSION = '0.5.0';
 
 export type FilmKeyframe = 'thirds' | 'split' | 'tabs' | 'nested' | 'dive1' | 'dive2';
 

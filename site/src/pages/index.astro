@@ -5,7 +5,7 @@ import KeyStage from '../components/KeyStage.tsx';
 import LayoutFigure from '../components/LayoutFigure.astro';
 import ScrollFilm from '../components/ScrollFilm.astro';
 import Wallpaper from '../components/Wallpaper';
-import { COMPARISON, RELEASE, SHORTCUTS } from '../content';
+import { COMPARISON, SHORTCUTS, VERSION } from '../content';
 import { defaultConfig } from '../keys/config';
 import { createInitialWindows } from '../engine/fractalLayout';
 
@@ -42,7 +42,7 @@ const CHECKS = [
       </p>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 lg:shrink-0">
         <a href="#install" class="btn">How to get it</a>
-        <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later. Source is public.<br />Signed download coming soon.</span>
+        <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later. MIT licensed.<br />Build it from source with Xcode.</span>
       </div>
     </div>
     <FractalWorkbench client:load />
@@ -353,9 +353,9 @@ const CHECKS = [
     {/* The docked window from the social card, with the relief as the Desktop beside it */}
     <div class="install-art">
       <div class="install-win">
-        <h2>Source is public. Signed download coming soon.</h2>
+        <h2>Build it on your Mac in four commands.</h2>
         <p class="mt-5 max-w-[56ch]">
-          aerofractal {RELEASE.version.slice(0, 3)} is MIT open source and runs on Apple silicon and Intel (macOS 14+). The signed, notarized universal DMG will be linked here on release; until then, build it from source or test every layout rule in the playground above.
+          aerofractal {VERSION.slice(0, 3)} is MIT open source and runs on Apple silicon and Intel. You compile it yourself, so there is nothing to download but the code. To test the layout rules first, use the playground above.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a href="https://github.com/eeschimosu/aerofractal" class="btn">View on GitHub</a>
@@ -367,23 +367,19 @@ const CHECKS = [
 
     <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="min-w-0">
-        <h3>The release file</h3>
+        <h3>What you need</h3>
         <dl class="mt-4 grid gap-0">
           {[
-            ['File', RELEASE.file],
-            ['Size', RELEASE.size],
-            ['Runs on', 'macOS 14 or later, Apple silicon and Intel'],
+            ['System', 'macOS 14 or later, Apple silicon or Intel'],
+            ['Xcode', 'A version with Swift 6'],
+            ['Bash', 'Version 5, from Nix or Homebrew'],
+            ['License', 'MIT'],
           ].map(([term, value]) => (
             <div class="grid grid-cols-[6rem_1fr] gap-4 border-b border-[var(--line)] py-3">
               <dt class="text-[var(--text-2)]">{term}</dt>
               <dd class="m-0">{value}</dd>
             </div>
           ))}
-          <div class="grid grid-cols-[6rem_1fr_auto] items-center gap-4 border-b border-[var(--line)] py-2.5">
-            <dt class="text-[var(--text-2)]">SHA-256</dt>
-            <dd class="m-0 min-w-0"><code class="block truncate">{RELEASE.sha256}</code></dd>
-            <dd class="m-0"><button type="button" class="control" data-copy-text={RELEASE.sha256}>Copy</button></dd>
-          </div>
         </dl>
       </div>
       <div class="min-w-0">
@@ -391,7 +387,10 @@ const CHECKS = [
         <pre class="code-block mt-4"><code>git clone https://github.com/eeschimosu/aerofractal.git
 cd aerofractal
 ./build-debug.sh
-swift test</code></pre>
+.debug/AeroFractalApp</code></pre>
+        <p class="mt-4 max-w-[56ch] text-[0.95rem]">
+          macOS asks for the Accessibility permission on first start. For a universal app bundle in <code>.release/</code>, run <code>./build-release.sh --codesign-identity -</code>, which also needs Ruby with Bundler, fish and xcbeautify.
+        </p>
       </div>
     </div>
   </section>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import LLMS_TXT from '../public/llms.txt?raw';
 import { handleRequest } from './index';
 
 describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
@@ -266,5 +267,23 @@ describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
     };
     const hashed = await handleRequest(new Request('https://aerofractal.iglustar.io/_astro/app.abc123.js'), assetEnv);
     expect(hashed.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
+  });
+
+  it('answers GET /api/health with 200 JSON and refuses writes', async () => {
+    const res = await handleRequest(new Request('https://aerofractal.iglustar.io/api/health'));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('application/json');
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(await res.json()).toEqual({ ok: true, service: 'aerofractal' });
+
+    const post = await handleRequest(new Request('https://aerofractal.iglustar.io/api/health', { method: 'POST' }));
+    expect(post.status).toBe(405);
+  });
+
+  it('serves llms.txt with source install steps, equal to the static copy', async () => {
+    const body = await (await handleRequest(new Request('https://aerofractal.iglustar.io/llms.txt'))).text();
+    expect(body).toContain('git clone https://github.com/eeschimosu/aerofractal.git');
+    expect(body).not.toMatch(/coming soon/i);
+    expect(LLMS_TXT.trim()).toBe(body.trim());
   });
 });
