@@ -7,8 +7,9 @@ import {
   type DropZone,
   type Side,
 } from '../src/engine/fractalLayout';
+import { handlePro, type ProEnv } from '../src/suite-pro/pro-worker';
 
-export interface Env {
+export interface Env extends ProEnv {
   SITE_URL?: string;
   API_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   ASSETS: {
@@ -863,6 +864,9 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
     }
     return jsonResponse(sim, 200, { 'Cache-Control': 'no-store' });
   }
+
+  const pro = await handlePro(request, env ?? {}, 'aerofractal', siteOrigin);
+  if (pro) return pro;
 
   // Any other /api/* route: fail-closed 401 for mutating verbs, clean JSON 404 for GET/HEAD
   if (pathname === '/api' || pathname.startsWith('/api/')) {

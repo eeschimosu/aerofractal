@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./sienna-suite.css";
+@import "../suite-pro/pro.css";
 @import "./display.css";
 @import "./keys.css";
 

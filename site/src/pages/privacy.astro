@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRO_PRIVACY } from '../suite-pro/pro';
 ---
 
 <BaseLayout
@@ -60,6 +61,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p class="mt-2.5 text-[0.95rem]">
               Switching between Light and Dark themes stores a single <code>theme</code> key in your browser’s <code>localStorage</code>. Public read-only API and MCP routes (<code>/api/*</code>, <code>/mcp</code>) are stateless and store no personal data.
             </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Buying Pro</h3>
+            <p class="mt-2.5 text-[0.95rem]">{PRO_PRIVACY}</p>
           </div>
         </div>
       </div>

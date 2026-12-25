@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRO_TERMS } from '../suite-pro/pro';
 ---
 
 <BaseLayout
@@ -54,6 +55,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p class="mt-2.5 text-[0.95rem]">
               The playground, the config converter and the read-only routes (<code>/api/*</code>, <code>/mcp</code>) are free to use. Please don’t overload them or try to break in. They can change or go offline without notice.
             </p>
+          </div>
+          <div class="panel p-6 sm:p-7">
+            <h3>Pro</h3>
+            <p class="mt-2.5 text-[0.95rem]">{PRO_TERMS}</p>
           </div>
           <div class="panel p-6 sm:p-7">
             <h3>Check what you copy</h3>
