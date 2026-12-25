@@ -2,7 +2,7 @@
 cd "$(dirname "$0")"
 source ./script/setup.sh
 
-build_version="0.0.0-SNAPSHOT"
+build_version="1.0.0"
 codesign_identity="aerofractal-codesign"
 while test $# -gt 0; do
     case $1 in

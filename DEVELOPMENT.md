@@ -103,7 +103,7 @@ To build, Developer-ID sign, package into a UDZO `.dmg`, notarize via `xcrun not
 
 ```bash
 ./script/notarize-dmg.sh \
-  --build-version 0.5.0 \
+  --build-version 1.0.0 \
   --codesign-identity "Developer ID Application: <Name> (<TEAM_ID>)" \
   --key-path "/path/to/AuthKey.p8" \
   --key-id "<KEY_ID>" \

@@ -1,7 +1,7 @@
 {
   "name": "aerofractal-site",
   "private": true,
-  "version": "0.5.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -14,8 +14,6 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@tailwindcss/vite": "^4.1.4",
     "astro": "^5.7.10",
     "react": "^19.1.0",

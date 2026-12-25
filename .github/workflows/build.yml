@@ -33,7 +33,7 @@ jobs:
       - run: swift --version
       - run: ./build-debug.sh
       - run: swift test
-      - run: ./.debug/aerofractal --version | grep -q "0.0.0-SNAPSHOT SNAPSHOT"
+      - run: ./.debug/aerofractal --version | grep -q "1.0.0 SNAPSHOT"
       - run: ./lint.sh
       - run: ./generate.sh && ./script/check-uncommitted-files.sh
       - name: validate site (Astro 5 + React 19 + Vitest + oxlint)

@@ -147,7 +147,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'Content-Security-Policy':
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
 };
 
 function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
@@ -205,7 +205,7 @@ export function buildOpenApiSpec(siteOrigin = DEFAULT_SITE_ORIGIN) {
     openapi: '3.1.0',
     info: {
       title: 'aerofractal Public Discovery & Simulation API',
-      version: '0.5.0',
+      version: '1.0.0',
       description:
         'Public read-only API, layout simulator, and Streamable HTTP MCP endpoint for aerofractal, a native Swift 6 spatial window manager for macOS 14+.',
       license: {
@@ -442,7 +442,7 @@ const MCP_TOOLS = [
 export function buildMcpDiscovery(siteOrigin = DEFAULT_SITE_ORIGIN) {
   return {
     name: 'aerofractal',
-    version: '0.5.0',
+    version: '1.0.0',
     description: 'Public read-only MCP server for aerofractal macOS spatial window manager documentation, layout simulation, and URL scheme builder.',
     endpoint: `${siteOrigin}/mcp`,
     transport: 'streamable-http',
@@ -638,7 +638,7 @@ async function handleMcpRequest(request: Request): Promise<Response> {
           result: {
             protocolVersion: MCP_PROTOCOL_VERSION,
             capabilities: { tools: { listChanged: false } },
-            serverInfo: { name: 'aerofractal', version: '0.5.0' },
+            serverInfo: { name: 'aerofractal', version: '1.0.0' },
             instructions:
               'Public read-only MCP server for aerofractal (macOS Swift 6 spatial window manager). Use list_commands, simulate_layout, build_url_scheme, or get_macos_preflight.',
           },
@@ -690,7 +690,19 @@ async function handleMcpRequest(request: Request): Promise<Response> {
   }
 }
 
+/** Where to send a plain-http visitor. Only the edge sets cf-ray, so `wrangler dev` stays on http. */
+function httpsUpgrade(request: Request): Response | null {
+  if (!request.url.startsWith('http:') || !request.headers.has('cf-ray')) return null;
+  return new Response(null, {
+    status: request.method === 'GET' || request.method === 'HEAD' ? 301 : 308,
+    headers: { Location: request.url.replace('http:', 'https:') },
+  });
+}
+
 export async function handleRequest(request: Request, env?: Env): Promise<Response> {
+  const upgrade = httpsUpgrade(request);
+  if (upgrade) return upgrade;
+
   const url = new URL(request.url);
   const pathname = url.pathname;
   const siteOrigin = resolveSiteOrigin(env);

@@ -112,7 +112,7 @@ export function createInitialWindows(): AppWindow[] {
       id: 'chrome',
       app: 'Arc',
       title: 'Setup guide',
-      accent: '#e8553f',
+      accent: '#d97757',
       weight: 1,
       placement: { fx: 0.04, fy: 0.10, fw: 0.43, fh: 0.42 },
     },
@@ -121,7 +121,7 @@ export function createInitialWindows(): AppWindow[] {
       id: 'ghostty',
       app: 'Ghostty',
       title: '~/code/aerofractal',
-      accent: '#2f4373',
+      accent: '#3d2e25',
       weight: 1,
       placement: { fx: 0.51, fy: 0.10, fw: 0.45, fh: 0.42 },
     },
@@ -130,7 +130,7 @@ export function createInitialWindows(): AppWindow[] {
       id: 'finder',
       app: 'Finder',
       title: 'Sources',
-      accent: '#1b86e0',
+      accent: '#c06040',
       weight: 1,
       placement: { fx: 0.04, fy: 0.55, fw: 0.43, fh: 0.40 },
     },
@@ -139,7 +139,7 @@ export function createInitialWindows(): AppWindow[] {
       id: 'notes',
       app: 'Notes',
       title: 'Before 0.5',
-      accent: '#eaa90f',
+      accent: '#d4a276',
       weight: 1,
       placement: { fx: 0.51, fy: 0.55, fw: 0.45, fh: 0.40 },
     },
@@ -734,7 +734,7 @@ export function createFilmNestedStates(): {
     id: 'xcode',
     app: 'Xcode',
     title: 'SeamPanel.swift',
-    accent: '#4a4fd6',
+    accent: '#5a7490',
     weight: 1,
   };
   const mail: AppWindow = {
@@ -742,7 +742,7 @@ export function createFilmNestedStates(): {
     id: 'mail',
     app: 'Mail',
     title: 'Inbox',
-    accent: '#0f9bb8',
+    accent: '#6e9a62',
     weight: 1,
   };
   if (desktop) {

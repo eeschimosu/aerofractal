@@ -1,4 +1,5 @@
 ---
+import SuiteRow from '../components/SuiteRow.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -41,7 +42,7 @@ const structuredData = {
       name: 'aerofractal',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'macOS 14+',
-      softwareVersion: '0.5.0',
+      softwareVersion: '1.0.0',
       url: `${siteOrigin}/`,
       image: ogImage,
       license: 'https://opensource.org/licenses/MIT',
@@ -61,7 +62,7 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#eaf0f7" />
+    <meta name="theme-color" content="#faf9f5" />
     {/* Runs before first paint. Light unless this visitor chose dark, whatever the system setting is */}
     <script is:inline>
       (function () {
@@ -71,13 +72,15 @@ const structuredData = {
           var dark = theme === 'dark';
           if (dark) root.setAttribute('data-theme', 'dark');
           else root.removeAttribute('data-theme');
-          meta.setAttribute('content', dark ? '#111a2b' : '#eaf0f7');
+          meta.setAttribute('content', dark ? '#211813' : '#faf9f5');
         };
         try {
           window.applyTheme(localStorage.getItem('theme'));
         } catch (e) {}
       })();
     </script>
+    <link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? (
@@ -119,7 +122,7 @@ const structuredData = {
     <a href="#main" class="skip">Skip to content</a>
     <header class="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bar)] backdrop-blur-xl">
       <div class="wrap flex h-16 items-center justify-between gap-1.5 sm:gap-3">
-        <a href="/" class="flex min-h-11 shrink-0 items-center gap-2.5 text-[1.125rem] font-bold tracking-[-0.03em] no-underline" aria-label="aerofractal home">
+        <a href="/" class="flex min-h-11 shrink-0 items-center gap-2.5 text-[1.25rem] font-extrabold tracking-[-0.035em] no-underline" aria-label="aerofractal home">
           <img src="/favicon.svg" alt="" width="28" height="28" class="app-mark" />
           <span class="brand-name">aerofractal</span>
         </a>
@@ -130,7 +133,7 @@ const structuredData = {
               <a
                 href={item.href}
                 aria-current={!item.external && currentPath === item.path && item.path !== '/' ? 'page' : undefined}
-                class:list={['nav-link', item.path === '/' && 'nav-play', item.external && 'nav-repo']}
+                class:list={['nav-link', item.path === '/' && 'nav-play', item.external && 'nav-repo', item.path === '/commands' && 'nav-commands']}
               >
                 {item.label}
               </a>
@@ -168,6 +171,9 @@ const structuredData = {
           <a href="https://github.com/nikitabobko/AeroSpace">Built on AeroSpace</a>
         </nav>
       </div>
+      <div class="wrap pb-6">
+        <SuiteRow />
+      </div>
     </footer>
     <div id="live-status" role="status" aria-live="polite" class="sr-only"></div>
 
@@ -193,7 +199,7 @@ const structuredData = {
         align-items: center;
         padding-inline: 0.7rem;
         color: var(--text-2);
-        font-size: 1rem;
+        font-size: 0.9375rem;
         font-weight: 500;
         text-decoration: none;
       }
@@ -212,21 +218,11 @@ const structuredData = {
         }
       }
 
-      /* The footer links to the repository too */
-      @media (max-width: 379px) {
-        .nav-repo {
-          display: none;
-        }
-      }
-
-      /* Below this the name would push the theme button off the screen */
+      /* Narrow phones keep the name and two links. The footer has them all. */
       @media (max-width: 519px) {
-        .brand-name {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-          clip-path: inset(50%);
+        .nav-repo,
+        .nav-commands {
+          display: none;
         }
       }
 
@@ -261,6 +257,9 @@ const structuredData = {
       }
 
       footer a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
         text-decoration: none;
       }
 

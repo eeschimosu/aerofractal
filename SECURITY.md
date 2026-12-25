@@ -5,7 +5,7 @@
 | Version | Supported |
 |---|---|
 | `0.5.x` (`main`) | Yes |
-| `< 0.5.0` | No |
+| `< 1.0.0` | No |
 
 ## Reporting a Vulnerability
 

@@ -143,14 +143,14 @@ To build a universal (`arm64` + `x86_64`) release app bundle and CLI in `.releas
 
 # Developer ID signed + Apple notarized & stapled DMG (for distribution)
 ./script/notarize-dmg.sh \
-  --build-version 0.5.0 \
+  --build-version 1.0.0 \
   --codesign-identity "Developer ID Application: <Name> (<TEAM_ID>)" \
   --key-path "/path/to/AuthKey.p8" \
   --key-id "<KEY_ID>" \
   --issuer-path "/path/to/issuer-id.txt"
 ```
 
-> **Prebuilt DMG & Homebrew Cask:** Universal notarized DMG packaging (`script/notarize-dmg.sh`) and the Homebrew Cask release pack ([`docs/RELEASE_PACK.md`](docs/RELEASE_PACK.md)) are ready; binary downloads will be published on the [GitHub Releases](https://github.com/eeschimosu/aerofractal/releases) page once `v0.5.0` is tagged.
+> **Prebuilt DMG & Homebrew Cask:** Universal notarized DMG packaging (`script/notarize-dmg.sh`) and the Homebrew Cask release pack ([`docs/RELEASE_PACK.md`](docs/RELEASE_PACK.md)) are ready; binary downloads will be published on the [GitHub Releases](https://github.com/eeschimosu/aerofractal/releases) page once `v1.0.0` is tagged.
 
 ### 3. First-Run Setup & Switching from AeroSpace
 

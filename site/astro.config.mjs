@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import cspHashes from './scripts/csp-hashes.mjs';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -10,7 +11,7 @@ export default defineConfig({
   build: {
     format: 'file',
   },
-  integrations: [react()],
+  integrations: [react(), cspHashes()],
   vite: {
     plugins: [tailwindcss()],
     // The CSP allows fonts from this origin only, so none may be inlined as data: URIs

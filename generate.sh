@@ -3,7 +3,7 @@ cd "$(dirname "$0")"
 source ./script/setup.sh
 
 export XCODEGEN_AEROSPACE_CODE_SIGN_IDENTITY="aerofractal-codesign"
-build_version="0.0.0-SNAPSHOT"
+build_version="1.0.0"
 generate_xcodeproj=1
 generate_cmd_help=1
 generate_git_hash=0

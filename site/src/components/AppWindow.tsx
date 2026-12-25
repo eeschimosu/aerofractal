@@ -126,7 +126,7 @@ export function AppContent({ id }: { id: string }) {
           <div className="app-h" style={{ marginTop: '0.25em' }}>
             Your Mac software was notarized
           </div>
-          <div style={{ marginTop: '0.6em' }}>AeroFractal-v0.5.0.dmg</div>
+          <div style={{ marginTop: '0.6em' }}>AeroFractal-v1.0.0.dmg</div>
         </div>
       );
     default:

@@ -35,12 +35,12 @@ const CHECKS = [
   currentPath="/"
 >
   <section class="wrap pt-7 pb-20 sm:pt-9 sm:pb-28">
-    <h1>Windows float until you dock them.</h1>
+    <h1>Windows float until you <em class="suite-serif">dock</em> them.</h1>
     <div class="mt-4 mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
       <p class="max-w-[66ch]">
         aerofractal is a window manager for the Mac that moves nothing when it starts. Drag a window to an edge to dock it. The rest keep floating on the Desktop in between.
       </p>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5 lg:shrink-0">
+      <div class="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-4 lg:shrink-0">
         <a href="#install" class="btn">How to get it</a>
         <span class="text-[0.9375rem] leading-snug text-[var(--text-2)]">macOS 14 or later. MIT licensed.<br />Build it from source with Xcode.</span>
       </div>
@@ -91,7 +91,7 @@ const CHECKS = [
             <g class="dragged">
               <rect x="22" y="38" width="38" height="28" rx="3" fill="var(--win)" />
               <path d="M22 45v-4a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v4z" fill={arc} />
-              <path d="M41 41l0 11 3-2.7 2 4.2 2-1-2-4 4-.3z" fill="#0f1b2d" stroke="#fff" stroke-width="0.9" />
+              <path d="M41 41l0 11 3-2.7 2 4.2 2-1-2-4 4-.3z" fill="#3d2e25" stroke="#fff" stroke-width="0.9" />
             </g>
           </LayoutFigure>
         </div>
@@ -113,7 +113,7 @@ const CHECKS = [
               { x: 114, y: 4, w: 42, h: 92, color: finder },
             ]}
           >
-            <rect x="64.5" y="38" width="3" height="24" rx="1.5" fill="#fff" stroke="rgba(15,35,70,.35)" stroke-width="0.5" />
+            <rect x="64.5" y="38" width="3" height="24" rx="1.5" fill="#fff" stroke="rgba(96,48,24,.35)" stroke-width="0.5" />
             <path d="M58 50h-9m3-3-3 3 3 3M74 50h9m-3-3 3 3-3 3" fill="none" stroke="var(--action)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </LayoutFigure>
         </div>
@@ -323,7 +323,7 @@ const CHECKS = [
   <section class="wrap pt-24 sm:pt-32">
     <h2>How it compares</h2>
     <div class="panel mt-8 overflow-x-auto" tabindex="0" role="region" aria-label="Comparison table">
-      <table class="compare-table w-full min-w-[680px] border-collapse text-left text-[1rem] leading-snug">
+      <table class="compare-table w-full md:min-w-[680px] border-collapse text-left text-[1rem] leading-snug">
         <thead>
           <tr class="text-[var(--text-2)]">
             <td class="px-5 py-4"></td>
@@ -412,12 +412,12 @@ cd aerofractal
   .install-art {
     position: relative;
     border-radius: 18px;
-    background: #d3dee4 url("../assets/nested-light-small.webp") right center / cover no-repeat;
+    background: #f0dcc3 url("../assets/nested-light-small.webp") right center / cover no-repeat;
     padding-top: min(56vw, 300px);
   }
 
   :global([data-theme="dark"]) .install-art {
-    background-color: #0c162a;
+    background-color: #2a1c15;
     background-image: url("../assets/nested-dark-small.webp");
   }
 
@@ -475,7 +475,7 @@ cd aerofractal
       margin-left: 5px;
       border-radius: 999px;
       background-color: #ffffff;
-      box-shadow: 0 0 0 1px rgba(15, 35, 70, 0.28);
+      box-shadow: 0 0 0 1px rgba(96, 48, 24, 0.28);
     }
   }
 
@@ -506,7 +506,7 @@ cd aerofractal
   }
 
   .dragged {
-    filter: drop-shadow(0 4px 5px rgba(15, 45, 110, 0.45));
+    filter: drop-shadow(0 4px 5px rgba(96, 48, 24, 0.45));
   }
 
   .tile-text {
@@ -566,7 +566,7 @@ cd aerofractal
     flex-shrink: 0;
     border-radius: 6px;
     background-color: var(--win);
-    box-shadow: 0 0 0 1px var(--win-line), 0 1px 1px rgba(15, 35, 70, 0.12);
+    box-shadow: 0 0 0 1px var(--win-line), 0 1px 1px rgba(96, 48, 24, 0.12);
     padding: 3px 11px;
     font-size: 12.5px;
     font-weight: 500;
@@ -579,14 +579,14 @@ cd aerofractal
     flex-shrink: 0;
     place-items: center;
     border-radius: 999px;
-    background-color: #1a7f37;
+    background-color: #3f6b3a;
     color: #fff;
     font-size: 11px;
     font-weight: 700;
   }
 
   .native-status-todo {
-    background-color: #c75300;
+    background-color: #a8482a;
   }
 
   .native-menu {

@@ -38,7 +38,7 @@ Companion files: [SOCIAL_30D.json](SOCIAL_30D.json) (calendar and ten short vide
 | Layout | Tree with a Desktop tile | Tree per workspace | Binary tree per Space | None kept; windows are placed one at a time |
 | More room | Camera and nine saved views | Its own workspaces | macOS Spaces | macOS Spaces |
 | Resizing neighbours | Drag the gap | Keys, or drag a window edge | Keys, or drag | No |
-| Tabs across apps | Yes | Accordion | Stack | No |
+| Tabs across apps | Yes | Stacked layout | Stack | No |
 | Config | TOML, compatible with most of AeroSpace’s | TOML | Shell script, usually with skhd | Settings window |
 | System Integrity Protection | Stays on | Stays on | Stays on for tiling; some features need it partly off | Stays on |
 | Licence and price | MIT, free | MIT, free | MIT, free | MIT, free; Rectangle Pro is paid |

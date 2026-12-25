@@ -2,7 +2,7 @@
 cd "$(dirname "$0")/.."
 source ./script/setup.sh
 
-build_version="0.5.0"
+build_version="1.0.0"
 codesign_identity="${CODESIGN_IDENTITY:-}"
 key_path="${ASC_KEY_PATH:-}"
 key_id="${ASC_KEY_ID:-}"

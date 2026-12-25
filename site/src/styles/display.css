@@ -2,51 +2,51 @@
 
 :root {
   /* Window chrome uses the system face, as the real windows do */
-  --font-mac: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  --font-mac: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
 
   --win: #ffffff;
-  --win-bar: #f1f4f8;
-  --win-line: #d8e0ea;
-  --win-fill: #edf1f6;
-  --win-edge: rgba(15, 35, 70, 0.17);
-  --win-light: #c0ccda;
-  --win-shadow: 0 1px 2px rgba(15, 35, 70, 0.14);
-  --float-shadow: 0 2px 6px rgba(15, 35, 70, 0.14), 0 22px 44px -14px rgba(15, 45, 110, 0.45);
-  --term: #15223a;
-  --term-text: #e4ebf7;
-  --term-text-2: #9fb0cc;
-  --glass: #f8fafde6;
+  --win-bar: #f6f1e7;
+  --win-line: #e3d9c8;
+  --win-fill: #f3eee3;
+  --win-edge: rgba(96, 48, 24, 0.17);
+  --win-light: #d5c8b5;
+  --win-shadow: 0 1px 2px rgba(96, 48, 24, 0.14);
+  --float-shadow: 0 2px 6px rgba(96, 48, 24, 0.14), 0 22px 44px -14px rgba(96, 48, 24, 0.42);
+  --term: var(--suite-code);
+  --term-text: var(--suite-code-text);
+  --term-text-2: var(--suite-code-dim);
+  --glass: #fdfbf6e6;
 
-  --wp-0: #dbe9f8;
-  --wp-1: #c3daf5;
-  --wp-2: #a4c7f0;
-  --wp-3: #82b0ea;
-  --wp-4: #6397e2;
-  --wp-sun: #ffd37a;
-  --wp-shadow: rgba(38, 92, 190, 0.15);
+  --wp-0: #f5ebd8;
+  --wp-1: #f0dcc3;
+  --wp-2: #eac9ab;
+  --wp-3: #e3b08f;
+  --wp-4: #dc9473;
+  --wp-sun: #d97757;
+  --wp-shadow: rgba(150, 72, 36, 0.13);
   --wp-lip: rgba(255, 255, 255, 0.9);
 }
 
 :root[data-theme="dark"] {
-  --win: #1e2a42;
-  --win-bar: #263450;
-  --win-line: #35456a;
-  --win-fill: #2a3957;
-  --win-edge: rgba(190, 210, 255, 0.22);
-  --win-light: #4a5d80;
-  --win-shadow: 0 1px 2px rgba(3, 8, 20, 0.5);
-  --float-shadow: 0 2px 6px rgba(3, 8, 20, 0.45), 0 22px 44px -14px rgba(3, 8, 20, 0.85);
-  --term: #0c1423;
-  --glass: #19243ae6;
+  --win: #2e231c;
+  --win-bar: #382a21;
+  --win-line: #4b3a2e;
+  --win-fill: #3a2c23;
+  --win-edge: rgba(246, 236, 223, 0.2);
+  --win-light: #6b5647;
+  --win-shadow: 0 1px 2px rgba(12, 6, 3, 0.5);
+  --float-shadow: 0 2px 6px rgba(12, 6, 3, 0.45), 0 22px 44px -14px rgba(12, 6, 3, 0.85);
+  --term: #1b120d;
+  --glass: #2a1f18e6;
 
-  --wp-0: #2c4470;
-  --wp-1: #263b63;
-  --wp-2: #203255;
-  --wp-3: #1a2a48;
-  --wp-4: #16233d;
-  --wp-sun: #d9963a;
-  --wp-shadow: rgba(4, 9, 22, 0.34);
-  --wp-lip: rgba(170, 195, 245, 0.26);
+  --wp-0: #5a3a2a;
+  --wp-1: #4d3225;
+  --wp-2: #412a1f;
+  --wp-3: #35231a;
+  --wp-4: #2a1c15;
+  --wp-sun: #d97757;
+  --wp-shadow: rgba(12, 6, 3, 0.34);
+  --wp-lip: rgba(246, 214, 186, 0.24);
 }
 
 .display {
@@ -135,14 +135,14 @@
 :root[data-theme="dark"] .win[data-focused="true"] {
   box-shadow:
     0 0 0 2.5px var(--camera),
-    0 0 0 3.75px rgba(17, 26, 43, 0.85),
+    0 0 0 3.75px rgba(33, 24, 19, 0.85),
     var(--win-shadow);
 }
 
 :root[data-theme="dark"] .win[data-focused="true"][data-float="true"] {
   box-shadow:
     0 0 0 2.5px var(--camera),
-    0 0 0 3.75px rgba(17, 26, 43, 0.85),
+    0 0 0 3.75px rgba(33, 24, 19, 0.85),
     var(--float-shadow);
 }
 
@@ -316,7 +316,7 @@
 }
 
 .app-term u {
-  color: #ffc04d;
+  color: #f0a080;
   text-decoration: none;
 }
 
@@ -502,5 +502,16 @@
 
   .seam-handle {
     animation: none;
+  }
+}
+
+/* A short window shows its heading whole rather than a sliced one */
+@container (max-height: 110px) {
+  .app {
+    padding-block: 9px;
+  }
+
+  .app-url {
+    display: none;
   }
 }

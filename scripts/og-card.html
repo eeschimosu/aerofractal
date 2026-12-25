@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   The 1200x630 social card. Type is set here, never by the image model, so it stays sharp and correct.
-  Needs `pnpm install` in site/ for the font. Render and convert from the repository root:
+  Render and convert from the repository root:
 
     chromium --headless --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 \
       --virtual-time-budget=3000 --screenshot=site/public/og-image.png scripts/og-card.html
@@ -12,20 +12,17 @@
   <meta charset="utf-8" />
   <title>aerofractal social card</title>
   <style>
-    @font-face {
-      font-family: 'Space Grotesk';
-      src: url('../site/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
-      font-weight: 300 700;
-    }
+    @font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; src: url(../site/public/fonts/bricolage-var.woff2); }
+    @font-face { font-family: 'Instrument Serif'; font-style: italic; src: url(../site/public/fonts/instrument-serif-italic.woff2); }
     * { box-sizing: border-box; margin: 0; }
     body {
       position: relative;
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      background: #d3dee4 url('../site/src/assets/nested-light.webp') right center / cover no-repeat;
-      color: #0f1b2d;
-      font-family: 'Space Grotesk', sans-serif;
+      background: #f0dcc3 url('../site/src/assets/nested-light.webp') right center / cover no-repeat;
+      color: #3d2e25;
+      font-family: 'Bricolage Grotesque', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     /* The headline sits in a window docked to the left; the relief is the Desktop beside it */
@@ -37,18 +34,19 @@
       flex-direction: column;
       border-radius: 22px;
       background: #fff;
-      box-shadow: 0 0 0 1px rgba(15, 35, 70, .14), 0 30px 60px -18px rgba(15, 45, 110, .5);
+      box-shadow: 0 0 0 1px rgba(96, 48, 24, .14), 0 30px 60px -18px rgba(96, 48, 24, .5);
       padding: 40px 44px;
     }
     .brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; letter-spacing: -.03em; }
-    h1 { margin-top: auto; font-size: 78px; font-weight: 700; letter-spacing: -.045em; line-height: .97; }
-    p { margin-top: 26px; color: #42526a; font-size: 27px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; text-wrap: balance; }
-    .seam { position: absolute; top: 275px; left: 650px; width: 9px; height: 80px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(15, 35, 70, .28); }
+    h1 { margin-top: auto; font-size: 78px; font-weight: 800; letter-spacing: -.045em; line-height: .97; }
+    em { font: italic 400 1.12em/0.8 'Instrument Serif'; letter-spacing: -.02em; }
+    p { margin-top: 26px; color: #5e4c40; font-size: 27px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; text-wrap: balance; }
+    .seam { position: absolute; top: 275px; left: 650px; width: 9px; height: 80px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(96, 48, 24, .28); }
   </style>
   <body>
     <div class="win">
       <div class="brand"><img src="../docs/assets/aerofractal-mark.svg" width="46" height="46" alt="" />aerofractal</div>
-      <h1>Windows float<br />until you<br />dock them.</h1>
+      <h1>Windows float<br />until you<br /><em>dock</em> them.</h1>
       <p>A free, open-source window manager for the&nbsp;Mac.</p>
     </div>
     <div class="seam"></div>

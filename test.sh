@@ -7,8 +7,8 @@ source ./script/setup.sh
 
 ./.debug/aerofractal -h > /dev/null
 ./.debug/aerofractal --help > /dev/null
-./.debug/aerofractal -v | grep -q "0.0.0-SNAPSHOT SNAPSHOT"
-./.debug/aerofractal --version | grep -q "0.0.0-SNAPSHOT SNAPSHOT"
+./.debug/aerofractal -v | grep -q "1.0.0 SNAPSHOT"
+./.debug/aerofractal --version | grep -q "1.0.0 SNAPSHOT"
 
 ./lint.sh
 ./generate.sh

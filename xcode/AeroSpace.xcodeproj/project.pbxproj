@@ -10,6 +10,7 @@
 		238EF26CAAADD1FE11312D7C /* default-config.toml in Resources */ = {isa = PBXBuildFile; fileRef = 8FE45A887100EB70912B07F0 /* default-config.toml */; };
 		852F88894A3B9FC385563665 /* AppBundle in Frameworks */ = {isa = PBXBuildFile; productRef = 018E55979F61DA6DA6DCB442 /* AppBundle */; };
 		883A44C8295FECF49F94269D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 84C35D8E25B61D4D1ADB1851 /* Assets.xcassets */; };
+		9BBCE2AFE4D84DF08F27F143 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 40F9C641CA6EA919BB8DBAAB /* PrivacyInfo.xcprivacy */; };
 		C40E0D9C06086C58955237D9 /* AeroSpaceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18C104E927E079E60C91AE3E /* AeroSpaceApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -17,6 +18,7 @@
 		09685297933511208058F7CF /* AeroSpace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AeroSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		18C104E927E079E60C91AE3E /* AeroSpaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AeroSpaceApp.swift; sourceTree = "<group>"; };
 		226D545E20A3CF547088F832 /* aerospace-package-symlink */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "aerospace-package-symlink"; path = "aerospace-package-symlink"; sourceTree = SOURCE_ROOT; };
+		40F9C641CA6EA919BB8DBAAB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		84C35D8E25B61D4D1ADB1851 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8FE45A887100EB70912B07F0 /* default-config.toml */ = {isa = PBXFileReference; path = "default-config.toml"; sourceTree = "<group>"; };
 		CF85755BFF66B59A84F98262 /* AeroSpace.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AeroSpace.entitlements; sourceTree = "<group>"; };
@@ -48,6 +50,7 @@
 			children = (
 				CF85755BFF66B59A84F98262 /* AeroSpace.entitlements */,
 				84C35D8E25B61D4D1ADB1851 /* Assets.xcassets */,
+				40F9C641CA6EA919BB8DBAAB /* PrivacyInfo.xcprivacy */,
 			);
 			name = resources;
 			path = ../resources;
@@ -151,6 +154,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				883A44C8295FECF49F94269D /* Assets.xcassets in Resources */,
+				9BBCE2AFE4D84DF08F27F143 /* PrivacyInfo.xcprivacy in Resources */,
 				238EF26CAAADD1FE11312D7C /* default-config.toml in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -246,7 +250,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = "0.0.0-SNAPSHOT";
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = be.ichim.aerofractal.debug;
 				PRODUCT_NAME = "AeroFractal-Debug";
 				SDKROOT = macosx;
@@ -326,7 +330,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = "0.0.0-SNAPSHOT";
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = be.ichim.aerofractal;
 				PRODUCT_NAME = AeroFractal;
 				SDKROOT = macosx;

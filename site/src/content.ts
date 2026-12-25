@@ -1,4 +1,4 @@
-export const VERSION = '0.5.0';
+export const VERSION = '1.0.0';
 
 export type FilmKeyframe = 'thirds' | 'split' | 'tabs' | 'nested' | 'dive1' | 'dive2';
 

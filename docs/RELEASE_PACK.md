@@ -37,7 +37,7 @@ Also complete the real-window acceptance scripts in [docs/plans/v0.4-first-run-l
 `script/notarize-dmg.sh` builds universal (`arm64` + `x86_64`) binaries with Hardened Runtime (`ENABLE_HARDENED_RUNTIME: YES` in `xcode/project.yml`), signs `AeroFractal.app` and `aerofractal` with `--timestamp`, notarizes and staples `AeroFractal.app`, packages a UDZO `.dmg` (containing `AeroFractal.app`, `Applications` symlink, `bin/aerofractal`, and `LICENSE.txt`), signs/notarizes/staples the `.dmg`, and mounts it read-only to verify Gatekeeper acceptance.
 
 ```bash
-export VERSION="0.5.0"
+export VERSION="1.0.0"
 export CODESIGN_IDENTITY="Developer ID Application: <Full Name> (<TEAM_ID>)"
 export ASC_KEY_PATH="/path/to/AuthKey.p8"
 export ASC_KEY_ID="<KEY_ID>"
@@ -73,7 +73,7 @@ cat .release/SHA256SUMS.txt
 
 ---
 
-## 3. GitHub Release (`v0.5.0`)
+## 3. GitHub Release (`v1.0.0`)
 
 Tag only from a clean, verified `main` commit:
 
@@ -88,7 +88,7 @@ gh release create "v${VERSION}" \
   --draft \
   --title "aerofractal v${VERSION}" \
   --notes-file - <<'EOF'
-## aerofractal v0.5.0
+## aerofractal v1.0.0
 
 Native Swift 6 spatial window manager for macOS 14+ (Apple Silicon & Intel Universal), forked from [AeroSpace](https://github.com/nikitabobko/AeroSpace) (MIT).
 
@@ -100,7 +100,7 @@ Native Swift 6 spatial window manager for macOS 14+ (Apple Silicon & Intel Unive
 - **Signed & Notarized:** Universal (`arm64` + `x86_64`) Hardened Runtime build, Developer ID signed, Apple notarized, and stapled.
 
 ### Install
-- **DMG:** Download `AeroFractal-v0.5.0.dmg`, drag `AeroFractal.app` to `/Applications`, and optionally copy `bin/aerofractal` onto your `PATH`.
+- **DMG:** Download `AeroFractal-v1.0.0.dmg`, drag `AeroFractal.app` to `/Applications`, and optionally copy `bin/aerofractal` onto your `PATH`.
 - **Homebrew:**
   ```bash
   brew install --cask eeschimosu/tap/aerofractal
@@ -122,13 +122,13 @@ Inspect the draft release in GitHub UI, verify assets and SHA-256 sums, then pub
 
 ## 4. Homebrew Cask Template (`Casks/aerofractal.rb`)
 
-Once `v0.5.0` is published on GitHub Releases, commit the following cask to **`eeschimosu/homebrew-tap`** at `Casks/aerofractal.rb` (replacing `<DMG_SHA256>` with the exact SHA-256 from `SHA256SUMS.txt`).
+Once `v1.0.0` is published on GitHub Releases, commit the following cask to **`eeschimosu/homebrew-tap`** at `Casks/aerofractal.rb` (replacing `<DMG_SHA256>` with the exact SHA-256 from `SHA256SUMS.txt`).
 
-Because `AeroFractal-v0.5.0.dmg` and its bundled `AeroFractal.app` are Developer ID signed, notarized, and stapled, no `xattr -d com.apple.quarantine` workaround is required.
+Because `AeroFractal-v1.0.0.dmg` and its bundled `AeroFractal.app` are Developer ID signed, notarized, and stapled, no `xattr -d com.apple.quarantine` workaround is required.
 
 ```ruby
 cask "aerofractal" do
-  version "0.5.0"
+  version "1.0.0"
   sha256 "<DMG_SHA256>"
 
   url "https://github.com/eeschimosu/aerofractal/releases/download/v#{version}/AeroFractal-v#{version}.dmg",

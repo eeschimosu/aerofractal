@@ -1308,7 +1308,7 @@ export default function FractalWorkbench() {
                   }}
                 >
                   <span
-                    className={`rounded-full bg-white opacity-80 shadow-[0_0_0_1px_rgba(15,35,70,0.28)] transition-opacity duration-150 group-hover:opacity-100 ${
+                    className={`rounded-full bg-white opacity-80 shadow-[0_0_0_1px_rgba(96,48,24,0.28)] transition-opacity duration-150 group-hover:opacity-100 ${
                       isHoriz ? 'h-14 w-[7px]' : 'h-[7px] w-14'
                     }`}
                   />

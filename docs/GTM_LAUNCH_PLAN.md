@@ -29,7 +29,7 @@
 
 1. **Real-window acceptance:** Run the v0.4 10-step script ([v0.4-first-run-like-trellis.md](plans/v0.4-first-run-like-trellis.md)) and v0.5 10-step script ([v0.5-pro-features.md](plans/v0.5-pro-features.md)) on real macOS windows (Chrome, Ghostty, Finder, Notes, Electron apps).
 2. **Code signing & notarization:** Build, Developer-ID sign, notarize, and staple the universal `AeroFractal.app` and `.dmg` via `./script/notarize-dmg.sh`.
-3. **Public release:** Tag `v0.5.0` and publish the first GitHub Release with SHA-256 checksums and Homebrew Cask.
+3. **Public release:** Tag `v1.0.0` and publish the first GitHub Release with SHA-256 checksums and Homebrew Cask.
 4. **60-second silent screen capture:** Record one crisp 60 fps clip on a 5K display showing: Launch (nothing moves) → Left dock → Right dock (Desktop between) → Seam drag → Tab merge → ⌥-pinch zoom → Icon collapse & click zoom.
 
 ## 5. Launch Channels & Angles

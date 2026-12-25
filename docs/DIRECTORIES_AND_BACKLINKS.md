@@ -135,7 +135,7 @@ Sign in with GitHub. The free listing has a nofollow link. A launch slot costs $
 
 Use Add App. It needs a direct link to a `.dmg`, `.zip` or `.pkg`, and staff review each entry.
 
-- **Download:** `https://github.com/eeschimosu/aerofractal/releases/download/v0.5.0/AeroFractal-v0.5.0.dmg` (does not exist until the release is published)
+- **Download:** `https://github.com/eeschimosu/aerofractal/releases/download/v1.0.0/AeroFractal-v1.0.0.dmg` (does not exist until the release is published)
 - **Requirements:** macOS 14.0 or later
 - **Description:** use the medium text above.
 
