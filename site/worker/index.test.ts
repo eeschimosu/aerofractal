@@ -282,6 +282,28 @@ describe('aerofractal Cloudflare Worker (OpenAPI, MCP, API & security)', () => {
     expect(post.status).toBe(405);
   });
 
+  it('limits /api and /mcp per visitor, and leaves the health check and pages open', async () => {
+    const keys: string[] = [];
+    const env = {
+      ASSETS: { fetch: async () => new Response('page') },
+      API_LIMIT: {
+        limit: async ({ key }: { key: string }) => {
+          keys.push(key);
+          return { success: false };
+        },
+      },
+    };
+    const get = (path: string, init: RequestInit = {}) =>
+      handleRequest(new Request(`https://aerofractal.iglustar.io${path}`, { headers: { 'CF-Connecting-IP': '192.0.2.7' }, ...init }), env);
+    for (const res of [await get('/api/commands'), await get('/api/lead', { method: 'POST' }), await get('/mcp', { method: 'POST' })]) {
+      expect(res.status).toBe(429);
+      expect(res.headers.get('retry-after')).toBe('60');
+    }
+    expect(keys[0]).toBe('192.0.2.7');
+    expect((await get('/api/health')).status).toBe(200);
+    expect((await get('/llms.txt')).status).toBe(200);
+  });
+
   it('serves llms.txt with source install steps, equal to the static copy', async () => {
     const body = await (await handleRequest(new Request('https://aerofractal.iglustar.io/llms.txt'))).text();
     expect(body).toContain('git clone https://github.com/eeschimosu/aerofractal.git');

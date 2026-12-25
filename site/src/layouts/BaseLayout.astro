@@ -139,13 +139,13 @@ const structuredData = {
               </a>
             ))}
           </nav>
-          <button id="theme-toggle" type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark theme" title="Switch between light and dark">
-            <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <button id="theme-toggle" type="button" class="suite-theme" aria-pressed="false" aria-label="Dark theme" title="Switch between light and dark">
+            <svg class="suite-theme__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+            </svg>
+            <svg class="suite-theme__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"></path>
-            </svg>
-            <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
             </svg>
           </button>
         </div>
@@ -235,25 +235,6 @@ const structuredData = {
         text-decoration: underline;
         text-decoration-thickness: 2px;
         text-underline-offset: 0.4em;
-      }
-
-      .theme-toggle {
-        display: grid;
-        width: 44px;
-        height: 44px;
-        cursor: pointer;
-        place-items: center;
-        border-radius: 999px;
-        color: var(--text);
-      }
-
-      .theme-toggle:hover {
-        background-color: var(--surface);
-      }
-
-      :global([data-theme='dark']) .moon,
-      :global(:root:not([data-theme='dark'])) .sun {
-        display: none;
       }
 
       footer a {

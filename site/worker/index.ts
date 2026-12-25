@@ -10,6 +10,7 @@ import {
 
 export interface Env {
   SITE_URL?: string;
+  API_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   ASSETS: {
     fetch: (request: Request | URL | string) => Promise<Response>;
   };
@@ -207,7 +208,7 @@ export function buildOpenApiSpec(siteOrigin = DEFAULT_SITE_ORIGIN) {
       title: 'aerofractal Public Discovery & Simulation API',
       version: '1.0.0',
       description:
-        'Public read-only API, layout simulator, and Streamable HTTP MCP endpoint for aerofractal, a native Swift 6 spatial window manager for macOS 14+.',
+        'Public read-only API, layout simulator, and Streamable HTTP MCP endpoint for aerofractal, a native Swift 6 spatial window manager for macOS 14+. Each visitor gets 60 requests a minute; after that the API answers 429 with Retry-After.',
       license: {
         name: 'MIT',
         url: 'https://opensource.org/licenses/MIT',
@@ -761,6 +762,17 @@ export async function handleRequest(request: Request, env?: Env): Promise<Respon
         ...SECURITY_HEADERS,
       },
     });
+  }
+
+  // The health check stays open for uptime monitors.
+  if (env?.API_LIMIT && pathname !== '/api/health' && (pathname === '/mcp' || pathname.startsWith('/api/'))) {
+    const { success } = await env.API_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'local' });
+    if (!success) {
+      return jsonResponse({ error: 'rate_limited', message: 'Too many requests. Wait a minute and try again.' }, 429, {
+        'Retry-After': '60',
+        'Cache-Control': 'no-store',
+      });
+    }
   }
 
   if (pathname === '/mcp') {
