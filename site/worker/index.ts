@@ -7,10 +7,11 @@ import {
   type DropZone,
   type Side,
 } from '../src/engine/fractalLayout';
-import { handlePro, type ProEnv } from '../src/suite-pro/pro-worker';
+import { handlePro, type ProEnv, type WaitlistDb } from '../src/suite-pro/pro-worker';
 
 export interface Env extends ProEnv {
   SITE_URL?: string;
+  DB?: WaitlistDb;
   API_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   ASSETS: {
     fetch: (request: Request | URL | string) => Promise<Response>;

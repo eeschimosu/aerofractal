@@ -248,7 +248,7 @@ export default function KeyStage({ config, onEditKey }: Props) {
             <span className="truncate">In: {layout.cameraLabel}</span>
           </span>
         </div>
-        <div ref={stageRef} className="keystage-screen">
+        <div ref={stageRef} className="keystage-screen" data-settled={settled}>
           {layout.desktopRect && (
             <div className={`desktop-tile ${moveClass}`} style={place(layout.desktopRect)}>
               <span>Desktop</span>

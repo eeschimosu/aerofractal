@@ -7,6 +7,8 @@
   "vars": {
     "SITE_URL": "https://aerofractal.iglustar.io"
   },
+  // The Pro waitlist. The first deploy creates the database from its name.
+  "d1_databases": [{ "binding": "DB", "database_name": "aerofractal-waitlist" }],
   "ratelimits": [{ "name": "API_LIMIT", "namespace_id": "41951", "simple": { "limit": 60, "period": 60 } }],
   "assets": {
     "directory": "./dist",

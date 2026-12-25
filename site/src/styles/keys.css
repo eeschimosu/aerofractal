@@ -367,3 +367,10 @@
     transition: none;
   }
 }
+
+/* The windows wait until their display has been measured, so they never jump into place */
+@media (scripting: enabled) {
+  .keystage-screen[data-settled='false'] {
+    visibility: hidden;
+  }
+}
